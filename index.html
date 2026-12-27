@@ -171,7 +171,7 @@
       justify-content: space-between;
       align-items: center;
     }
-    .btn-blue { background: var(--brand-blue); color: #fff; border-color: var(--brand-blue); }
+    .btn-blue { background: var(--brand-blue) !important; color: #fff !important; border-color: var(--brand-blue) !important; }
 
     /* Monthly Bar Chart */
     .chart-scroll { overflow-x: auto; padding-bottom: 4px; }
@@ -239,6 +239,7 @@
       background: #000; color: #fff; border: 1px solid #000; border-radius: 10px; padding: 10px 16px;
       font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      user-select: none; -webkit-user-select: none;
     }
     .btn-outline { background: #fff; color: #000; border: 1px solid #d1d1d6; }
     .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
@@ -317,6 +318,27 @@
     .empty { text-align: center; color: var(--muted); padding: 26px 10px; font-size: 13px; }
     input[type="checkbox"].row-chk { width: 17px; height: 17px; accent-color: #000; cursor: pointer; }
 
+    /* Edit Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 250;
+      background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; width: 100%; max-width: 440px; border-radius: 18px;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px;
+    }
+    .modal-body { padding: 16px; max-height: 75vh; overflow-y: auto; }
+    .modal-foot {
+      padding: 12px 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 8px; background: #fcfcfd;
+    }
+
     /* Settings Hub */
     .settings-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .settings-tile {
@@ -372,15 +394,24 @@
     }
 
     @media print {
+      @page { size: A4 portrait; margin: 12mm; }
       body { background: #fff !important; }
-      .topbar, .sidebar, .bottom-nav, .no-print, .cam-modal, .scan-toast { display: none !important; }
+      .topbar, .sidebar, .bottom-nav, .no-print, .cam-modal, .scan-toast, .modal-backdrop { display: none !important; }
       .main-content { margin: 0 !important; padding: 0 !important; }
       #printReportArea { display: block !important; }
     }
-    #printReportArea { display: none; padding: 16px; color: #111; }
-    .pdf-head { display: flex; justify-content: space-between; border-bottom: 2px solid #1d4ed8; padding-bottom: 10px; margin-bottom: 14px; }
-    .pdf-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .pdf-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; }
+    #printReportArea { display: none; padding: 4px; color: #0f172a; }
+    .pdf-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #1d4ed8; padding-bottom: 12px; margin-bottom: 16px; }
+    .pdf-brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .pdf-logo { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 1px solid #cbd5e1; }
+    .pdf-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .pdf-box { border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 10px; padding: 10px 12px; }
+    .pdf-box-label { font-size: 11px; color: #1e40af; font-weight: 600; margin-bottom: 2px; }
+    .pdf-box-val { font-size: 18px; font-weight: 700; color: #0f172a; }
+    .pdf-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .pdf-table th { background: #1d4ed8; color: #fff; padding: 7px 6px; border: 1px solid #1d4ed8; text-align: left; }
+    .pdf-table td { padding: 6px; border: 1px solid #cbd5e1; vertical-align: top; }
+    .pdf-table tbody tr:nth-child(even) { background: #f8fafc; }
   </style>
 </head>
 <body>
@@ -578,10 +609,10 @@
         </div>
       </section>
 
-      <!-- HISTORY & DELETE & HIGHLIGHT PDF -->
+      <!-- HISTORY & EDIT & DELETE & HIGHLIGHT PDF -->
       <section class="tab-panel" id="tab-history">
         <div class="page-header">
-          <div><div class="page-title">ประวัติ &amp; PDF</div><div class="page-sub">ค้นหา ลบข้อมูล หรือบันทึก PDF สรุปรายเดือน</div></div>
+          <div><div class="page-title">ประวัติ &amp; PDF</div><div class="page-sub">ค้นหา แก้ไข ลบข้อมูล หรือบันทึก PDF สรุปรายเดือน</div></div>
         </div>
 
         <div class="pdf-highlight-card">
@@ -592,7 +623,7 @@
           <div class="card-body">
             <div class="toolbar">
               <input type="month" id="pdfMonthInput" class="input" style="flex:1; min-width:160px; font-weight:700;" />
-              <button class="btn btn-blue" id="btnPrintMonthlyPdf">บันทึก PDF ประจำเดือน</button>
+              <button type="button" class="btn btn-blue" id="btnPrintMonthlyPdf">บันทึก PDF ประจำเดือน</button>
             </div>
           </div>
         </div>
@@ -639,7 +670,7 @@
                   <th>สถานะ</th>
                   <th>รายละเอียด</th>
                   <th style="text-align:right;">ยอดขาย</th>
-                  <th style="width:58px; text-align:center;">ลบ</th>
+                  <th style="width:110px; text-align:center;">จัดการ</th>
                 </tr>
               </thead>
               <tbody id="historyTableBody"></tbody>
@@ -689,6 +720,51 @@
 
     </div>
   </main>
+
+  <!-- Edit Scan Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>แก้ไขข้อมูลพัสดุ</span>
+        <button class="btn btn-sm btn-outline" onclick="closeEditModal()">ปิด ✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editDocId" />
+        <div class="row-group">
+          <span class="row-label">เลขพัสดุ</span>
+          <div id="editTrackingText" class="tracking-red" style="font-size:15px;">-</div>
+        </div>
+        <div class="row-group">
+          <span class="row-label">ช่องทางการขาย</span>
+          <select id="editChannel" class="input"></select>
+        </div>
+        <div class="row-group">
+          <span class="row-label">ขนส่ง</span>
+          <select id="editCourier" class="input"></select>
+        </div>
+        <div class="row-group">
+          <span class="row-label">สถานะ</span>
+          <input type="text" id="editStatus" class="input" placeholder="เช่น พร้อมส่ง (หน้าร้าน), จัดส่งแล้ว, ยกเลิกแล้ว" />
+        </div>
+        <div class="row-group">
+          <span class="row-label">วันที่สั่งซื้อ</span>
+          <input type="text" id="editOrderDate" class="input" placeholder="เช่น 2026-12-27" />
+        </div>
+        <div class="row-group">
+          <span class="row-label">รายละเอียดสินค้า</span>
+          <textarea id="editDetail" class="input" placeholder="รายละเอียดออเดอร์"></textarea>
+        </div>
+        <div class="row-group" style="margin-bottom:0;">
+          <span class="row-label">ยอดขาย (บาท)</span>
+          <input type="number" id="editAmount" class="input" placeholder="0" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeEditModal()">ยกเลิก</button>
+        <button class="btn btn-blue" id="btnSaveEdit">บันทึกการแก้ไข</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Camera Modal -->
   <div class="cam-modal" id="camModal">
@@ -789,7 +865,6 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), ok ? 850 : 1400);
     }
 
-    // Strict Validator so barcode scanner ignores random numbers on labels
     function isValidTrackingCode(raw) {
       return /^(CLM-\d{8,14}|JTTH\d{10,14}|SPXTH[A-Z0-9]{8,14}|TH\d{10,14}[A-Z]?)$/i.test(raw);
     }
@@ -1000,7 +1075,7 @@
     document.getElementById("btnConfirmCancel").addEventListener("click", handleCancelParcel);
     document.getElementById("cancelBarcodeInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); handleCancelParcel(); } });
 
-    // HD Camera Scanner (Supports both "scan" and "cancel" modes)
+    // HD Camera Scanner
     let camStream = null, codeReader = null, lastCamCode = "", lastCamTime = 0;
     let camPurpose = "scan";
 
@@ -1138,6 +1213,42 @@
     });
     document.getElementById("btnClearOrderDb").addEventListener("click", async () => { if (confirm("ยืนยันล้างฐานข้อมูลจับคู่?")) await setDoc(ORDERDB_DOC, { map: {} }); });
 
+    // Edit Modal Logic
+    window.openEditModal = id => {
+      const r = state.scans.find(s => s.id === id);
+      if (!r) return;
+      document.getElementById("editDocId").value = r.id;
+      document.getElementById("editTrackingText").textContent = r.tracking;
+      document.getElementById("editChannel").innerHTML = state.channels.map(c => `<option value="${c}">${c}</option>`).join("");
+      document.getElementById("editChannel").value = r.channel || state.channels[0];
+      document.getElementById("editCourier").innerHTML = state.couriers.map(c => `<option value="${c}">${c}</option>`).join("");
+      document.getElementById("editCourier").value = r.courier || state.couriers[0];
+      document.getElementById("editStatus").value = r.status || "";
+      document.getElementById("editOrderDate").value = r.orderDate || "";
+      document.getElementById("editDetail").value = r.detail || "";
+      document.getElementById("editAmount").value = r.amount != null ? r.amount : "";
+      document.getElementById("editModal").classList.add("open");
+    };
+    window.closeEditModal = () => document.getElementById("editModal").classList.remove("open");
+
+    document.getElementById("btnSaveEdit").addEventListener("click", async () => {
+      const id = document.getElementById("editDocId").value;
+      if (!id) return;
+      const newStatus = document.getElementById("editStatus").value.trim() || state.defaultStatus;
+      const amtVal = document.getElementById("editAmount").value;
+      const isCanceled = newStatus.includes("ยกเลิก");
+      await updateDoc(doc(SCANS_COL, id), {
+        channel: document.getElementById("editChannel").value,
+        courier: document.getElementById("editCourier").value,
+        status: newStatus,
+        canceled: isCanceled,
+        orderDate: document.getElementById("editOrderDate").value.trim(),
+        detail: document.getElementById("editDetail").value.trim(),
+        amount: amtVal === "" ? null : Number(amtVal)
+      });
+      window.closeEditModal();
+    });
+
     // Delete Single & Bulk
     window.deleteSingleScan = async id => { if (!confirm(`ต้องการลบรายการ ${id}?`)) return; await deleteDoc(doc(SCANS_COL, id)); selectedIds.delete(id); updateBulkBar(); };
     window.toggleRowSelect = (id, checked) => { if (checked) selectedIds.add(id); else selectedIds.delete(id); updateBulkBar(); };
@@ -1158,22 +1269,60 @@
       await updateDoc(doc(SCANS_COL, id), { detail, amount: val === "" ? null : Number(val) });
     };
 
-    // PDF Monthly Print
+    // PDF Monthly Print (Styled Table)
     document.getElementById("btnPrintMonthlyPdf").addEventListener("click", () => {
       const m = pdfMonthEl.value || getMonthStr();
       const rows = state.scans.filter(s => (s.date || "").startsWith(m) && !s.canceled);
       const totalSales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
       const uniqueHouses = new Set(rows.map(r => (r.detail || r.tracking))).size;
       const c = state.company;
+      const logoHtml = c.logo ? `<img src="${c.logo}" class="pdf-logo" />` : "";
       document.getElementById("printReportArea").innerHTML = `
         <div class="pdf-head">
-          <div><div style="font-size:11px;font-weight:700;color:#1d4ed8;">Order Lists by DFN’s</div><h2>${c.name || "รายงานสรุปประจำเดือน"}</h2><div style="font-size:11px;">เลขผู้เสียภาษี: ${c.taxId || "-"} | ${c.address || "-"}</div></div>
-          <div style="text-align:right;font-size:12px;"><strong>${document.getElementById("pdfMonthDisplay").textContent}</strong></div>
+          <div class="pdf-brand-wrap">
+            ${logoHtml}
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#1d4ed8;">Order Lists by DFN’s</div>
+              <h2 style="font-size:18px;margin:2px 0;">${c.name || "รายงานสรุปประจำเดือน"}</h2>
+              <div style="font-size:11px;color:#475569;">เลขผู้เสียภาษี: ${c.taxId || "-"} | ${c.address || "-"}</div>
+            </div>
+          </div>
+          <div style="text-align:right;font-size:12px;">
+            <div style="font-size:11px;color:#64748b;">ประจำเดือน</div>
+            <strong style="font-size:14px;color:#1d4ed8;">${document.getElementById("pdfMonthDisplay").textContent}</strong>
+          </div>
         </div>
-        <div class="pdf-kpi"><div class="pdf-box"><div>ออเดอร์ที่ส่ง</div><strong>${rows.length} กล่อง</strong></div><div class="pdf-box"><div>จำนวนบ้าน</div><strong>${uniqueHouses} บ้าน</strong></div><div class="pdf-box"><div>ยอดขายรวม</div><strong>${totalSales.toLocaleString()} บาท</strong></div></div>
-        <table style="width:100%;border-collapse:collapse;font-size:11px;">
-          <thead><tr><th style="border:1px solid #ddd;padding:5px;">วันที่</th><th style="border:1px solid #ddd;padding:5px;">เวลา</th><th style="border:1px solid #ddd;padding:5px;">เลขพัสดุ</th><th style="border:1px solid #ddd;padding:5px;">ช่องทาง</th><th style="border:1px solid #ddd;padding:5px;">ขนส่ง</th><th style="border:1px solid #ddd;padding:5px;">ยอดขาย</th></tr></thead>
-          <tbody>${rows.map(r => `<tr><td style="border:1px solid #eee;padding:5px;">${r.date}</td><td style="border:1px solid #eee;padding:5px;">${r.time}</td><td style="border:1px solid #eee;padding:5px;color:#dc2626;font-weight:700;">${r.tracking}</td><td style="border:1px solid #eee;padding:5px;">${r.channel}</td><td style="border:1px solid #eee;padding:5px;">${r.courier}</td><td style="border:1px solid #eee;padding:5px;">${r.amount!=null?Number(r.amount).toLocaleString():"-"}</td></tr>`).join("")}</tbody>
+        <div class="pdf-kpi">
+          <div class="pdf-box"><div class="pdf-box-label">ออเดอร์ที่จัดส่งทั้งหมด</div><div class="pdf-box-val">${rows.length.toLocaleString()} กล่อง</div></div>
+          <div class="pdf-box"><div class="pdf-box-label">จำนวนบ้าน / รายการ</div><div class="pdf-box-val">${uniqueHouses.toLocaleString()} บ้าน</div></div>
+          <div class="pdf-box"><div class="pdf-box-label">ยอดขายรวม</div><div class="pdf-box-val">${totalSales.toLocaleString()} บาท</div></div>
+        </div>
+        <table class="pdf-table">
+          <thead>
+            <tr>
+              <th style="width:42px;text-align:center;">ลำดับ</th>
+              <th style="width:74px;">วันที่</th>
+              <th style="width:58px;">เวลา</th>
+              <th style="width:125px;">เลขพัสดุ</th>
+              <th style="width:65px;">ช่องทาง</th>
+              <th style="width:80px;">ขนส่ง</th>
+              <th>รายละเอียดออเดอร์</th>
+              <th style="width:74px;text-align:right;">ยอดขาย</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.length ? rows.map((r, i) => `
+              <tr>
+                <td style="text-align:center;">${i + 1}</td>
+                <td>${r.date}</td>
+                <td>${r.time}</td>
+                <td style="color:#dc2626;font-weight:700;">${r.tracking}</td>
+                <td>${r.channel}</td>
+                <td>${r.courier}</td>
+                <td>${r.detail || "-"}</td>
+                <td style="text-align:right;font-weight:600;">${r.amount != null ? Number(r.amount).toLocaleString() : "-"}</td>
+              </tr>`).join("") : `<tr><td colspan="8" style="text-align:center;padding:18px;color:#64748b;">ไม่มีรายการในเดือนนี้</td></tr>`}
+          </tbody>
         </table>`;
       window.print();
     });
@@ -1237,7 +1386,6 @@
       document.getElementById("navCancelBadge").textContent = cancelCount;
       const bdot = document.getElementById("bnavPendingBadge"); bdot.textContent = pending; bdot.classList.toggle("show", pending > 0);
 
-      // Monthly Daily Peak Chart
       const [yy, mm] = month.split("-").map(Number);
       const daysInMonth = new Date(yy, mm, 0).getDate();
       const dayCounts = {};
@@ -1321,7 +1469,10 @@
             <td><span class="tag ${r.canceled ? "tag-cancel" : "tag-dark"}">${r.status}</span></td>
             <td>${r.detail||"-"}</td>
             <td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td>
-            <td style="text-align:center;"><button class="btn btn-sm btn-danger-outline" onclick="deleteSingleScan('${r.id}')">ลบ</button></td>
+            <td style="text-align:center; white-space:nowrap;">
+              <button class="btn btn-sm btn-outline" onclick="openEditModal('${r.id}')" style="margin-right:4px;">แก้ไข</button>
+              <button class="btn btn-sm btn-danger-outline" onclick="deleteSingleScan('${r.id}')">ลบ</button>
+            </td>
           </tr>`).join("")
         : `<tr><td colspan="11" class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</td></tr>`;
     }
