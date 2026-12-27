@@ -5,32 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="SCAN PARCEL" />
+  <meta name="apple-mobile-web-app-title" content="Order Lists" />
   <meta name="theme-color" content="#ffffff" />
-  <title>SCAN PARCEL</title>
+  <title>Order Lists by DFN’s</title>
 
   <!-- รูปปกหน้าจอโฮม / Favicon (แยกจากโลโก้บริษัท) -->
   <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1i5lyz0-poECzwC54boXMKtTLGliERvY_&sz=w512" />
   <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1i5lyz0-poECzwC54boXMKtTLGliERvY_&sz=w192" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Library สำหรับสแกนบาร์โค้ดและอ่านตัวอักษรจากภาพ -->
+  <script src="https://unpkg.com/@zxing/library@0.20.0/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
   <style>
     :root {
-      --bg: #f4f5f7;
+      --bg: #f2f2f7;
       --card: #ffffff;
-      --fg: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --soft: #f1f5f9;
-      --accent: #111111;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --ok: #15803d;
-      --ok-bg: #f0fdf4;
-      --header-h: 66px;
+      --fg: #1c1c1e;
+      --muted: #6e6e73;
+      --border: #e5e5ea;
+      --soft: #f2f2f7;
+      --accent: #000000;
+      --danger: #ff3b30;
+      --danger-bg: #fff2f1;
+      --ok: #34c759;
+      --ok-bg: #eefcf2;
+      --header-h: 92px;
       --sidebar-w: 244px;
     }
 
@@ -42,11 +42,11 @@
     }
 
     html, body {
-      font-family: "Inter", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
       background: var(--bg);
       color: var(--fg);
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.45;
       height: 100%;
       overflow-x: hidden;
       touch-action: pan-x pan-y;
@@ -58,29 +58,30 @@
       top: 0;
       left: 0;
       right: 0;
-      height: var(--header-h);
+      min-height: var(--header-h);
       z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 0 18px;
+      padding: max(8px, env(safe-area-inset-top)) 14px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .company-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
+      flex: 1;
     }
     .company-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
       border: 1px solid var(--border);
       object-fit: cover;
       background: #fff;
@@ -89,12 +90,12 @@
     }
     .company-logo.show { display: block; }
     .company-logo-ph {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      border: 1.5px dashed #cbd5e1;
-      background: #f8fafc;
-      color: #94a3b8;
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      border: 1.5px dashed #c7c7cc;
+      background: #f9f9fb;
+      color: #8e8e93;
       font-size: 10px;
       font-weight: 700;
       display: flex;
@@ -104,18 +105,37 @@
     }
     .company-logo-ph.hide { display: none; }
 
-    .company-meta { min-width: 0; }
+    .company-meta { min-width: 0; flex: 1; }
+    .app-brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #000;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
     .company-name {
       font-size: 15px;
       font-weight: 700;
-      color: var(--fg);
+      color: #1c1c1e;
+      line-height: 1.25;
+      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .company-sub {
-      font-size: 11.5px;
+    .company-tax {
+      font-size: 11px;
+      color: #48484a;
+      line-height: 1.3;
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+    .company-addr {
+      font-size: 10.5px;
       color: var(--muted);
+      line-height: 1.25;
+      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -123,46 +143,42 @@
 
     .topbar-right {
       display: flex;
-      align-items: center;
-      gap: 8px;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
       flex-shrink: 0;
     }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .sync-pill {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid #bbf7d0;
+      color: #1f8a3e;
+      border: 1px solid #b7e8c6;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      white-space: nowrap;
+      gap: 4px;
     }
     .sync-pill.offline {
-      background: #fefce8;
-      color: #a16207;
-      border-color: #fde68a;
+      background: #fff9e6;
+      color: #b25e09;
+      border-color: #ffe299;
     }
-    .sync-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .clock {
-      font-size: 12px;
-      color: var(--fg);
-      background: var(--soft);
-      padding: 6px 10px;
-      border-radius: 8px;
+      font-size: 11px;
+      color: var(--muted);
       font-variant-numeric: tabular-nums;
-      font-weight: 500;
     }
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: #fff;
@@ -171,8 +187,7 @@
       justify-content: center;
       cursor: pointer;
     }
-    .icon-btn:hover { background: var(--soft); border-color: #111; }
-    .icon-btn svg { width: 17px; height: 17px; stroke: #111; fill: none; stroke-width: 2; }
+    .icon-btn svg { width: 16px; height: 16px; stroke: #000; fill: none; stroke-width: 2; }
 
     /* Left Sidebar (Desktop) */
     .sidebar {
@@ -181,7 +196,7 @@
       left: 0;
       bottom: 0;
       width: var(--sidebar-w);
-      background: #ffffff;
+      background: #fff;
       border-right: 1px solid var(--border);
       padding: 16px 12px;
       display: flex;
@@ -198,39 +213,32 @@
       border-radius: 10px;
       border: none;
       background: transparent;
-      color: #334155;
+      color: #3a3a3c;
       font-size: 13.5px;
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
       text-align: left;
-      transition: all 0.15s ease;
     }
     .nav-item-left { display: flex; align-items: center; gap: 10px; }
-    .nav-item svg { width: 18px; height: 18px; stroke: #334155; fill: none; stroke-width: 2; flex-shrink: 0; }
-    .nav-item:hover { background: var(--soft); color: #111; }
-    .nav-item.active { background: #111; color: #fff; font-weight: 600; }
+    .nav-item svg { width: 18px; height: 18px; stroke: #3a3a3c; fill: none; stroke-width: 2; }
+    .nav-item:hover { background: var(--soft); }
+    .nav-item.active { background: #000; color: #fff; font-weight: 600; }
     .nav-item.active svg { stroke: #fff; }
     .badge {
-      background: #111;
-      color: #fff;
-      border-radius: 999px;
-      padding: 1px 7px;
-      font-size: 11px;
-      font-weight: 700;
-      min-width: 22px;
-      text-align: center;
+      background: #000; color: #fff; border-radius: 999px;
+      padding: 1px 7px; font-size: 11px; font-weight: 700; min-width: 22px; text-align: center;
     }
-    .nav-item.active .badge { background: #fff; color: #111; }
+    .nav-item.active .badge { background: #fff; color: #000; }
 
     /* Main Content */
     .main-content {
-      margin-top: var(--header-h);
+      margin-top: calc(var(--header-h) + 8px);
       margin-left: var(--sidebar-w);
-      padding: 22px;
+      padding: 16px 20px 30px;
       min-height: calc(100vh - var(--header-h));
     }
-    .container { max-width: 1140px; margin: 0 auto; }
+    .container { max-width: 1120px; margin: 0 auto; }
 
     /* Floating Bottom Nav (Mobile) */
     .bottom-nav {
@@ -240,12 +248,12 @@
       right: 12px;
       bottom: max(12px, env(safe-area-inset-bottom));
       height: 64px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid #cbd5e1;
-      border-radius: 20px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
       z-index: 120;
       align-items: center;
       justify-content: space-around;
@@ -265,17 +273,17 @@
       font-family: inherit;
       font-size: 10.5px;
       font-weight: 500;
-      color: #64748b;
+      color: #8e8e93;
       cursor: pointer;
     }
-    .bnav-item svg { width: 20px; height: 20px; stroke: #64748b; fill: none; stroke-width: 2; }
-    .bnav-item.active { color: #111; font-weight: 700; }
-    .bnav-item.active svg { stroke: #111; stroke-width: 2.3; }
+    .bnav-item svg { width: 21px; height: 21px; stroke: #8e8e93; fill: none; stroke-width: 2; }
+    .bnav-item.active { color: #000; font-weight: 700; }
+    .bnav-item.active svg { stroke: #000; stroke-width: 2.3; }
     .bnav-dot {
       position: absolute;
       top: 7px;
       right: calc(50% - 17px);
-      background: #111;
+      background: #ff3b30;
       color: #fff;
       font-size: 9px;
       font-weight: 700;
@@ -291,393 +299,312 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .page-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
     }
-    .page-title { font-size: 20px; font-weight: 700; color: var(--fg); letter-spacing: -0.02em; }
+    .page-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
     .page-sub { font-size: 12.5px; color: var(--muted); }
 
-    /* Modern KPI Grid */
+    /* KPI Grid */
     .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px;
     }
     .kpi-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px;
     }
-    .kpi-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
     .kpi-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: var(--soft);
+      width: 28px; height: 28px; border-radius: 8px; background: var(--soft);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .kpi-icon svg { width: 15px; height: 15px; stroke: #000; fill: none; stroke-width: 2; }
+    .kpi-val {
+      font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums;
+      display: flex; align-items: baseline; gap: 4px;
+    }
+    .kpi-unit { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Cards */
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      margin-bottom: 14px; overflow: hidden;
+    }
+    .card-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--border); background: #fcfcfd;
+      font-weight: 700; font-size: 14px; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .card-body { padding: 15px 16px; }
+    .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f2f2f7; font-size: 13px; }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-bar-bg { flex: 1; height: 8px; background: #f2f2f7; border-radius: 999px; margin: 0 12px; overflow: hidden; }
+    .stat-bar-fill { height: 100%; background: #000; border-radius: 999px; }
+
+    /* Channel & Courier Colored Grid Pills */
+    .row-group { margin-bottom: 14px; }
+    .row-label { font-size: 12.5px; font-weight: 700; color: #3a3a3c; margin-bottom: 8px; display: block; }
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .pill {
+      background: #fff;
+      color: #1c1c1e;
+      border: 1.5px solid #d1d1d6;
+      border-radius: 11px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .pill.active {
+      background: #000;
+      color: #fff;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+    }
+    /* Custom Brand Colors when Active */
+    .pill.active[data-color="tiktok"] { background: #000000; color: #fff; }
+    .pill.active[data-color="shopee"] { background: #ee4d2d; color: #fff; }
+    .pill.active[data-color="line"] { background: #06c755; color: #fff; }
+    .pill.active[data-color="facebook"] { background: #1877f2; color: #fff; }
+    .pill.active[data-color="ig"] {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff;
+    }
+    .pill.active[data-color="claim"] { background: #64748b; color: #fff; }
+    .pill.active[data-color="jt"] { background: #dc2626; color: #fff; }
+
+    /* Camera Action Bar (Mobile & iPad ONLY) */
+    .mobile-cam-actions {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cam-btn {
+      background: linear-gradient(135deg, #111 0%, #2c2c2e 100%);
+      color: #fff;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.14);
     }
-    .kpi-icon svg { width: 15px; height: 15px; stroke: #111; fill: none; stroke-width: 2; }
-    .kpi-val {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--fg);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: baseline;
-      gap: 5px;
+    .cam-btn.ai {
+      background: linear-gradient(135deg, #007aff 0%, #5856d6 100%);
     }
-    .kpi-unit {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .cam-btn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
 
-    /* Cards & Grids */
-    .card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 16px;
-      overflow: hidden;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
-    .card-head {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border);
-      background: #fcfcfd;
-      font-weight: 700;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .card-body { padding: 16px; }
-
-    .overview-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 13px;
-    }
-    .stat-row:last-child { border-bottom: none; }
-    .stat-bar-bg {
-      flex: 1;
-      height: 8px;
-      background: #f1f5f9;
-      border-radius: 999px;
-      margin: 0 12px;
-      overflow: hidden;
-    }
-    .stat-bar-fill { height: 100%; background: #111; border-radius: 999px; }
-
-    /* Pills & Inputs */
-    .row-group { margin-bottom: 14px; }
-    .row-label { font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 7px; display: block; }
-    .pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      background: #fff;
-      color: #111;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .pill.active { background: #111; color: #fff; border-color: #111; font-weight: 600; }
-
-    .scan-row { display: flex; gap: 10px; }
+    /* Inputs & Buttons */
+    .scan-row { display: flex; gap: 8px; }
     .scan-input {
-      flex: 1;
-      border: 2px solid #111;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 16px;
-      font-weight: 700;
-      font-family: inherit;
-      outline: none;
+      flex: 1; border: 2px solid #000; border-radius: 12px;
+      padding: 12px 14px; font-size: 16px; font-weight: 700; font-family: inherit; outline: none;
     }
     .input {
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 13.5px;
-      font-family: inherit;
-      width: 100%;
-      background: #fff;
-      color: var(--fg);
+      border: 1px solid #d1d1d6; border-radius: 10px; padding: 9px 12px;
+      font-size: 13.5px; font-family: inherit; width: 100%; background: #fff; color: var(--fg);
     }
-    .input:focus { outline: none; border-color: #111; }
-    textarea.input { resize: vertical; min-height: 80px; }
+    .input:focus { outline: none; border-color: #000; }
+    textarea.input { resize: vertical; min-height: 78px; }
 
     .btn {
-      background: #111;
-      color: #fff;
-      border: 1px solid #111;
-      border-radius: 9px;
-      padding: 9px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: #000; color: #fff; border: 1px solid #000; border-radius: 10px;
+      padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+      font-family: inherit; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn:hover { background: #27272a; }
-    .btn-outline { background: #fff; color: #111; border: 1px solid #cbd5e1; }
-    .btn-outline:hover { background: var(--soft); border-color: #111; }
-    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-outline { background: #fff; color: #000; border: 1px solid #d1d1d6; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
 
     .alert {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 13px;
-      display: none;
-      border: 1px solid var(--border);
+      margin-top: 10px; padding: 11px 13px; border-radius: 11px;
+      font-size: 13px; font-weight: 600; display: none; border: 1px solid var(--border);
     }
     .alert.show { display: block; }
-    .alert.ok { background: var(--ok-bg); color: var(--ok); border-color: #bbf7d0; }
-    .alert.dup { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; font-weight: 600; }
+    .alert.ok { background: var(--ok-bg); color: #166534; border-color: #bbf7d0; }
+    .alert.dup { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
 
-    /* Table */
-    .table-wrap { overflow-x: auto; }
+    /* Tables & Filters */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
-      background: #f8fafc;
-      color: #334155;
-      text-align: left;
-      padding: 10px 12px;
-      font-weight: 700;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
+      background: #f9f9fb; color: #3a3a3c; text-align: left; padding: 10px 12px;
+      font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap;
     }
-    td { border-bottom: 1px solid #f1f5f9; padding: 10px 12px; vertical-align: middle; }
-    .tag {
-      display: inline-block;
-      background: var(--soft);
-      color: #111;
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .tag-dark { background: #111; color: #fff; }
+    td { border-bottom: 1px solid #f2f2f7; padding: 10px 12px; vertical-align: middle; }
+    .tag { display: inline-block; background: var(--soft); color: #1c1c1e; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .tag-dark { background: #000; color: #fff; }
     .mono { font-variant-numeric: tabular-nums; }
     .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .empty { text-align: center; color: var(--muted); padding: 28px 10px; font-size: 13px; }
 
     /* Settings Hub */
-    .settings-menu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .settings-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .settings-tile {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
+      background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 15px;
+      display: flex; align-items: center; gap: 13px; cursor: pointer; text-align: left; font-family: inherit;
     }
-    .settings-tile:hover { border-color: #111; }
     .tile-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 11px; background: var(--soft);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .tile-icon svg { width: 20px; height: 20px; stroke: #111; fill: none; stroke-width: 2; }
-    .tile-title { font-size: 14.5px; font-weight: 700; color: var(--fg); }
+    .tile-icon svg { width: 20px; height: 20px; stroke: #000; fill: none; stroke-width: 2; }
+    .tile-title { font-size: 14px; font-weight: 700; }
     .tile-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .settings-subpage { display: none; }
     .settings-subpage.active { display: block; }
     .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 12px;
-      font-family: inherit;
+      display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border);
+      border-radius: 9px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 12px; font-family: inherit;
     }
-    .list-item {
+    .list-item { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin-bottom: 7px; font-size: 13.5px; }
+    .logo-preview { width: 70px; height: 70px; border-radius: 12px; border: 1px solid var(--border); object-fit: cover; }
+
+    /* Camera / AI OCR Modal */
+    .cam-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #000;
+      color: #fff;
+      flex-direction: column;
+    }
+    .cam-modal.open { display: flex; }
+    .cam-top {
+      padding: max(14px, env(safe-area-inset-top)) 16px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 12px;
-      margin-bottom: 7px;
-      font-size: 13.5px;
+      background: rgba(0,0,0,0.65);
     }
-    .logo-preview {
-      width: 72px;
-      height: 72px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      object-fit: cover;
-      background: #f8fafc;
+    .cam-stage {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+    .cam-video { width: 100%; height: 100%; object-fit: cover; }
+    .cam-frame {
+      position: absolute;
+      width: 82%;
+      height: 22%;
+      border: 2px solid #fff;
+      border-radius: 16px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+    }
+    .cam-frame.ocr-mode {
+      width: 86%;
+      height: 68%;
+      border-color: #30d158;
+    }
+    .scan-laser {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      height: 2px;
+      background: #ff3b30;
+      box-shadow: 0 0 10px #ff3b30;
+      animation: laserMove 1.8s infinite alternate ease-in-out;
+    }
+    @keyframes laserMove {
+      from { top: 10%; }
+      to { top: 88%; }
+    }
+    .cam-bottom {
+      padding: 14px 16px max(20px, env(safe-area-inset-bottom));
+      background: rgba(0,0,0,0.85);
+      text-align: center;
+    }
+    .cam-status { font-size: 13px; color: #e5e5ea; margin-bottom: 10px; }
 
-    /* Responsive Mobile */
+    /* Responsive Mobile & iPad */
+    @media (max-width: 1024px) {
+      .mobile-cam-actions { display: grid; }
+    }
     @media (max-width: 860px) {
       .sidebar { display: none; }
       .bottom-nav { display: flex; }
-      .main-content { margin-left: 0; padding: 14px 12px 96px; }
+      .main-content { margin-left: 0; padding: 14px 12px 98px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .kpi-card { padding: 13px; }
-      .kpi-val { font-size: 22px; }
       .overview-grid, .settings-menu-grid { grid-template-columns: 1fr; }
+      .filter-grid { grid-template-columns: 1fr 1fr; }
+      .filter-grid .full { grid-column: 1 / -1; }
       .clock { display: none; }
       .scan-row { flex-direction: column; }
-      .sync-pill span.label { display: none; }
     }
 
-    /* Print A4 Monthly PDF */
     @media print {
       body { background: #fff !important; }
-      .topbar, .sidebar, .bottom-nav, .no-print { display: none !important; }
+      .topbar, .sidebar, .bottom-nav, .no-print, .cam-modal { display: none !important; }
       .main-content { margin: 0 !important; padding: 0 !important; }
       #printReportArea { display: block !important; }
     }
-    #printReportArea {
-      display: none;
-      padding: 16px;
-      color: #111;
-    }
-    .pdf-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 2px solid #111;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .pdf-kpi {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .pdf-box {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
+    #printReportArea { display: none; padding: 16px; color: #111; }
+    .pdf-head { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px; }
+    .pdf-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .pdf-box { border: 1px solid #d1d1d6; border-radius: 8px; padding: 10px; }
   </style>
 </head>
 <body>
 
-  <!-- Fixed Top Header -->
+  <!-- Fixed Header (4 Clean Lines) -->
   <header class="topbar">
     <div class="company-bar">
       <img id="headerLogo" class="company-logo" alt="LOGO" />
       <div id="headerLogoPh" class="company-logo-ph">LOGO</div>
       <div class="company-meta">
-        <div class="company-name" id="headerCompanyName">ระบบบันทึกสแกนพัสดุ</div>
-        <div class="company-sub" id="headerCompanySub">ตั้งค่าข้อมูลบริษัทได้ที่เมนู ตั้งค่าระบบ</div>
+        <div class="app-brand">Order Lists by DFN’s</div>
+        <div class="company-name" id="headerCompanyName">ตั้งค่าชื่อบริษัทได้ในตั้งค่า</div>
+        <div class="company-tax" id="headerCompanyTax">เลขประจำตัวผู้เสียภาษี: -</div>
+        <div class="company-addr" id="headerCompanyAddr">ที่อยู่: -</div>
       </div>
     </div>
     <div class="topbar-right">
-      <div class="sync-pill offline" id="syncPill">
-        <span class="sync-dot"></span>
-        <span class="label" id="syncText">กำลังเชื่อมต่อ...</span>
+      <div class="topbar-actions">
+        <div class="sync-pill offline" id="syncPill"><span class="sync-dot"></span><span id="syncText">กำลังเชื่อม...</span></div>
+        <button class="icon-btn" onclick="location.reload()" title="รีเฟรช" aria-label="Refresh">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
       </div>
       <div class="clock" id="liveClock">--/--/---- | --:--:--</div>
-      <button class="icon-btn" onclick="location.reload()" title="รีเฟรชหน้าเว็บ" aria-label="Refresh">
-        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-      </button>
     </div>
   </header>
 
   <!-- Left Sidebar (Desktop) -->
   <aside class="sidebar">
-    <button class="nav-item active" data-tab="overview">
-      <span class="nav-item-left">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        <span>ภาพรวม</span>
-      </span>
-    </button>
-    <button class="nav-item" data-tab="scan">
-      <span class="nav-item-left">
-        <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
-        <span>สแกนพัสดุ</span>
-      </span>
-    </button>
-    <button class="nav-item" data-tab="pending">
-      <span class="nav-item-left">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        <span>รอกรอกข้อมูล</span>
-      </span>
-      <span class="badge" id="navPendingBadge">0</span>
-    </button>
-    <button class="nav-item" data-tab="import">
-      <span class="nav-item-left">
-        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <span>นำเข้าไฟล์ออเดอร์</span>
-      </span>
-    </button>
-    <button class="nav-item" data-tab="history">
-      <span class="nav-item-left">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <span>ประวัติ &amp; PDF</span>
-      </span>
-    </button>
-    <button class="nav-item" data-tab="settings">
-      <span class="nav-item-left">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.08 1.24.49 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>ตั้งค่าระบบ</span>
-      </span>
-    </button>
+    <button class="nav-item active" data-tab="overview"><span class="nav-item-left"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>ภาพรวม</span></span></button>
+    <button class="nav-item" data-tab="scan"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg><span>สแกนพัสดุ</span></span></button>
+    <button class="nav-item" data-tab="pending"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>รอกรอกข้อมูล</span></span><span class="badge" id="navPendingBadge">0</span></button>
+    <button class="nav-item" data-tab="import"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>นำเข้าไฟล์ออเดอร์</span></span></button>
+    <button class="nav-item" data-tab="history"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>ประวัติ &amp; PDF</span></span></button>
+    <button class="nav-item" data-tab="settings"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.08 1.24.49 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>ตั้งค่าระบบ</span></span></button>
   </aside>
 
-  <!-- Main Content -->
   <main class="main-content no-print">
     <div class="container">
 
@@ -686,78 +613,47 @@
         <div class="page-header">
           <div>
             <div class="page-title">ภาพรวมทั้งหมด</div>
-            <div class="page-sub">อัปเดตข้อมูลเรียลไทม์จาก Firebase ทุกเครื่อง</div>
+            <div class="page-sub">ข้อมูลซิงก์เรียลไทม์ทุกเครื่อง</div>
           </div>
           <div class="toolbar">
             <button class="btn btn-sm" onclick="switchTab('scan')">+ สแกนพัสดุ</button>
-            <button class="btn btn-sm btn-outline" onclick="switchTab('history')">สรุป PDF ประจำเดือน</button>
+            <button class="btn btn-sm btn-outline" onclick="switchTab('history')">สรุป PDF</button>
           </div>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-top">
-              <span class="kpi-label">สแกนแล้ววันนี้</span>
-              <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-            </div>
+            <div class="kpi-top"><span class="kpi-label">สแกนแล้ววันนี้</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div></div>
             <div class="kpi-val"><span id="ovTodayCount">0</span><span class="kpi-unit">กล่อง</span></div>
             <div class="kpi-sub">ลำดับต่อเนื่องประจำวัน</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-top">
-              <span class="kpi-label">ยอดรวมวันนี้</span>
-              <div class="kpi-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-            </div>
+            <div class="kpi-top"><span class="kpi-label">ยอดรวมวันนี้</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div>
             <div class="kpi-val"><span id="ovTodaySales">0</span><span class="kpi-unit">บาท</span></div>
-            <div class="kpi-sub">เฉพาะใบที่จับคู่/กรอกยอดแล้ว</div>
+            <div class="kpi-sub">เฉพาะใบที่ระบุยอดแล้ว</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-top">
-              <span class="kpi-label">ยอดส่งเดือนนี้</span>
-              <div class="kpi-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-            </div>
+            <div class="kpi-top"><span class="kpi-label">ยอดส่งเดือนนี้</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div></div>
             <div class="kpi-val"><span id="ovMonthCount">0</span><span class="kpi-unit">ออเดอร์</span></div>
             <div class="kpi-sub" id="ovMonthSalesSub">ยอดรวม 0 บาท</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-top">
-              <span class="kpi-label">รอกรอกข้อมูล</span>
-              <div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-            </div>
+            <div class="kpi-top"><span class="kpi-label">รอกรอกข้อมูล</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div></div>
             <div class="kpi-val"><span id="ovPendingCount">0</span><span class="kpi-unit">รายการ</span></div>
-            <div class="kpi-sub">ออเดอร์ที่ยังไม่มีรายละเอียด</div>
+            <div class="kpi-sub">ยังไม่มีรายละเอียด</div>
           </div>
         </div>
 
         <div class="overview-grid">
-          <div class="card" style="margin-bottom:0;">
-            <div class="card-head">สัดส่วนยอดสแกนวันนี้ตามช่องทาง</div>
-            <div class="card-body" id="ovChannelStats"></div>
-          </div>
-          <div class="card" style="margin-bottom:0;">
-            <div class="card-head">สัดส่วนยอดสแกนวันนี้ตามขนส่ง</div>
-            <div class="card-body" id="ovCourierStats"></div>
-          </div>
+          <div class="card" style="margin-bottom:0;"><div class="card-head">สัดส่วนยอดสแกนวันนี้ตามช่องทาง</div><div class="card-body" id="ovChannelStats"></div></div>
+          <div class="card" style="margin-bottom:0;"><div class="card-head">สัดส่วนยอดสแกนวันนี้ตามขนส่ง</div><div class="card-body" id="ovCourierStats"></div></div>
         </div>
 
-        <div class="card" style="margin-top:16px;">
-          <div class="card-head">
-            <span>รายการสแกนล่าสุดวันนี้</span>
-            <button class="btn btn-sm btn-outline" onclick="switchTab('pending')">ไปหน้ารอกรอกข้อมูล</button>
-          </div>
+        <div class="card" style="margin-top:14px;">
+          <div class="card-head"><span>รายการสแกนล่าสุดวันนี้</span></div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th style="width:60px; text-align:center;">ลำดับ</th>
-                  <th style="width:85px;">เวลา</th>
-                  <th>เลขพัสดุ</th>
-                  <th>ช่องทาง</th>
-                  <th>ขนส่ง</th>
-                  <th>สถานะ</th>
-                  <th style="text-align:right;">ยอดขาย</th>
-                </tr>
-              </thead>
+              <thead><tr><th style="width:55px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th style="text-align:right;">ยอดขาย</th></tr></thead>
               <tbody id="ovRecentBody"></tbody>
             </table>
           </div>
@@ -766,25 +662,36 @@
 
       <!-- SCAN -->
       <section class="tab-panel" id="tab-scan">
-        <div class="page-header">
-          <div class="page-title">สแกนพัสดุ</div>
+        <div class="page-header"><div class="page-title">สแกนพัสดุ</div></div>
+
+        <!-- Mobile & iPad ONLY Camera Actions -->
+        <div class="mobile-cam-actions">
+          <button class="cam-btn" id="btnOpenBarcodeCam">
+            <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+            สแกนบาร์โค้ด
+          </button>
+          <button class="cam-btn ai" id="btnOpenOcrCam">
+            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            ถ่ายใบออเดอร์ (AI)
+          </button>
         </div>
+
         <div class="card">
           <div class="card-head">
             <span>แผงควบคุมการสแกน</span>
-            <span style="font-size:12px; font-weight:400; color:#64748b;">JTTH สลับเป็น J&amp;T อัตโนมัติ • TH ยึดตามปุ่มขนส่ง</span>
+            <span style="font-size:11.5px; font-weight:400; color:#6e6e73;">JTTH สลับ J&amp;T อัตโนมัติ • ยิงรัวๆ ได้เลย</span>
           </div>
           <div class="card-body">
             <div class="row-group">
               <span class="row-label">ช่องทางการขาย</span>
-              <div class="pill-wrap" id="channelPills"></div>
+              <div class="pill-grid" id="channelPills"></div>
             </div>
             <div class="row-group">
               <span class="row-label">ขนส่ง</span>
-              <div class="pill-wrap" id="courierPills"></div>
+              <div class="pill-grid" id="courierPills"></div>
             </div>
             <div class="row-group" style="margin-bottom:0;">
-              <span class="row-label">ยิงบาร์โค้ด หรือพิมพ์เลขพัสดุแล้วกด Enter</span>
+              <span class="row-label">ยิงบาร์โค้ด (บันทึกอัตโนมัติพร้อมยิงชิ้นถัดไปทันที)</span>
               <div class="scan-row">
                 <input type="text" id="barcodeInput" class="scan-input" placeholder="เช่น JTTH211550183563..." autocomplete="off" />
                 <button class="btn" id="btnManualScan">บันทึกสแกน</button>
@@ -797,22 +704,11 @@
         <div class="card">
           <div class="card-head">
             <span>รายการที่สแกนวันนี้</span>
-            <button class="btn btn-sm btn-outline" id="btnExportToday">Export CSV วันนี้</button>
+            <button class="btn btn-sm btn-outline" id="btnExportToday">Export CSV</button>
           </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th style="width:60px; text-align:center;">ลำดับ</th>
-                  <th style="width:85px;">เวลา</th>
-                  <th>เลขพัสดุ</th>
-                  <th>ช่องทาง</th>
-                  <th>ขนส่ง</th>
-                  <th>สถานะ</th>
-                  <th>รายละเอียดออเดอร์</th>
-                  <th style="text-align:right;">ยอดขาย</th>
-                </tr>
-              </thead>
+              <thead><tr><th style="width:55px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th>รายละเอียดออเดอร์</th><th style="text-align:right;">ยอดขาย</th></tr></thead>
               <tbody id="todayTableBody"></tbody>
             </table>
           </div>
@@ -828,16 +724,7 @@
         <div class="card">
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>วันที่ / เวลา</th>
-                  <th>เลขพัสดุ</th>
-                  <th>ช่องทาง / ขนส่ง</th>
-                  <th style="width:260px;">รายละเอียดออเดอร์</th>
-                  <th style="width:130px;">ยอดขาย (บาท)</th>
-                  <th style="width:90px;">บันทึก</th>
-                </tr>
-              </thead>
+              <thead><tr><th>วันที่ / เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง / ขนส่ง</th><th style="width:240px;">รายละเอียดออเดอร์</th><th style="width:120px;">ยอดขาย (บาท)</th><th style="width:80px;">บันทึก</th></tr></thead>
               <tbody id="pendingTableBody"></tbody>
             </table>
           </div>
@@ -846,85 +733,67 @@
 
       <!-- IMPORT -->
       <section class="tab-panel" id="tab-import">
-        <div class="page-header">
-          <div class="page-title">นำเข้าไฟล์ออเดอร์</div>
-        </div>
+        <div class="page-header"><div class="page-title">นำเข้าไฟล์ออเดอร์</div></div>
         <div class="card">
-          <div class="card-head">อัปโหลดไฟล์ CSV เพื่อจับคู่ยอดขายอัตโนมัติ</div>
+          <div class="card-head">อัปโหลดไฟล์ CSV จับคู่ยอดขายอัตโนมัติ</div>
           <div class="card-body">
-            <p style="font-size:13px; color:#64748b; margin-bottom:12px;">
-              รูปแบบคอลัมน์: <strong>tracking_no, amount, detail, channel</strong><br />
-              ตัวอย่าง: <code>JTTH211550183563,250,คุกกี้บราวนี่ออริจินอล 5 ชิ้น x1,TikTok</code>
-            </p>
-            <div class="toolbar" style="margin-bottom:10px;">
+            <p style="font-size:12.5px; color:#6e6e73; margin-bottom:10px;">รูปแบบ: <strong>tracking_no, amount, detail, channel</strong></p>
+            <div class="toolbar">
               <input type="file" id="csvFileInput" accept=".csv,.txt" class="input" style="max-width:300px;" />
-              <button class="btn" id="btnRematch">จับคู่ข้อมูลซ้ำ (Re-match)</button>
+              <button class="btn" id="btnRematch">จับคู่ซ้ำ (Re-match)</button>
             </div>
             <div class="alert" id="importAlert"></div>
           </div>
         </div>
-
         <div class="card">
           <div class="card-head">
-            <span>ข้อมูลออเดอร์ในระบบจับคู่ (<span id="orderDbLabel">0</span> รายการ)</span>
-            <button class="btn btn-sm btn-outline" id="btnClearOrderDb">ล้างข้อมูลจับคู่</button>
+            <span>ข้อมูลจับคู่ (<span id="orderDbLabel">0</span> รายการ)</span>
+            <button class="btn btn-sm btn-outline" id="btnClearOrderDb">ล้างข้อมูล</button>
           </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>เลขพัสดุ</th>
-                  <th>ช่องทาง</th>
-                  <th>รายละเอียดสินค้า</th>
-                  <th style="text-align:right;">ยอดขาย</th>
-                </tr>
-              </thead>
+              <thead><tr><th>เลขพัสดุ</th><th>ช่องทาง</th><th>รายละเอียด</th><th style="text-align:right;">ยอดขาย</th></tr></thead>
               <tbody id="orderDbBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- HISTORY & MONTHLY PDF -->
+      <!-- HISTORY (REDESIGNED CLEAN) -->
       <section class="tab-panel" id="tab-history">
         <div class="page-header">
           <div>
-            <div class="page-title">ประวัติ &amp; สรุป PDF ประจำเดือน</div>
-            <div class="page-sub">เลือกเดือนเพื่อบันทึกเป็นรายงาน PDF สรุปจำนวนบ้านและออเดอร์</div>
+            <div class="page-title">ประวัติ &amp; PDF</div>
+            <div class="page-sub">เลือกเดือนเพื่อบันทึก PDF สรุปจำนวนบ้านและออเดอร์</div>
           </div>
-          <div class="toolbar">
-            <input type="month" id="pdfMonthInput" class="input" style="width:165px;" />
-            <button class="btn" id="btnPrintMonthlyPdf">บันทึก PDF ประจำเดือน</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">สรุปรายงานประจำเดือน (PDF)</div>
+          <div class="card-body">
+            <div class="toolbar">
+              <input type="month" id="pdfMonthInput" class="input" style="flex:1; min-width:150px;" />
+              <button class="btn" id="btnPrintMonthlyPdf">บันทึก PDF ประจำเดือน</button>
+            </div>
           </div>
         </div>
 
         <div class="card">
           <div class="card-head">
-            <span>ค้นหาและส่งออกหลักฐานการสแกน</span>
-            <button class="btn btn-sm btn-outline" id="btnExportAll">Export CSV ตามตัวกรอง</button>
+            <span>ค้นหาหลักฐานการสแกน</span>
+            <button class="btn btn-sm btn-outline" id="btnExportAll">Export CSV</button>
           </div>
-          <div class="card-body">
-            <div class="toolbar">
-              <input type="text" id="histSearch" class="input" placeholder="ค้นหาเลขพัสดุ หรือรายละเอียด..." style="max-width:250px;" />
-              <input type="date" id="histDate" class="input" style="max-width:170px;" />
-              <select id="histCourier" class="input" style="max-width:170px;"></select>
-              <button class="btn btn-outline" id="btnResetHistFilter">ล้างตัวกรอง</button>
+          <div class="card-body" style="border-bottom:1px solid var(--border);">
+            <div class="filter-grid">
+              <input type="text" id="histSearch" class="input full" placeholder="ค้นหาเลขพัสดุ / รายละเอียด..." />
+              <input type="date" id="histDate" class="input" />
+              <select id="histCourier" class="input"></select>
+              <button class="btn btn-outline full" id="btnResetHistFilter">ล้างตัวกรอง</button>
             </div>
           </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>ลำดับ</th>
-                  <th>วันที่ / เวลา</th>
-                  <th>เลขพัสดุ</th>
-                  <th>ช่องทาง</th>
-                  <th>ขนส่ง</th>
-                  <th>สถานะ</th>
-                  <th>รายละเอียดออเดอร์</th>
-                  <th style="text-align:right;">ยอดขาย</th>
-                </tr>
-              </thead>
+              <thead><tr><th style="width:50px;">ลำดับ</th><th>วันที่ / เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th>รายละเอียด</th><th style="text-align:right;">ยอดขาย</th></tr></thead>
               <tbody id="historyTableBody"></tbody>
             </table>
           </div>
@@ -933,160 +802,92 @@
 
       <!-- SETTINGS HUB -->
       <section class="tab-panel" id="tab-settings">
-        <div class="page-header">
-          <div class="page-title">ตั้งค่าระบบ</div>
-        </div>
+        <div class="page-header"><div class="page-title">ตั้งค่าระบบ</div></div>
 
         <div id="settings-hub" class="settings-subpage active">
           <div class="settings-menu-grid">
-            <button class="settings-tile" onclick="openSettingSub('company')">
-              <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg></div>
-              <div>
-                <div class="tile-title">แก้ไขข้อมูลบริษัท &amp; โลโก้</div>
-                <div class="tile-desc">ชื่อบริษัท เลขผู้เสียภาษี ที่อยู่ และรูปโลโก้ (ซิงก์ทุกเครื่อง)</div>
-              </div>
-            </button>
-            <button class="settings-tile" onclick="openSettingSub('channels')">
-              <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
-              <div>
-                <div class="tile-title">จัดการช่องทางการขาย</div>
-                <div class="tile-desc">เพิ่ม หรือลบช่องทาง เช่น TikTok, Shopee, LineOA</div>
-              </div>
-            </button>
-            <button class="settings-tile" onclick="openSettingSub('couriers')">
-              <div class="tile-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-              <div>
-                <div class="tile-title">จัดการขนส่ง</div>
-                <div class="tile-desc">เพิ่ม หรือลบรายชื่อขนส่ง J&amp;T, Flash, SPX</div>
-              </div>
-            </button>
-            <button class="settings-tile" onclick="openSettingSub('scan')">
-              <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/></svg></div>
-              <div>
-                <div class="tile-title">ตั้งค่าสแกน &amp; สถานะเริ่มต้น</div>
-                <div class="tile-desc">เสียงแจ้งเตือนสแกนผ่าน/ซ้ำ และข้อความสถานะย่อ</div>
-              </div>
-            </button>
+            <button class="settings-tile" onclick="openSettingSub('company')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg></div><div><div class="tile-title">แก้ไขข้อมูลบริษัท &amp; โลโก้</div><div class="tile-desc">ชื่อบริษัท เลขผู้เสียภาษี ที่อยู่ และรูปโลโก้</div></div></button>
+            <button class="settings-tile" onclick="openSettingSub('channels')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div><div class="tile-title">จัดการช่องทางการขาย</div><div class="tile-desc">เพิ่ม หรือลบช่องทาง TikTok, Shopee, LineOA</div></div></button>
+            <button class="settings-tile" onclick="openSettingSub('couriers')"><div class="tile-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="tile-title">จัดการขนส่ง</div><div class="tile-desc">เพิ่ม หรือลบรายชื่อขนส่ง J&amp;T, Flash, SPX</div></div></button>
+            <button class="settings-tile" onclick="openSettingSub('scan')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/></svg></div><div><div class="tile-title">ตั้งค่าสแกน &amp; สถานะเริ่มต้น</div><div class="tile-desc">เสียงแจ้งเตือนสแกนผ่าน/ซ้ำ และสถานะย่อ</div></div></button>
           </div>
         </div>
 
         <div id="settings-company" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
-          <div class="card">
-            <div class="card-head">แก้ไขข้อมูลบริษัท &amp; โลโก้</div>
-            <div class="card-body">
-              <div class="row-group">
-                <span class="row-label">โลโก้บริษัท (แยกจากรูปปกหน้าจอโฮม)</span>
-                <div class="toolbar">
-                  <img id="settingsLogoPreview" class="logo-preview" alt="LOGO" style="display:none;" />
-                  <input type="file" id="logoFileInput" accept="image/*" class="input" style="max-width:250px;" />
-                  <button class="btn btn-outline btn-sm" id="btnRemoveLogo">ลบโลโก้</button>
-                </div>
-              </div>
-              <div class="row-group">
-                <span class="row-label">ชื่อบริษัท</span>
-                <input type="text" id="companyNameInput" class="input" placeholder="กรอกชื่อบริษัท" />
-              </div>
-              <div class="row-group">
-                <span class="row-label">หมายเลขผู้เสียภาษี</span>
-                <input type="text" id="companyTaxInput" class="input" placeholder="กรอกเลขประจำตัวผู้เสียภาษี 13 หลัก" />
-              </div>
-              <div class="row-group">
-                <span class="row-label">ที่อยู่บริษัท</span>
-                <textarea id="companyAddressInput" class="input" placeholder="กรอกที่อยู่บริษัท"></textarea>
-              </div>
-              <button class="btn" id="btnSaveCompany">บันทึกข้อมูลบริษัท</button>
-              <div class="alert" id="companyAlert"></div>
-            </div>
-          </div>
+          <div class="card"><div class="card-head">แก้ไขข้อมูลบริษัท &amp; โลโก้</div><div class="card-body">
+            <div class="row-group"><span class="row-label">โลโก้บริษัท</span><div class="toolbar"><img id="settingsLogoPreview" class="logo-preview" alt="LOGO" style="display:none;" /><input type="file" id="logoFileInput" accept="image/*" class="input" style="max-width:250px;" /><button class="btn btn-outline btn-sm" id="btnRemoveLogo">ลบโลโก้</button></div></div>
+            <div class="row-group"><span class="row-label">ชื่อบริษัท</span><input type="text" id="companyNameInput" class="input" /></div>
+            <div class="row-group"><span class="row-label">หมายเลขผู้เสียภาษี</span><input type="text" id="companyTaxInput" class="input" /></div>
+            <div class="row-group"><span class="row-label">ที่อยู่บริษัท</span><textarea id="companyAddressInput" class="input"></textarea></div>
+            <button class="btn" id="btnSaveCompany">บันทึกข้อมูลบริษัท</button>
+            <div class="alert" id="companyAlert"></div>
+          </div></div>
         </div>
 
         <div id="settings-channels" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
-          <div class="card">
-            <div class="card-head">จัดการช่องทางการขาย</div>
-            <div class="card-body">
-              <div class="toolbar" style="margin-bottom:12px;">
-                <input type="text" id="newChannelInput" class="input" placeholder="เพิ่มช่องทาง เช่น Lazada, หน้าร้าน" style="flex:1;" />
-                <button class="btn" id="btnAddChannel">+ เพิ่ม</button>
-              </div>
-              <div id="settingsChannelList"></div>
-            </div>
-          </div>
+          <div class="card"><div class="card-head">จัดการช่องทางการขาย</div><div class="card-body">
+            <div class="toolbar" style="margin-bottom:12px;"><input type="text" id="newChannelInput" class="input" placeholder="เพิ่มช่องทาง..." style="flex:1;" /><button class="btn" id="btnAddChannel">+ เพิ่ม</button></div>
+            <div id="settingsChannelList"></div>
+          </div></div>
         </div>
 
         <div id="settings-couriers" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
-          <div class="card">
-            <div class="card-head">จัดการขนส่ง</div>
-            <div class="card-body">
-              <div class="toolbar" style="margin-bottom:12px;">
-                <input type="text" id="newCourierInput" class="input" placeholder="เพิ่มขนส่ง เช่น Kerry, ไปรษณีย์ไทย" style="flex:1;" />
-                <button class="btn" id="btnAddCourier">+ เพิ่ม</button>
-              </div>
-              <div id="settingsCourierList"></div>
-            </div>
-          </div>
+          <div class="card"><div class="card-head">จัดการขนส่ง</div><div class="card-body">
+            <div class="toolbar" style="margin-bottom:12px;"><input type="text" id="newCourierInput" class="input" placeholder="เพิ่มขนส่ง..." style="flex:1;" /><button class="btn" id="btnAddCourier">+ เพิ่ม</button></div>
+            <div id="settingsCourierList"></div>
+          </div></div>
         </div>
 
         <div id="settings-scan" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
-          <div class="card">
-            <div class="card-head">ตั้งค่าสแกน &amp; สถานะเริ่มต้น</div>
-            <div class="card-body">
-              <div class="row-group">
-                <label style="font-size:13px; display:flex; align-items:center; gap:8px; cursor:pointer;">
-                  <input type="checkbox" id="chkSound" checked /> เปิดเสียงแจ้งเตือนสแกนผ่าน / สแกนซ้ำ
-                </label>
-              </div>
-              <div class="row-group" style="max-width:340px;">
-                <span class="row-label">ข้อความสถานะย่อเมื่อสแกนเสร็จ</span>
-                <input type="text" id="defaultStatusInput" class="input" />
-              </div>
-              <button class="btn" id="btnSaveSettings">บันทึกการตั้งค่า</button>
-              <div class="alert" id="scanSettingAlert"></div>
-            </div>
-          </div>
+          <div class="card"><div class="card-head">ตั้งค่าสแกน &amp; สถานะเริ่มต้น</div><div class="card-body">
+            <div class="row-group"><label style="font-size:13.5px; display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="chkSound" checked /> เปิดเสียงแจ้งเตือนสแกนผ่าน / สแกนซ้ำ</label></div>
+            <div class="row-group" style="max-width:340px;"><span class="row-label">ข้อความสถานะย่อเมื่อสแกนเสร็จ</span><input type="text" id="defaultStatusInput" class="input" /></div>
+            <button class="btn" id="btnSaveSettings">บันทึกการตั้งค่า</button>
+            <div class="alert" id="scanSettingAlert"></div>
+          </div></div>
         </div>
       </section>
 
     </div>
   </main>
 
+  <!-- Camera / AI OCR Modal -->
+  <div class="cam-modal" id="camModal">
+    <div class="cam-top">
+      <strong id="camTitle">สแกนบาร์โค้ดด้วยกล้อง</strong>
+      <button class="btn btn-sm btn-outline" id="btnCloseCam" style="color:#000; background:#fff;">ปิด ✕</button>
+    </div>
+    <div class="cam-stage">
+      <video id="camVideo" class="cam-video" playsinline autoplay muted></video>
+      <div id="camFrame" class="cam-frame">
+        <div class="scan-laser" id="camLaser"></div>
+      </div>
+    </div>
+    <div class="cam-bottom">
+      <div class="cam-status" id="camStatus">เล็งบาร์โค้ดให้อยู่ในกรอบสีขาว ระบบจะบันทึกอัตโนมัติ</div>
+      <button class="btn" id="btnCaptureOcr" style="display:none; width:100%; background:#30d158; border-color:#30d158; color:#000; font-size:15px;">ถ่ายภาพและให้ AI อ่านใบออเดอร์</button>
+    </div>
+  </div>
+
   <!-- Printable A4 Report Area -->
   <div id="printReportArea"></div>
 
   <!-- Floating Bottom Nav (Mobile) -->
   <nav class="bottom-nav">
-    <button class="bnav-item active" data-tab="overview">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-      <span>ภาพรวม</span>
-    </button>
-    <button class="bnav-item" data-tab="scan">
-      <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
-      <span>สแกน</span>
-    </button>
-    <button class="bnav-item" data-tab="pending">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      <span>รอกรอก</span>
-      <span class="bnav-dot" id="bnavPendingBadge">0</span>
-    </button>
-    <button class="bnav-item" data-tab="history">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <span>ประวัติ</span>
-    </button>
-    <button class="bnav-item" data-tab="settings">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.08 1.24.49 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span>ตั้งค่า</span>
-    </button>
+    <button class="bnav-item active" data-tab="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>ภาพรวม</span></button>
+    <button class="bnav-item" data-tab="scan"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg><span>สแกน</span></button>
+    <button class="bnav-item" data-tab="pending"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>รอกรอก</span><span class="bnav-dot" id="bnavPendingBadge">0</span></button>
+    <button class="bnav-item" data-tab="history"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>ประวัติ</span></button>
+    <button class="bnav-item" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.08 1.24.49 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>ตั้งค่า</span></button>
   </nav>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getFirestore, doc, setDoc, onSnapshot,
-      collection, updateDoc, deleteDoc, getDocs
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyB0NUArDH1QwYUsTc0omDAtZ77Z1LGKP0o",
@@ -1100,7 +901,6 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-
     const SETTINGS_DOC = doc(db, "config", "main");
     const ORDERDB_DOC = doc(db, "config", "orderDb");
     const SCANS_COL = collection(db, "scans");
@@ -1117,14 +917,24 @@
       orderDb: {}
     };
 
-    const syncPill = document.getElementById("syncPill");
-    const syncText = document.getElementById("syncText");
-    function setSynced(ok, label) {
-      syncPill.classList.toggle("offline", !ok);
-      syncText.textContent = label;
+    function getBrandColorKey(name) {
+      const n = (name || "").toLowerCase();
+      if (n.includes("tiktok")) return "tiktok";
+      if (n.includes("shopee") && !n.includes("spx")) return "shopee";
+      if (n.includes("spx")) return "shopee";
+      if (n.includes("line")) return "line";
+      if (n.includes("facebook") || n.includes("fb")) return "facebook";
+      if (n.includes("ig") || n.includes("instagram")) return "ig";
+      if (n.includes("เคลม") || n.includes("claim")) return "claim";
+      if (n.includes("j&t") || n.includes("jt")) return "jt";
+      return "default";
     }
 
-    // Real-time Listeners
+    function setSynced(ok, label) {
+      document.getElementById("syncPill").classList.toggle("offline", !ok);
+      document.getElementById("syncText").textContent = label;
+    }
+
     onSnapshot(SETTINGS_DOC, snap => {
       if (snap.exists()) {
         const d = snap.data();
@@ -1134,9 +944,9 @@
         if (d.defaultStatus) state.defaultStatus = d.defaultStatus;
         if (typeof d.soundEnabled === "boolean") state.soundEnabled = d.soundEnabled;
       }
-      setSynced(true, "ซิงก์ออนไลน์แล้ว");
+      setSynced(true, "ออนไลน์");
       renderAll();
-    }, () => setSynced(false, "เชื่อมต่อไม่ได้"));
+    }, () => setSynced(false, "ออฟไลน์"));
 
     onSnapshot(ORDERDB_DOC, snap => {
       state.orderDb = snap.exists() ? (snap.data().map || {}) : {};
@@ -1148,9 +958,9 @@
       snap.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
       list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       state.scans = list;
-      setSynced(true, "ซิงก์ออนไลน์แล้ว");
+      setSynced(true, "ออนไลน์");
       renderAll();
-    }, () => setSynced(false, "เชื่อมต่อไม่ได้"));
+    }, () => setSynced(false, "ออฟไลน์"));
 
     async function saveConfig() {
       await setDoc(SETTINGS_DOC, {
@@ -1168,13 +978,12 @@
     }
     function getMonthStr() { return getTodayStr().slice(0, 7); }
     function getTimeStr() { return new Date().toLocaleTimeString("th-TH", { hour12: false }); }
-
     document.getElementById("pdfMonthInput").value = getMonthStr();
 
     function updateClock() {
       const d = new Date();
       document.getElementById("liveClock").textContent =
-        `${d.toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "numeric" })} | ${d.toLocaleTimeString("th-TH", { hour12: false })}`;
+        `${d.toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "numeric" })} • ${d.toLocaleTimeString("th-TH", { hour12: false })}`;
     }
     setInterval(updateClock, 1000); updateClock();
 
@@ -1186,11 +995,14 @@
         const gain = ctx.createGain();
         osc.connect(gain); gain.connect(ctx.destination);
         if (type === "ok") {
-          osc.frequency.value = 880; gain.gain.value = 0.07; osc.start();
+          osc.frequency.value = 1046; gain.gain.value = 0.08; osc.start();
           setTimeout(() => { osc.stop(); ctx.close(); }, 90);
         } else {
-          osc.type = "sawtooth"; osc.frequency.value = 240; gain.gain.value = 0.1; osc.start();
-          setTimeout(() => { osc.stop(); ctx.close(); }, 300);
+          // Double warning beep for duplicate
+          osc.type = "sawtooth"; osc.frequency.value = 260; gain.gain.value = 0.14; osc.start();
+          setTimeout(() => { gain.gain.value = 0; }, 120);
+          setTimeout(() => { gain.gain.value = 0.14; }, 190);
+          setTimeout(() => { osc.stop(); ctx.close(); }, 360);
         }
       } catch {}
     }
@@ -1201,7 +1013,6 @@
       el.className = `alert show ${kind}`;
     }
 
-    // Navigation
     window.switchTab = target => {
       document.querySelectorAll(".nav-item, .bnav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${target}`));
@@ -1211,36 +1022,27 @@
       renderAll();
     };
     document.querySelectorAll(".nav-item, .bnav-item").forEach(btn => btn.addEventListener("click", () => window.switchTab(btn.dataset.tab)));
-
     window.openSettingSub = sub => {
       document.querySelectorAll(".settings-subpage").forEach(el => el.classList.remove("active"));
       document.getElementById(`settings-${sub}`).classList.add("active");
     };
 
-    // Company Header (Separated strictly from Home Screen cover)
     function renderCompanyHeader() {
       const c = state.company;
       const logoEl = document.getElementById("headerLogo");
       const phEl = document.getElementById("headerLogoPh");
       const prevEl = document.getElementById("settingsLogoPreview");
-
       if (c.logo) {
-        logoEl.src = c.logo; logoEl.classList.add("show");
-        phEl.classList.add("hide");
+        logoEl.src = c.logo; logoEl.classList.add("show"); phEl.classList.add("hide");
         prevEl.src = c.logo; prevEl.style.display = "block";
       } else {
-        logoEl.classList.remove("show");
-        phEl.classList.remove("hide");
-        prevEl.style.display = "none";
+        logoEl.classList.remove("show"); phEl.classList.remove("hide"); prevEl.style.display = "none";
       }
-      document.getElementById("headerCompanyName").textContent = c.name || "ระบบบันทึกสแกนพัสดุ";
-      document.getElementById("headerCompanySub").textContent =
-        (c.taxId || c.address)
-          ? `เลขผู้เสียภาษี: ${c.taxId || "-"}  |  ${c.address || "-"}`
-          : "ตั้งค่าข้อมูลบริษัทได้ที่เมนู ตั้งค่าระบบ";
+      document.getElementById("headerCompanyName").textContent = c.name || "ตั้งค่าชื่อบริษัทได้ในตั้งค่า";
+      document.getElementById("headerCompanyTax").textContent = `เลขประจำตัวผู้เสียภาษี: ${c.taxId || "-"}`;
+      document.getElementById("headerCompanyAddr").textContent = c.address || "ที่อยู่: -";
     }
 
-    // Compress uploaded logo so it fits nicely in Firestore
     document.getElementById("logoFileInput").addEventListener("change", e => {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
@@ -1248,48 +1050,34 @@
         const img = new Image();
         img.onload = async () => {
           const canvas = document.createElement("canvas");
-          const max = 240;
-          let w = img.width, h = img.height;
-          if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
-          else if (h > max) { w = Math.round(w * max / h); h = max; }
-          canvas.width = w; canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          const max = 240; let w = img.width, h = img.height;
+          if (w > h && w > max) { h = Math.round(h * max / w); w = max; } else if (h > max) { w = Math.round(w * max / h); h = max; }
+          canvas.width = w; canvas.height = h; canvas.getContext("2d").drawImage(img, 0, 0, w, h);
           state.company.logo = canvas.toDataURL("image/jpeg", 0.85);
-          renderCompanyHeader();
-          await saveConfig();
+          renderCompanyHeader(); await saveConfig();
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
-
-    document.getElementById("btnRemoveLogo").addEventListener("click", async () => {
-      state.company.logo = "";
-      document.getElementById("logoFileInput").value = "";
-      renderCompanyHeader();
-      await saveConfig();
-    });
-
+    document.getElementById("btnRemoveLogo").addEventListener("click", async () => { state.company.logo = ""; renderCompanyHeader(); await saveConfig(); });
     document.getElementById("btnSaveCompany").addEventListener("click", async () => {
       state.company.name = document.getElementById("companyNameInput").value.trim();
       state.company.taxId = document.getElementById("companyTaxInput").value.trim();
       state.company.address = document.getElementById("companyAddressInput").value.trim();
-      await saveConfig();
-      showAlert("companyAlert", "บันทึกข้อมูลบริษัทลงฐานข้อมูลกลางแล้ว ซิงก์ทุกเครื่องทันทีครับ", "ok");
+      await saveConfig(); showAlert("companyAlert", "บันทึกข้อมูลบริษัทเรียบร้อยแล้ว", "ok");
     });
 
-    // Scan Logic
-    async function handleScan() {
-      const input = document.getElementById("barcodeInput");
-      const raw = input.value.trim().toUpperCase();
-      input.value = ""; input.focus();
+    // Core Rapid Scan Function
+    async function processScanCode(rawCode, extraDetail = "") {
+      const raw = (rawCode || "").trim().toUpperCase();
       if (!raw) return;
 
       const dup = state.scans.find(s => s.tracking === raw);
       if (dup) {
         playBeep("dup");
-        showAlert("scanAlert", `พัสดุซ้ำ: ${raw} ถูกสแกนแล้วเมื่อ ${dup.date} เวลา ${dup.time} (ลำดับที่ ${dup.seq})`, "dup");
-        return;
+        showAlert("scanAlert", `สแกนซ้ำ! ${raw} บันทึกแล้วเมื่อ ${dup.date} เวลา ${dup.time} (ลำดับที่ ${dup.seq})`, "dup");
+        return false;
       }
 
       let courier = state.selectedCourier;
@@ -1310,49 +1098,141 @@
         channel: matched?.channel || state.selectedChannel,
         courier,
         status: state.defaultStatus,
-        detail: matched?.detail || "",
+        detail: extraDetail || matched?.detail || "",
         amount: matched?.amount != null ? Number(matched.amount) : null,
         createdAt: Date.now()
       };
 
       await setDoc(doc(SCANS_COL, raw), record);
       playBeep("ok");
-      showAlert("scanAlert", matched
-        ? `บันทึกลำดับที่ ${record.seq}: ${raw} — พบยอด ${Number(record.amount).toLocaleString()} บาท`
-        : `บันทึกลำดับที่ ${record.seq}: ${raw} — ส่งเข้า "รอกรอกข้อมูล"`, "ok");
+      showAlert("scanAlert", `บันทึกลำดับที่ ${record.seq}: ${raw}${record.amount != null ? ` (${Number(record.amount).toLocaleString()} บาท)` : ""}`, "ok");
+      return true;
     }
-    document.getElementById("btnManualScan").addEventListener("click", handleScan);
+
+    function handleInputScan() {
+      const input = document.getElementById("barcodeInput");
+      const val = input.value;
+      input.value = "";
+      input.focus();
+      processScanCode(val);
+    }
+    document.getElementById("btnManualScan").addEventListener("click", handleInputScan);
     document.getElementById("barcodeInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") { e.preventDefault(); handleScan(); }
+      if (e.key === "Enter") { e.preventDefault(); handleInputScan(); }
     });
 
+    // Camera & AI OCR Controller (Mobile/iPad)
+    let camStream = null;
+    let codeReader = null;
+    let lastCamCode = "";
+    let lastCamTime = 0;
+
+    async function openCamera(mode) {
+      const modal = document.getElementById("camModal");
+      const video = document.getElementById("camVideo");
+      const frame = document.getElementById("camFrame");
+      const laser = document.getElementById("camLaser");
+      const btnOcr = document.getElementById("btnCaptureOcr");
+      const status = document.getElementById("camStatus");
+      const title = document.getElementById("camTitle");
+
+      modal.classList.add("open");
+      if (mode === "barcode") {
+        title.textContent = "สแกนบาร์โค้ดอัตโนมัติ";
+        frame.classList.remove("ocr-mode");
+        laser.style.display = "block";
+        btnOcr.style.display = "none";
+        status.textContent = "เล็งบาร์โค้ดในกรอบ ระบบจะบันทึกและพร้อมยิงใบถัดไปทันที";
+      } else {
+        title.textContent = "ถ่ายใบออเดอร์ (AI อ่านข้อมูล)";
+        frame.classList.add("ocr-mode");
+        laser.style.display = "none";
+        btnOcr.style.display = "block";
+        status.textContent = "จัดกระดาษให้อยู่ในกรอบสีเขียว แล้วกดถ่ายภาพ";
+      }
+
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+        video.srcObject = camStream;
+        if (mode === "barcode" && window.ZXing) {
+          codeReader = new ZXing.BrowserMultiFormatReader();
+          codeReader.decodeFromVideoDevice(null, video, (result) => {
+            if (result) {
+              const txt = result.getText().trim().toUpperCase();
+              const now = Date.now();
+              if (txt === lastCamCode && now - lastCamTime < 2200) return;
+              lastCamCode = txt; lastCamTime = now;
+              status.textContent = `ตรวจพบ: ${txt} — กำลังบันทึก...`;
+              processScanCode(txt);
+            }
+          });
+        }
+      } catch (err) {
+        status.textContent = "ไม่สามารถเปิดกล้องได้ กรุณาอนุญาตสิทธิ์การใช้กล้อง";
+      }
+    }
+
+    function closeCamera() {
+      document.getElementById("camModal").classList.remove("open");
+      if (codeReader) { try { codeReader.reset(); } catch {} codeReader = null; }
+      if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+    }
+
+    document.getElementById("btnOpenBarcodeCam").addEventListener("click", () => openCamera("barcode"));
+    document.getElementById("btnOpenOcrCam").addEventListener("click", () => openCamera("ocr"));
+    document.getElementById("btnCloseCam").addEventListener("click", closeCamera);
+
+    // AI OCR Capture Handler
+    document.getElementById("btnCaptureOcr").addEventListener("click", async () => {
+      const video = document.getElementById("camVideo");
+      const status = document.getElementById("camStatus");
+      status.textContent = "AI กำลังประมวลผลข้อความบนใบออเดอร์ กรุณารอสักครู่...";
+
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+      canvas.getContext("2d").drawImage(video, 0, 0);
+
+      try {
+        const { data: { text } } = await Tesseract.recognize(canvas, "tha+eng");
+        const cleanText = text.replace(/\s+/g, " ").trim();
+        const trackingMatch = cleanText.match(/(JTTH\d{10,14}|SPXTH[A-Z0-9]{8,14}|TH\d{10,14}[A-Z]?)/i);
+        const orderMatch = cleanText.match(/(?:Order\s*ID|หมายเลขคำสั่งซื้อ|คำสั่งซื้อ)[:\s#]*([A-Z0-9]{10,22})/i);
+
+        const foundTracking = trackingMatch ? trackingMatch[1].toUpperCase() : "";
+        const detailSummary = (orderMatch ? `Order:${orderMatch[1]} | ` : "") + cleanText.slice(0, 90);
+
+        if (foundTracking) {
+          await processScanCode(foundTracking, detailSummary);
+          closeCamera();
+        } else {
+          status.textContent = "ไม่พบเลขพัสดุชัดเจน ลองขยับให้ชัดขึ้นแล้วถ่ายใหม่อีกครั้ง";
+        }
+      } catch {
+        status.textContent = "ประมวลผลภาพไม่สำเร็จ กรุณาลองใหม่";
+      }
+    });
+
+    // Pending / Import / PDF / CSV
     window.savePendingRow = async id => {
       const detail = document.getElementById(`pd_${id}`).value.trim();
       const val = document.getElementById(`pa_${id}`).value;
-      const amount = val === "" ? null : Number(val);
-      await updateDoc(doc(SCANS_COL, id), { detail, amount });
+      await updateDoc(doc(SCANS_COL, id), { detail, amount: val === "" ? null : Number(val) });
     };
 
-    // CSV Import
     document.getElementById("csvFileInput").addEventListener("change", e => {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = async ev => {
-        const nextMap = { ...state.orderDb };
-        let added = 0;
+        const nextMap = { ...state.orderDb }; let added = 0;
         ev.target.result.split(/\r?\n/).filter(l => l.trim()).forEach(line => {
           const cols = line.split(",").map(c => c.trim().replace(/^"|"$/g, ""));
-          const tracking = (cols[0] || "").toUpperCase();
-          if (!tracking || tracking === "TRACKING_NO" || tracking === "เลขพัสดุ") return;
-          nextMap[tracking] = {
-            amount: cols[1] !== undefined && !isNaN(Number(cols[1])) ? Number(cols[1]) : null,
-            detail: cols[2] || "",
-            channel: cols[3] || ""
-          };
+          const t = (cols[0] || "").toUpperCase();
+          if (!t || t === "TRACKING_NO" || t === "เลขพัสดุ") return;
+          nextMap[t] = { amount: cols[1] !== undefined && !isNaN(Number(cols[1])) ? Number(cols[1]) : null, detail: cols[2] || "", channel: cols[3] || "" };
           added++;
         });
         await setDoc(ORDERDB_DOC, { map: nextMap });
-        showAlert("importAlert", `นำเข้าไฟล์และซิงก์ทุกเครื่องสำเร็จ ${added} รายการ`, "ok");
+        showAlert("importAlert", `นำเข้าไฟล์สำเร็จ ${added} รายการ`, "ok");
       };
       reader.readAsText(file, "utf-8");
     });
@@ -1372,83 +1252,38 @@
       }
       showAlert("importAlert", `จับคู่เติมยอดให้ ${updated} รายการแล้ว`, "ok");
     });
+    document.getElementById("btnClearOrderDb").addEventListener("click", async () => { if (confirm("ยืนยันล้างข้อมูล?")) await setDoc(ORDERDB_DOC, { map: {} }); });
 
-    document.getElementById("btnClearOrderDb").addEventListener("click", async () => {
-      if (!confirm("ยืนยันล้างฐานข้อมูลจับคู่?")) return;
-      await setDoc(ORDERDB_DOC, { map: {} });
-    });
-
-    // Monthly PDF Report
     document.getElementById("btnPrintMonthlyPdf").addEventListener("click", () => {
       const m = document.getElementById("pdfMonthInput").value || getMonthStr();
       const rows = state.scans.filter(s => (s.date || "").startsWith(m));
-      const totalOrders = rows.length;
       const totalSales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
       const uniqueHouses = new Set(rows.map(r => (r.detail || r.tracking))).size;
-
-      const byCh = {}; rows.forEach(r => byCh[r.channel] = (byCh[r.channel] || 0) + 1);
-      const byCo = {}; rows.forEach(r => byCo[r.courier] = (byCo[r.courier] || 0) + 1);
-
       const c = state.company;
       document.getElementById("printReportArea").innerHTML = `
         <div class="pdf-head">
-          <div>
-            <h2 style="margin-bottom:4px;">${c.name || "รายงานสรุปการส่งพัสดุประจำเดือน"}</h2>
-            <div style="font-size:12px; color:#555;">เลขประจำตัวผู้เสียภาษี: ${c.taxId || "-"} | ${c.address || "-"}</div>
-          </div>
-          <div style="text-align:right; font-size:12px;">
-            <strong>ประจำเดือน: ${m}</strong><br />
-            พิมพ์เมื่อ: ${new Date().toLocaleDateString("th-TH")}
-          </div>
+          <div><div style="font-size:11px;font-weight:700;">ORDER LISTS BY DFN’S</div><h2>${c.name || "รายงานสรุปประจำเดือน"}</h2><div style="font-size:11px;">เลขผู้เสียภาษี: ${c.taxId || "-"} | ${c.address || "-"}</div></div>
+          <div style="text-align:right;font-size:12px;"><strong>เดือน: ${m}</strong></div>
         </div>
         <div class="pdf-kpi">
-          <div class="pdf-box"><div style="font-size:11px;color:#555;">จำนวนออเดอร์ทั้งหมด</div><div style="font-size:20px;font-weight:700;">${totalOrders.toLocaleString()} กล่อง</div></div>
-          <div class="pdf-box"><div style="font-size:11px;color:#555;">จำนวนบ้าน/รายการที่จัดส่ง</div><div style="font-size:20px;font-weight:700;">${uniqueHouses.toLocaleString()} บ้าน</div></div>
-          <div class="pdf-box"><div style="font-size:11px;color:#555;">ยอดขายรวม</div><div style="font-size:20px;font-weight:700;">${totalSales.toLocaleString()} บาท</div></div>
+          <div class="pdf-box"><div>ออเดอร์ทั้งหมด</div><strong>${rows.length} กล่อง</strong></div>
+          <div class="pdf-box"><div>จำนวนบ้าน</div><strong>${uniqueHouses} บ้าน</strong></div>
+          <div class="pdf-box"><div>ยอดขายรวม</div><strong>${totalSales.toLocaleString()} บาท</strong></div>
         </div>
-        <div style="font-size:12px; margin-bottom:12px;">
-          <strong>แยกตามช่องทาง:</strong> ${Object.entries(byCh).map(([k,v]) => `${k} (${v})`).join(", ") || "-"} &nbsp;&nbsp;|&nbsp;&nbsp;
-          <strong>แยกตามขนส่ง:</strong> ${Object.entries(byCo).map(([k,v]) => `${k} (${v})`).join(", ") || "-"}
-        </div>
-        <table style="width:100%; border-collapse:collapse; font-size:11px;">
-          <thead>
-            <tr>
-              <th style="border:1px solid #cbd5e1; padding:6px;">วันที่</th>
-              <th style="border:1px solid #cbd5e1; padding:6px;">เวลา</th>
-              <th style="border:1px solid #cbd5e1; padding:6px;">เลขพัสดุ</th>
-              <th style="border:1px solid #cbd5e1; padding:6px;">ช่องทาง</th>
-              <th style="border:1px solid #cbd5e1; padding:6px;">ขนส่ง</th>
-              <th style="border:1px solid #cbd5e1; padding:6px;">รายละเอียด</th>
-              <th style="border:1px solid #cbd5e1; padding:6px; text-align:right;">ยอดขาย</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.map(r => `
-              <tr>
-                <td style="border:1px solid #e2e8f0; padding:5px;">${r.date}</td>
-                <td style="border:1px solid #e2e8f0; padding:5px;">${r.time}</td>
-                <td style="border:1px solid #e2e8f0; padding:5px;">${r.tracking}</td>
-                <td style="border:1px solid #e2e8f0; padding:5px;">${r.channel}</td>
-                <td style="border:1px solid #e2e8f0; padding:5px;">${r.courier}</td>
-                <td style="border:1px solid #e2e8f0; padding:5px;">${r.detail || "-"}</td>
-                <td style="border:1px solid #e2e8f0; padding:5px; text-align:right;">${r.amount != null ? Number(r.amount).toLocaleString() : "-"}</td>
-              </tr>`).join("")}
-          </tbody>
-        </table>
-      `;
+        <table style="width:100%;border-collapse:collapse;font-size:11px;">
+          <thead><tr><th style="border:1px solid #ddd;padding:5px;">วันที่</th><th style="border:1px solid #ddd;padding:5px;">เวลา</th><th style="border:1px solid #ddd;padding:5px;">เลขพัสดุ</th><th style="border:1px solid #ddd;padding:5px;">ช่องทาง</th><th style="border:1px solid #ddd;padding:5px;">ขนส่ง</th><th style="border:1px solid #ddd;padding:5px;">ยอดขาย</th></tr></thead>
+          <tbody>${rows.map(r => `<tr><td style="border:1px solid #eee;padding:5px;">${r.date}</td><td style="border:1px solid #eee;padding:5px;">${r.time}</td><td style="border:1px solid #eee;padding:5px;">${r.tracking}</td><td style="border:1px solid #eee;padding:5px;">${r.channel}</td><td style="border:1px solid #eee;padding:5px;">${r.courier}</td><td style="border:1px solid #eee;padding:5px;">${r.amount!=null?Number(r.amount).toLocaleString():"-"}</td></tr>`).join("")}</tbody>
+        </table>`;
       window.print();
     });
 
-    // CSV Export
     function exportCsv(rows, filename) {
       const lines = [["ลำดับ","วันที่","เวลา","เลขพัสดุ","ช่องทาง","ขนส่ง","สถานะ","รายละเอียด","ยอดขาย"].join(",")];
       rows.forEach(r => lines.push([r.seq,r.date,r.time,r.tracking,r.channel,r.courier,r.status,`"${(r.detail||"").replace(/"/g,'""')}"`,r.amount??""].join(",")));
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
     }
-    document.getElementById("btnExportToday").addEventListener("click", () => {
-      const today = getTodayStr(); exportCsv(state.scans.filter(s => s.date === today), `parcel_${today}.csv`);
-    });
+    document.getElementById("btnExportToday").addEventListener("click", () => exportCsv(state.scans.filter(s => s.date === getTodayStr()), `parcel_${getTodayStr()}.csv`));
     document.getElementById("btnExportAll").addEventListener("click", () => exportCsv(getFilteredHistory(), `parcel_history.csv`));
 
     function getFilteredHistory() {
@@ -1459,44 +1294,20 @@
     }
     ["histSearch","histDate","histCourier"].forEach(id => document.getElementById(id).addEventListener("input", renderHistory));
     document.getElementById("pendingChannelFilter").addEventListener("change", renderPending);
-    document.getElementById("btnResetHistFilter").addEventListener("click", () => {
-      document.getElementById("histSearch").value = ""; document.getElementById("histDate").value = ""; document.getElementById("histCourier").value = ""; renderHistory();
-    });
+    document.getElementById("btnResetHistFilter").addEventListener("click", () => { document.getElementById("histSearch").value = ""; document.getElementById("histDate").value = ""; document.getElementById("histCourier").value = ""; renderHistory(); });
 
-    // Settings Add/Remove
-    document.getElementById("btnAddChannel").addEventListener("click", async () => {
-      const v = document.getElementById("newChannelInput").value.trim();
-      if (v && !state.channels.includes(v)) { state.channels.push(v); document.getElementById("newChannelInput").value = ""; await saveConfig(); }
-    });
-    document.getElementById("btnAddCourier").addEventListener("click", async () => {
-      const v = document.getElementById("newCourierInput").value.trim();
-      if (v && !state.couriers.includes(v)) { state.couriers.push(v); document.getElementById("newCourierInput").value = ""; await saveConfig(); }
-    });
-    document.getElementById("btnSaveSettings").addEventListener("click", async () => {
-      state.soundEnabled = document.getElementById("chkSound").checked;
-      state.defaultStatus = document.getElementById("defaultStatusInput").value.trim() || "พร้อมส่ง (หน้าร้าน)";
-      await saveConfig();
-      showAlert("scanSettingAlert", "บันทึกการตั้งค่าแล้วครับ", "ok");
-    });
-    window.removeChannel = async ch => {
-      if (state.channels.length <= 1) return;
-      state.channels = state.channels.filter(x => x !== ch);
-      if (state.selectedChannel === ch) state.selectedChannel = state.channels[0];
-      await saveConfig();
-    };
-    window.removeCourier = async co => {
-      if (state.couriers.length <= 1) return;
-      state.couriers = state.couriers.filter(x => x !== co);
-      if (state.selectedCourier === co) state.selectedCourier = state.couriers[0];
-      await saveConfig();
-    };
+    document.getElementById("btnAddChannel").addEventListener("click", async () => { const v = document.getElementById("newChannelInput").value.trim(); if (v && !state.channels.includes(v)) { state.channels.push(v); document.getElementById("newChannelInput").value = ""; await saveConfig(); } });
+    document.getElementById("btnAddCourier").addEventListener("click", async () => { const v = document.getElementById("newCourierInput").value.trim(); if (v && !state.couriers.includes(v)) { state.couriers.push(v); document.getElementById("newCourierInput").value = ""; await saveConfig(); } });
+    document.getElementById("btnSaveSettings").addEventListener("click", async () => { state.soundEnabled = document.getElementById("chkSound").checked; state.defaultStatus = document.getElementById("defaultStatusInput").value.trim() || "พร้อมส่ง (หน้าร้าน)"; await saveConfig(); showAlert("scanSettingAlert", "บันทึกการตั้งค่าแล้ว", "ok"); });
+    window.removeChannel = async ch => { if (state.channels.length <= 1) return; state.channels = state.channels.filter(x => x !== ch); await saveConfig(); };
+    window.removeCourier = async co => { if (state.couriers.length <= 1) return; state.couriers = state.couriers.filter(x => x !== co); await saveConfig(); };
 
-    // Renderers
     function renderPills() {
       const chWrap = document.getElementById("channelPills"); chWrap.innerHTML = "";
       state.channels.forEach(ch => {
         const b = document.createElement("button");
         b.className = "pill" + (state.selectedChannel === ch ? " active" : "");
+        b.dataset.color = getBrandColorKey(ch);
         b.textContent = ch;
         b.onclick = () => { state.selectedChannel = ch; renderPills(); document.getElementById("barcodeInput").focus(); };
         chWrap.appendChild(b);
@@ -1505,6 +1316,7 @@
       state.couriers.forEach(co => {
         const b = document.createElement("button");
         b.className = "pill" + (state.selectedCourier === co ? " active" : "");
+        b.dataset.color = getBrandColorKey(co);
         b.textContent = co;
         b.onclick = () => { state.selectedCourier = co; renderPills(); document.getElementById("barcodeInput").focus(); };
         coWrap.appendChild(b);
@@ -1512,13 +1324,12 @@
     }
 
     function renderOverview() {
-      const today = getTodayStr();
-      const month = getMonthStr();
+      const today = getTodayStr(), month = getMonthStr();
       const rows = state.scans.filter(s => s.date === today);
       const mRows = state.scans.filter(s => (s.date || "").startsWith(month));
       const sales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
       const mSales = mRows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-      const pending = state.scans.filter(s => s.amount === null || !s.detail).length;
+      const pending = state.scans.filter(s => s.amount == null || !s.detail).length;
 
       document.getElementById("ovTodayCount").textContent = rows.length.toLocaleString();
       document.getElementById("ovTodaySales").textContent = sales.toLocaleString();
@@ -1526,20 +1337,19 @@
       document.getElementById("ovMonthSalesSub").textContent = `ยอดรวม ${mSales.toLocaleString()} บาท`;
       document.getElementById("ovPendingCount").textContent = pending.toLocaleString();
       document.getElementById("navPendingBadge").textContent = pending;
-      const bdot = document.getElementById("bnavPendingBadge");
-      bdot.textContent = pending; bdot.classList.toggle("show", pending > 0);
+      const bdot = document.getElementById("bnavPendingBadge"); bdot.textContent = pending; bdot.classList.toggle("show", pending > 0);
 
       const chMap = {}; rows.forEach(r => chMap[r.channel] = (chMap[r.channel] || 0) + 1);
       const maxCh = Math.max(1, ...Object.values(chMap));
       document.getElementById("ovChannelStats").innerHTML = Object.keys(chMap).length
         ? Object.entries(chMap).map(([k, v]) => `<div class="stat-row"><span style="min-width:80px;">${k}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${(v/maxCh)*100}%"></div></div><strong class="mono">${v}</strong></div>`).join("")
-        : `<div class="empty" style="padding:12px;">ยังไม่มีข้อมูลสแกนวันนี้</div>`;
+        : `<div class="empty" style="padding:10px;">ยังไม่มีข้อมูลสแกนวันนี้</div>`;
 
       const coMap = {}; rows.forEach(r => coMap[r.courier] = (coMap[r.courier] || 0) + 1);
       const maxCo = Math.max(1, ...Object.values(coMap));
       document.getElementById("ovCourierStats").innerHTML = Object.keys(coMap).length
-        ? Object.entries(coMap).map(([k, v]) => `<div class="stat-row"><span style="min-width:100px;">${k}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${(v/maxCo)*100}%"></div></div><strong class="mono">${v}</strong></div>`).join("")
-        : `<div class="empty" style="padding:12px;">ยังไม่มีข้อมูลสแกนวันนี้</div>`;
+        ? Object.entries(coMap).map(([k, v]) => `<div class="stat-row"><span style="min-width:95px;">${k}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${(v/maxCo)*100}%"></div></div><strong class="mono">${v}</strong></div>`).join("")
+        : `<div class="empty" style="padding:10px;">ยังไม่มีข้อมูลสแกนวันนี้</div>`;
 
       document.getElementById("ovRecentBody").innerHTML = rows.length
         ? rows.slice(0, 8).map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
@@ -1547,10 +1357,9 @@
     }
 
     function renderToday() {
-      const today = getTodayStr();
-      const rows = state.scans.filter(s => s.date === today);
+      const rows = state.scans.filter(s => s.date === getTodayStr());
       document.getElementById("todayTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||'<span style="color:#94a3b8;">(รอกรอกข้อมูล)</span>'}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
+        ? rows.map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
         : `<tr><td colspan="8" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
     }
 
@@ -1559,19 +1368,15 @@
       f.innerHTML = `<option value="">ทุกช่องทาง</option>` + state.channels.map(c => `<option value="${c}">${c}</option>`).join(""); f.value = cur;
       const rows = state.scans.filter(s => (s.amount == null || !s.detail) && (!cur || s.channel === cur));
       document.getElementById("pendingTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td class="mono">${r.date}<br/><span style="color:#64748b;font-size:11px;">${r.time}</span></td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td><input type="text" class="input" id="pd_${r.id}" value="${r.detail||""}" placeholder="รายละเอียดสินค้า"/></td><td><input type="number" class="input" id="pa_${r.id}" value="${r.amount??""}" placeholder="0"/></td><td><button class="btn btn-sm" onclick="savePendingRow('${r.id}')">บันทึก</button></td></tr>`).join("")
+        ? rows.map(r => `<tr><td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td><input type="text" class="input" id="pd_${r.id}" value="${r.detail||""}" placeholder="รายละเอียดสินค้า"/></td><td><input type="number" class="input" id="pa_${r.id}" value="${r.amount??""}" placeholder="0"/></td><td><button class="btn btn-sm" onclick="savePendingRow('${r.id}')">บันทึก</button></td></tr>`).join("")
         : `<tr><td colspan="6" class="empty">ไม่มีรายการค้างกรอกข้อมูล</td></tr>`;
     }
 
     function renderOrderDb() {
-      const keys = Object.keys(state.orderDb);
-      document.getElementById("orderDbLabel").textContent = keys.length;
+      const keys = Object.keys(state.orderDb); document.getElementById("orderDbLabel").textContent = keys.length;
       document.getElementById("orderDbBody").innerHTML = keys.length
-        ? keys.slice(0, 50).map(k => {
-            const o = state.orderDb[k];
-            return `<tr><td class="mono"><strong>${k}</strong></td><td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td><td>${o.detail||"-"}</td><td style="text-align:right;" class="mono">${o.amount!=null?Number(o.amount).toLocaleString()+" บาท":"-"}</td></tr>`;
-          }).join("")
-        : `<tr><td colspan="4" class="empty">ยังไม่มีข้อมูลไฟล์ออเดอร์ที่นำเข้า</td></tr>`;
+        ? keys.slice(0, 50).map(k => { const o = state.orderDb[k]; return `<tr><td class="mono"><strong>${k}</strong></td><td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td><td>${o.detail||"-"}</td><td style="text-align:right;" class="mono">${o.amount!=null?Number(o.amount).toLocaleString()+" บาท":"-"}</td></tr>`; }).join("")
+        : `<tr><td colspan="4" class="empty">ยังไม่มีข้อมูลจับคู่</td></tr>`;
     }
 
     function renderHistory() {
@@ -1593,9 +1398,7 @@
       document.getElementById("defaultStatusInput").value = state.defaultStatus;
     }
 
-    function renderAll() {
-      renderCompanyHeader(); renderPills(); renderOverview(); renderToday(); renderPending(); renderOrderDb(); renderHistory(); renderSettings();
-    }
+    function renderAll() { renderCompanyHeader(); renderPills(); renderOverview(); renderToday(); renderPending(); renderOrderDb(); renderHistory(); renderSettings(); }
     renderAll();
   </script>
 </body>
