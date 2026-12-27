@@ -115,16 +115,9 @@
     }
     .container { max-width: 1140px; margin: 0 auto; }
 
-    /* Full-width layout specifically on Desktop computers */
     @media (min-width: 1025px) {
-      .container {
-        max-width: 100%;
-        width: 100%;
-        margin: 0;
-      }
-      .main-content {
-        padding: 18px 24px 36px;
-      }
+      .container { max-width: 100%; width: 100%; margin: 0; }
+      .main-content { padding: 18px 24px 36px; }
     }
 
     /* Floating Bottom Nav (Mobile) */
@@ -151,8 +144,8 @@
     /* Panels & Typography */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .page-title { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .page-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
     .page-sub { font-size: 12.5px; color: var(--muted); }
 
     /* KPI Grid */
@@ -167,23 +160,8 @@
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     /* Highlight Monthly PDF Box */
-    .pdf-highlight-card {
-      background: var(--brand-blue-bg);
-      border: 1.5px solid var(--brand-blue-bd);
-      border-radius: 16px;
-      margin-bottom: 14px;
-      overflow: hidden;
-    }
-    .pdf-highlight-head {
-      padding: 12px 16px;
-      background: #dbeafe;
-      color: var(--brand-blue);
-      font-weight: 700;
-      font-size: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .pdf-highlight-card { background: var(--brand-blue-bg); border: 1.5px solid var(--brand-blue-bd); border-radius: 16px; margin-bottom: 14px; overflow: hidden; }
+    .pdf-highlight-head { padding: 12px 16px; background: #dbeafe; color: var(--brand-blue); font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
     .btn-blue { background: var(--brand-blue) !important; color: #fff !important; border-color: var(--brand-blue) !important; }
 
     /* Monthly Bar Chart */
@@ -197,27 +175,30 @@
     .bar-col.peak .bar-val, .bar-col.peak .bar-day { color: var(--brand-blue); font-weight: 700; }
 
     /* Cards */
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; margin-bottom: 14px; overflow: hidden; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
     .card-head {
-      padding: 12px 16px; border-bottom: 1px solid var(--border); background: #fcfcfd;
-      font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 10px 14px; border-bottom: 1px solid var(--border); background: #fcfcfd;
+      font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
-    .card-body { padding: 15px 16px; }
+    .card-body { padding: 12px 14px; }
     .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
     .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f2f2f7; font-size: 13px; }
     .stat-row:last-child { border-bottom: none; }
     .stat-bar-bg { flex: 1; height: 8px; background: #f2f2f7; border-radius: 999px; margin: 0 12px; overflow: hidden; }
     .stat-bar-fill { height: 100%; background: #000; border-radius: 999px; }
 
-    /* Channel & Courier Colored Grid Pills */
-    .row-group { margin-bottom: 14px; }
-    .row-label { font-size: 12.5px; font-weight: 700; color: #3a3a3c; margin-bottom: 8px; display: block; }
-    .pill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    /* Compact Channel & Courier Colored Grid Pills with Logo Support */
+    .row-group { margin-bottom: 11px; }
+    .row-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: block; text-transform: uppercase; letter-spacing: 0.02em; }
+    .pill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .pill {
-      background: #fff; color: #1c1c1e; border: 1.5px solid #d1d1d6; border-radius: 11px;
-      padding: 10px 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; text-align: center;
+      background: #fff; color: #1c1c1e; border: 1.5px solid #e5e5ea; border-radius: 11px;
+      padding: 7px 6px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+      display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px;
+      transition: all 0.12s ease;
     }
-    .pill.active { background: #000; color: #fff; border-color: transparent; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.14); }
+    .pill-logo { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; flex-shrink: 0; background: #fff; }
+    .pill.active { background: #000; color: #fff; border-color: transparent; font-weight: 700; box-shadow: 0 3px 10px rgba(0,0,0,0.14); }
     .pill.active[data-color="tiktok"] { background: #000000; color: #fff; }
     .pill.active[data-color="shopee"] { background: #ee4d2d; color: #fff; }
     .pill.active[data-color="line"] { background: #06c755; color: #fff; }
@@ -228,19 +209,19 @@
     .pill.active[data-color="flash"] { background: #facc15; color: #000000; }
 
     /* Mobile Camera Actions */
-    .mobile-cam-actions { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .mobile-cam-actions { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .cam-btn {
-      background: linear-gradient(135deg, #111 0%, #2c2c2e 100%); color: #fff; border: none; border-radius: 13px;
-      padding: 13px 10px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+      background: linear-gradient(135deg, #111 0%, #2c2c2e 100%); color: #fff; border: none; border-radius: 12px;
+      padding: 11px 10px; font-size: 12.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
     .cam-btn.ai { background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 100%); }
     .cam-btn.cancel-cam { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
-    .cam-btn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
+    .cam-btn svg { width: 17px; height: 17px; stroke: #fff; fill: none; stroke-width: 2; }
 
     /* Inputs & Buttons */
     .scan-row { display: flex; gap: 8px; }
-    .scan-input { flex: 1; border: 2px solid #000; border-radius: 12px; padding: 12px 14px; font-size: 16px; font-weight: 700; font-family: inherit; outline: none; }
+    .scan-input { flex: 1; border: 2px solid #000; border-radius: 11px; padding: 10px 12px; font-size: 15px; font-weight: 700; font-family: inherit; outline: none; }
     .input {
       border: 1px solid #d1d1d6; border-radius: 10px; padding: 9px 12px; font-size: 13.5px;
       font-family: inherit; width: 100%; max-width: 100%; background: #fff; color: var(--fg); min-width: 0; height: 42px;
@@ -249,7 +230,7 @@
     .input:focus { outline: none; border-color: #000; }
 
     .btn {
-      background: #000; color: #fff; border: 1px solid #000; border-radius: 10px; padding: 10px 16px;
+      background: #000; color: #fff; border: 1px solid #000; border-radius: 10px; padding: 9px 14px;
       font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       user-select: none; -webkit-user-select: none;
@@ -259,64 +240,31 @@
     .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
 
-    .alert { margin-top: 10px; padding: 11px 13px; border-radius: 11px; font-size: 13px; font-weight: 600; display: none; border: 1px solid var(--border); }
+    .alert { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; display: none; border: 1px solid var(--border); }
     .alert.show { display: block; }
     .alert.ok { background: var(--ok-bg); color: #166534; border-color: #bbf7d0; }
     .alert.dup { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
 
-    /* Balanced Filter Grid (แก้เพี้ยนบน iPhone) */
-    .filter-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      align-items: end;
-    }
+    /* Balanced Filter Grid */
+    .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
     .filter-grid .full { grid-column: 1 / -1; }
-    .filter-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-    .filter-field label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .filter-field .input,
-    .filter-grid .input {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 42px;
-      width: 100%;
-      min-width: 0;
-      padding: 0 12px;
-      border: 1px solid #d1d1d6;
-      border-radius: 10px;
-      background-color: #fff;
-      font-size: 13.5px;
-      line-height: 42px;
-      color: var(--fg);
-      margin: 0;
-      box-sizing: border-box;
+    .filter-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .filter-field label { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .filter-field .input, .filter-grid .input {
+      -webkit-appearance: none; appearance: none; height: 42px; width: 100%; min-width: 0; padding: 0 12px;
+      border: 1px solid #d1d1d6; border-radius: 10px; background-color: #fff; font-size: 13.5px; line-height: 42px; color: var(--fg); margin: 0; box-sizing: border-box;
     }
     .filter-field select.input {
       background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      background-size: 14px;
-      padding-right: 30px;
+      background-repeat: no-repeat; background-position: right 10px center; background-size: 14px; padding-right: 30px;
     }
 
-    /* Red Tracking Number & Dark Green Order Number */
+    /* Red Tracking & Dark Green Order Number */
     .tracking-red { color: var(--danger); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .order-green { color: var(--order-green); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     /* Bulk Selection Bar */
-    .bulk-bar {
-      display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px;
-      background: var(--danger-bg); border-bottom: 1px solid #fecaca; font-size: 13px; font-weight: 600; color: var(--danger);
-    }
+    .bulk-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: var(--danger-bg); border-bottom: 1px solid #fecaca; font-size: 13px; font-weight: 600; color: var(--danger); }
     .bulk-bar.show { display: flex; }
 
     /* Tables */
@@ -329,36 +277,20 @@
     .tag-cancel { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
     .mono { font-variant-numeric: tabular-nums; }
     .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .empty { text-align: center; color: var(--muted); padding: 26px 10px; font-size: 13px; }
+    .empty { text-align: center; color: var(--muted); padding: 24px 10px; font-size: 13px; }
     input[type="checkbox"].row-chk { width: 17px; height: 17px; accent-color: #000; cursor: pointer; }
 
     /* Edit Modal */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; z-index: 250;
-      background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-      align-items: center; justify-content: center; padding: 16px;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 250; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: #fff; width: 100%; max-width: 440px; border-radius: 18px;
-      overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-    }
-    .modal-head {
-      padding: 14px 16px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px;
-    }
+    .modal-card { background: #fff; width: 100%; max-width: 440px; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+    .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; }
     .modal-body { padding: 16px; max-height: 75vh; overflow-y: auto; }
-    .modal-foot {
-      padding: 12px 16px; border-top: 1px solid var(--border);
-      display: flex; justify-content: flex-end; gap: 8px; background: #fcfcfd;
-    }
+    .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: #fcfcfd; }
 
     /* Settings Hub */
     .settings-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .settings-tile {
-      background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 15px;
-      display: flex; align-items: center; gap: 13px; cursor: pointer; text-align: left; font-family: inherit;
-    }
+    .settings-tile { background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 15px; display: flex; align-items: center; gap: 13px; cursor: pointer; text-align: left; font-family: inherit; }
     .tile-icon { width: 42px; height: 42px; border-radius: 11px; background: var(--soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .tile-icon svg { width: 20px; height: 20px; stroke: #000; fill: none; stroke-width: 2; }
     .tile-title { font-size: 14px; font-weight: 700; }
@@ -366,45 +298,66 @@
     .settings-subpage { display: none; }
     .settings-subpage.active { display: block; }
     .back-btn { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 12px; font-family: inherit; }
-    .list-item { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin-bottom: 7px; font-size: 13.5px; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; flex-wrap: wrap; }
+    .list-item-left { display: flex; align-items: center; gap: 10px; min-width: 120px; }
+    .brand-logo-thumb { width: 32px; height: 32px; border-radius: 7px; object-fit: cover; border: 1px solid var(--border); background: #f8fafc; flex-shrink: 0; }
     .logo-preview { width: 70px; height: 70px; border-radius: 12px; border: 1px solid var(--border); object-fit: cover; }
 
     /* Toast */
     .scan-toast { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; pointer-events: none; }
     .scan-toast.show { display: flex; }
-    .scan-toast-card {
-      background: rgba(20, 20, 22, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      color: #fff; border-radius: 24px; padding: 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 10px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
+    .scan-toast-card { background: rgba(20, 20, 22, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; border-radius: 24px; padding: 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
     .toast-icon { width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; color: #fff; }
     .toast-icon.ok { background: var(--ok); }
     .toast-icon.dup { background: var(--danger); }
     .toast-text { font-size: 18px; font-weight: 700; }
     .toast-sub { font-size: 12.5px; color: #d1d1d6; font-variant-numeric: tabular-nums; }
 
-    /* Camera Modal */
+    /* Fixed Full-Screen Camera Modal with Quick Selector Bar */
     .cam-modal { display: none; position: fixed; inset: 0; z-index: 200; background: #000; color: #fff; flex-direction: column; }
     .cam-modal.open { display: flex; }
-    .cam-top { padding: max(14px, env(safe-area-inset-top)) 16px 12px; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.7); }
-    .cam-stage { position: relative; flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-    .cam-video { width: 100%; height: 100%; object-fit: cover; }
-    .cam-frame { position: absolute; width: 84%; height: 22%; border: 2px solid #fff; border-radius: 16px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.48); }
-    .cam-frame.ocr-mode { width: 88%; height: 68%; border-color: #30d158; }
+    .cam-top { padding: max(12px, env(safe-area-inset-top)) 14px 10px; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.8); z-index: 2; }
+    .cam-stage { position: relative; flex: 1; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    .cam-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cam-frame { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84%; height: 24%; border: 2px solid #fff; border-radius: 16px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45); pointer-events: none; }
+    .cam-frame.ocr-mode { width: 88%; height: 66%; border-color: #30d158; }
     .scan-laser { position: absolute; left: 6%; right: 6%; height: 2.5px; background: #ff3b30; box-shadow: 0 0 12px #ff3b30; animation: laserMove 1.4s infinite alternate ease-in-out; }
-    @keyframes laserMove { from { top: 10%; } to { top: 88%; } }
-    .cam-bottom { padding: 14px 16px max(22px, env(safe-area-inset-bottom)); background: rgba(0,0,0,0.88); text-align: center; }
-    .cam-status { font-size: 13px; color: #e5e5ea; margin-bottom: 10px; }
+    @keyframes laserMove { from { top: 12%; } to { top: 88%; } }
+
+    .cam-quick-selectors {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 10px 10px 6px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.82));
+      display: flex; flex-direction: column; gap: 6px; z-index: 3;
+    }
+    .cam-chip-row {
+      display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cam-chip-row::-webkit-scrollbar { display: none; }
+    .cam-chip {
+      background: rgba(255,255,255,0.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      color: #fff; border: 1.5px solid rgba(255,255,255,0.3); border-radius: 999px;
+      padding: 5px 10px; font-size: 11px; font-weight: 600; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0; cursor: pointer;
+    }
+    .cam-chip img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; background: #fff; }
+    .cam-chip.active { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
+
+    .cam-bottom { padding: 10px 14px max(18px, env(safe-area-inset-bottom)); background: #000; text-align: center; z-index: 2; }
+    .cam-status { font-size: 12.5px; color: #e5e5ea; margin-bottom: 8px; }
 
     @media (max-width: 1024px) { .mobile-cam-actions { display: grid; } }
     @media (max-width: 860px) {
       .sidebar { display: none; }
       .bottom-nav { display: flex; }
-      .main-content { margin-left: 0; margin-top: calc(env(safe-area-inset-top, 0px) + 118px); padding: 14px 12px 98px; }
+      .main-content { margin-left: 0; margin-top: calc(env(safe-area-inset-top, 0px) + 114px); padding: 12px 12px 94px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .overview-grid, .settings-menu-grid { grid-template-columns: 1fr; }
       .clock { display: none; }
-      .scan-row { flex-direction: column; }
+      .scan-row { flex-direction: row; }
+      .scan-row .btn { padding: 10px 12px; }
     }
 
     @media print {
@@ -493,7 +446,6 @@
           <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">ยกเลิก / รอกรอก</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div></div><div class="kpi-val"><span id="ovPendingCount">0</span><span class="kpi-unit">รายการ</span></div><div class="kpi-sub" id="ovCancelSub">ยกเลิกแล้ว 0 ใบ</div></div>
         </div>
 
-        <!-- Monthly Daily Peak Chart -->
         <div class="card">
           <div class="card-head">
             <span>กราฟจำนวนพัสดุที่ส่งรายวัน (เดือนนี้)</span>
@@ -514,30 +466,34 @@
         <div class="card" style="margin-top:14px;"><div class="card-head"><span>รายการสแกนล่าสุดวันนี้</span></div><div class="table-wrap"><table><thead><tr><th style="width:50px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>หมายเลขคำสั่งซื้อ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="ovRecentBody"></tbody></table></div></div>
       </section>
 
-      <!-- SCAN -->
+      <!-- SCAN (Redesigned Compact & Clean) -->
       <section class="tab-panel" id="tab-scan">
         <div class="page-header">
           <div class="page-title">สแกนพัสดุ</div>
           <button class="btn btn-sm btn-blue" onclick="switchTab('import')">นำเข้าไฟล์ข้อมูล</button>
         </div>
+
         <div class="mobile-cam-actions">
           <button class="cam-btn" id="btnOpenBarcodeCam"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>สแกนบาร์โค้ด</button>
           <button class="cam-btn ai" id="btnOpenOcrCam"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>ถ่ายใบออเดอร์</button>
         </div>
+
         <div class="card">
-          <div class="card-head"><span>แผงควบคุมการสแกน</span><span style="font-size:11.5px; font-weight:400; color:#6e6e73;">รองรับ JTTH, TH, SPXTH และใบเคลม CLM-...</span></div>
           <div class="card-body">
-            <div class="row-group"><span class="row-label">ช่องทางการขาย</span><div class="pill-grid" id="channelPills"></div></div>
+            <div class="row-group"><span class="row-label">ช่องทางขาย</span><div class="pill-grid" id="channelPills"></div></div>
             <div class="row-group"><span class="row-label">ขนส่ง</span><div class="pill-grid" id="courierPills"></div></div>
             <div class="row-group" style="margin-bottom:0;">
-              <span class="row-label">ยิงบาร์โค้ด (บันทึกเวลาถึงวินาทีอัตโนมัติ)</span>
-              <div class="scan-row"><input type="text" id="barcodeInput" class="scan-input" placeholder="เช่น JTTH211550183563 หรือ CLM-20261226001" autocomplete="off" /><button class="btn" id="btnManualScan">บันทึกสแกน</button></div>
+              <div class="scan-row">
+                <input type="text" id="barcodeInput" class="scan-input" placeholder="สแกน / กรอกเลขพัสดุ..." autocomplete="off" />
+                <button class="btn" id="btnManualScan">บันทึก</button>
+              </div>
               <div class="alert" id="scanAlert"></div>
             </div>
           </div>
         </div>
+
         <div class="card">
-          <div class="card-head"><span>รายการที่สแกนวันนี้</span><button class="btn btn-sm btn-outline" id="btnExportToday">Export CSV</button></div>
+          <div class="card-head"><span>สแกนแล้ววันนี้</span><button class="btn btn-sm btn-outline" id="btnExportToday">Export CSV</button></div>
           <div class="table-wrap"><table><thead><tr><th style="width:50px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>หมายเลขคำสั่งซื้อ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th>รายละเอียดออเดอร์</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="todayTableBody"></tbody></table></div>
         </div>
       </section>
@@ -554,7 +510,6 @@
           </button>
         </div>
         <div class="card">
-          <div class="card-head">สแกนพัสดุเพื่อยกเลิก</div>
           <div class="card-body">
             <div class="row-group">
               <span class="row-label">เหตุผลการยกเลิก</span>
@@ -567,10 +522,9 @@
               </select>
             </div>
             <div class="row-group" style="margin-bottom:0;">
-              <span class="row-label">ยิงบาร์โค้ดหรือกรอกเลขพัสดุที่ต้องการยกเลิก</span>
               <div class="scan-row">
                 <input type="text" id="cancelBarcodeInput" class="scan-input" placeholder="สแกนเลขพัสดุเพื่อยกเลิก..." autocomplete="off" />
-                <button class="btn btn-danger" id="btnConfirmCancel">ยืนยันยกเลิก</button>
+                <button class="btn btn-danger" id="btnConfirmCancel">ยกเลิก</button>
               </div>
               <div class="alert" id="cancelAlert"></div>
             </div>
@@ -596,17 +550,17 @@
       <!-- IMPORT DATA EXCEL/CSV (MULTI-FILE) -->
       <section class="tab-panel" id="tab-import">
         <div class="page-header">
-          <div><div class="page-title">นำเข้าไฟล์ข้อมูล (Excel / CSV)</div><div class="page-sub">เลือกอัปโหลดได้หลายไฟล์พร้อมกัน ดึง Tracking ID, Order ID, วันที่สั่ง, เมนู (คั่นด้วย ,) และ Order Amount อัปเดตใบที่สแกนไปแล้วอัตโนมัติ</div></div>
+          <div><div class="page-title">นำเข้าไฟล์ข้อมูล (Excel / CSV)</div><div class="page-sub">อัปโหลดได้หลายไฟล์พร้อมกัน ดึง Tracking ID, Order ID, วันที่สั่ง, เมนู และยอดขาย อัปเดตใบที่สแกนไปแล้วอัตโนมัติ</div></div>
         </div>
         <div class="card">
-          <div class="card-head">อัปโหลดไฟล์ Excel (.xlsx / .xls) หรือ CSV จาก TikTok Seller Center</div>
+          <div class="card-head">อัปโหลดไฟล์ Excel (.xlsx / .xls) หรือ CSV</div>
           <div class="card-body">
             <div class="row-group">
               <span class="row-label">เลือกไฟล์ (กดเลือกได้มากกว่า 1 ไฟล์พร้อมกัน)</span>
               <input type="file" id="tiktokFileInput" accept=".xlsx,.xls,.csv,.txt" multiple class="input" style="padding:8px;" />
             </div>
             <div class="toolbar">
-              <button class="btn btn-blue" id="btnRematch">จับคู่ข้อมูลซ้ำ (Re-match) กับใบที่สแกนไปแล้ว</button>
+              <button class="btn btn-blue" id="btnRematch">จับคู่ข้อมูลซ้ำ (Re-match)</button>
               <button class="btn btn-outline" id="btnClearOrderDb">ล้างฐานข้อมูลจับคู่</button>
             </div>
             <div class="alert" id="importAlert"></div>
@@ -700,11 +654,12 @@
         <div id="settings-hub" class="settings-subpage active">
           <div class="settings-menu-grid">
             <button class="settings-tile" onclick="openSettingSub('company')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg></div><div><div class="tile-title">แก้ไขข้อมูลบริษัท &amp; โลโก้</div><div class="tile-desc">ชื่อบริษัท เลขผู้เสียภาษี ที่อยู่ และรูปโลโก้</div></div></button>
-            <button class="settings-tile" onclick="openSettingSub('channels')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div><div class="tile-title">จัดการช่องทางการขาย</div><div class="tile-desc">เพิ่ม หรือลบช่องทาง TikTok, Shopee, LineOA</div></div></button>
-            <button class="settings-tile" onclick="openSettingSub('couriers')"><div class="tile-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="tile-title">จัดการขนส่ง</div><div class="tile-desc">เพิ่ม หรือลบรายชื่อขนส่ง J&amp;T, Flash, SPX</div></div></button>
+            <button class="settings-tile" onclick="openSettingSub('channels')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div><div class="tile-title">ช่องทางขาย &amp; โลโก้</div><div class="tile-desc">อัปโหลดโลโก้ TikTok, Shopee, LINE, FB, IG</div></div></button>
+            <button class="settings-tile" onclick="openSettingSub('couriers')"><div class="tile-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="tile-title">ขนส่ง &amp; โลโก้</div><div class="tile-desc">อัปโหลดโลโก้ J&amp;T, Flash, SPX Express</div></div></button>
             <button class="settings-tile" onclick="openSettingSub('scan')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/></svg></div><div><div class="tile-title">ตั้งค่าสแกน &amp; สถานะเริ่มต้น</div><div class="tile-desc">เสียงแจ้งเตือนสแกนผ่าน/ซ้ำ และสถานะย่อ</div></div></button>
           </div>
         </div>
+
         <div id="settings-company" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
           <div class="card"><div class="card-head">แก้ไขข้อมูลบริษัท &amp; โลโก้</div><div class="card-body">
@@ -715,14 +670,23 @@
             <button class="btn" id="btnSaveCompany">บันทึกข้อมูลบริษัท</button><div class="alert" id="companyAlert"></div>
           </div></div>
         </div>
+
         <div id="settings-channels" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
-          <div class="card"><div class="card-head">จัดการช่องทางการขาย</div><div class="card-body"><div class="toolbar" style="margin-bottom:12px;"><input type="text" id="newChannelInput" class="input" placeholder="เพิ่มช่องทาง..." style="flex:1;" /><button class="btn" id="btnAddChannel">+ เพิ่ม</button></div><div id="settingsChannelList"></div></div></div>
+          <div class="card"><div class="card-head">จัดการช่องทางการขาย &amp; อัปโหลดโลโก้</div><div class="card-body">
+            <div class="toolbar" style="margin-bottom:12px;"><input type="text" id="newChannelInput" class="input" placeholder="เพิ่มช่องทาง..." style="flex:1;" /><button class="btn" id="btnAddChannel">+ เพิ่ม</button></div>
+            <div id="settingsChannelList"></div>
+          </div></div>
         </div>
+
         <div id="settings-couriers" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
-          <div class="card"><div class="card-head">จัดการขนส่ง</div><div class="card-body"><div class="toolbar" style="margin-bottom:12px;"><input type="text" id="newCourierInput" class="input" placeholder="เพิ่มขนส่ง..." style="flex:1;" /><button class="btn" id="btnAddCourier">+ เพิ่ม</button></div><div id="settingsCourierList"></div></div></div>
+          <div class="card"><div class="card-head">จัดการขนส่ง &amp; อัปโหลดโลโก้</div><div class="card-body">
+            <div class="toolbar" style="margin-bottom:12px;"><input type="text" id="newCourierInput" class="input" placeholder="เพิ่มขนส่ง..." style="flex:1;" /><button class="btn" id="btnAddCourier">+ เพิ่ม</button></div>
+            <div id="settingsCourierList"></div>
+          </div></div>
         </div>
+
         <div id="settings-scan" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
           <div class="card"><div class="card-head">ตั้งค่าสแกน &amp; สถานะเริ่มต้น</div><div class="card-body">
@@ -739,61 +703,36 @@
   <!-- Edit Scan Modal -->
   <div class="modal-backdrop" id="editModal">
     <div class="modal-card">
-      <div class="modal-head">
-        <span>แก้ไขข้อมูลพัสดุ</span>
-        <button class="btn btn-sm btn-outline" onclick="closeEditModal()">ปิด ✕</button>
-      </div>
+      <div class="modal-head"><span>แก้ไขข้อมูลพัสดุ</span><button class="btn btn-sm btn-outline" onclick="closeEditModal()">ปิด ✕</button></div>
       <div class="modal-body">
         <input type="hidden" id="editDocId" />
-        <div class="row-group">
-          <span class="row-label">เลขพัสดุ</span>
-          <div id="editTrackingText" class="tracking-red" style="font-size:15px;">-</div>
-        </div>
-        <div class="row-group">
-          <span class="row-label">หมายเลขคำสั่งซื้อ</span>
-          <input type="text" id="editOrderId" class="input" placeholder="กรอกหมายเลขคำสั่งซื้อ" />
-        </div>
-        <div class="row-group">
-          <span class="row-label">ช่องทางการขาย</span>
-          <select id="editChannel" class="input"></select>
-        </div>
-        <div class="row-group">
-          <span class="row-label">ขนส่ง</span>
-          <select id="editCourier" class="input"></select>
-        </div>
-        <div class="row-group">
-          <span class="row-label">สถานะ</span>
-          <input type="text" id="editStatus" class="input" placeholder="เช่น พร้อมส่ง (หน้าร้าน), จัดส่งแล้ว, ยกเลิกแล้ว" />
-        </div>
-        <div class="row-group">
-          <span class="row-label">วันที่สั่งซื้อ</span>
-          <input type="text" id="editOrderDate" class="input" placeholder="เช่น 2026-12-27" />
-        </div>
-        <div class="row-group">
-          <span class="row-label">รายละเอียดสินค้า</span>
-          <textarea id="editDetail" class="input" placeholder="รายละเอียดออเดอร์"></textarea>
-        </div>
-        <div class="row-group" style="margin-bottom:0;">
-          <span class="row-label">ยอดขาย (บาท)</span>
-          <input type="number" id="editAmount" class="input" placeholder="0" />
-        </div>
+        <div class="row-group"><span class="row-label">เลขพัสดุ</span><div id="editTrackingText" class="tracking-red" style="font-size:15px;">-</div></div>
+        <div class="row-group"><span class="row-label">หมายเลขคำสั่งซื้อ</span><input type="text" id="editOrderId" class="input" placeholder="กรอกหมายเลขคำสั่งซื้อ" /></div>
+        <div class="row-group"><span class="row-label">ช่องทางการขาย</span><select id="editChannel" class="input"></select></div>
+        <div class="row-group"><span class="row-label">ขนส่ง</span><select id="editCourier" class="input"></select></div>
+        <div class="row-group"><span class="row-label">สถานะ</span><input type="text" id="editStatus" class="input" placeholder="เช่น พร้อมส่ง (หน้าร้าน), จัดส่งแล้ว, ยกเลิกแล้ว" /></div>
+        <div class="row-group"><span class="row-label">วันที่สั่งซื้อ</span><input type="text" id="editOrderDate" class="input" placeholder="เช่น 2026-12-27" /></div>
+        <div class="row-group"><span class="row-label">รายละเอียดสินค้า</span><textarea id="editDetail" class="input" placeholder="รายละเอียดออเดอร์"></textarea></div>
+        <div class="row-group" style="margin-bottom:0;"><span class="row-label">ยอดขาย (บาท)</span><input type="number" id="editAmount" class="input" placeholder="0" /></div>
       </div>
-      <div class="modal-foot">
-        <button class="btn btn-outline" onclick="closeEditModal()">ยกเลิก</button>
-        <button class="btn btn-blue" id="btnSaveEdit">บันทึกการแก้ไข</button>
-      </div>
+      <div class="modal-foot"><button class="btn btn-outline" onclick="closeEditModal()">ยกเลิก</button><button class="btn btn-blue" id="btnSaveEdit">บันทึกการแก้ไข</button></div>
     </div>
   </div>
 
-  <!-- Camera Modal -->
+  <!-- Full-Screen Camera Modal with Live Channel & Courier Quick Picker -->
   <div class="cam-modal" id="camModal">
     <div class="cam-top">
-      <strong id="camTitle">สแกนบาร์โค้ดด้วยกล้อง</strong>
+      <strong id="camTitle">สแกนบาร์โค้ด</strong>
       <button class="btn btn-sm btn-outline" id="btnCloseCam" style="color:#000; background:#fff;">ปิด ✕</button>
     </div>
     <div class="cam-stage">
       <video id="camVideo" class="cam-video" playsinline autoplay muted></video>
       <div id="camFrame" class="cam-frame"><div class="scan-laser" id="camLaser"></div></div>
+      <!-- Quick Selector Bar inside Camera -->
+      <div class="cam-quick-selectors" id="camQuickBar">
+        <div class="cam-chip-row" id="camChannelChips"></div>
+        <div class="cam-chip-row" id="camCourierChips"></div>
+      </div>
     </div>
     <div class="cam-bottom">
       <div class="cam-status" id="camStatus">เล็งบาร์โค้ดในกรอบ</div>
@@ -837,6 +776,8 @@
       company: { name: "", taxId: "", address: "", logo: "" },
       channels: ["TikTok", "Shopee", "LineOA", "Facebook", "IG", "ใบเคลม"],
       couriers: ["J&T Express", "Flash Express", "SPX (Shopee)"],
+      channelLogos: {},
+      courierLogos: {},
       selectedChannel: "TikTok",
       selectedCourier: "J&T Express",
       defaultStatus: "พร้อมส่ง (หน้าร้าน)",
@@ -912,6 +853,8 @@
         state.company = { name: "", taxId: "", address: "", logo: "", ...(d.company || {}) };
         if (Array.isArray(d.channels) && d.channels.length) state.channels = d.channels;
         if (Array.isArray(d.couriers) && d.couriers.length) state.couriers = d.couriers;
+        if (d.channelLogos) state.channelLogos = d.channelLogos;
+        if (d.courierLogos) state.courierLogos = d.courierLogos;
         if (d.defaultStatus) state.defaultStatus = d.defaultStatus;
         if (typeof d.soundEnabled === "boolean") state.soundEnabled = d.soundEnabled;
       }
@@ -927,8 +870,44 @@
     }, () => setSynced(false, "ออฟไลน์"));
 
     async function saveConfig() {
-      await setDoc(SETTINGS_DOC, { company: state.company, channels: state.channels, couriers: state.couriers, defaultStatus: state.defaultStatus, soundEnabled: state.soundEnabled }, { merge: true });
+      await setDoc(SETTINGS_DOC, {
+        company: state.company,
+        channels: state.channels,
+        couriers: state.couriers,
+        channelLogos: state.channelLogos,
+        courierLogos: state.courierLogos,
+        defaultStatus: state.defaultStatus,
+        soundEnabled: state.soundEnabled
+      }, { merge: true });
     }
+
+    // Upload Logo helper (for Channels & Couriers)
+    window.uploadBrandLogo = (kind, name, inputEl) => {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement("canvas");
+          const size = 96;
+          canvas.width = size; canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          const ratio = Math.min(size / img.width, size / img.height);
+          const w = img.width * ratio, h = img.height * ratio;
+          ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          if (kind === "channel") state.channelLogos[name] = dataUrl;
+          else state.courierLogos[name] = dataUrl;
+          await saveConfig();
+          renderAll();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
 
     function getTodayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
     function getMonthStr() { return getTodayStr().slice(0, 7); }
@@ -1082,12 +1061,7 @@
       }
 
       const canceledAt = `${getTodayStr()} ${getTimeStr()}`;
-      await updateDoc(doc(SCANS_COL, target.id), {
-        canceled: true,
-        status: "ยกเลิกแล้ว",
-        cancelReason: reason,
-        canceledAt
-      });
+      await updateDoc(doc(SCANS_COL, target.id), { canceled: true, status: "ยกเลิกแล้ว", cancelReason: reason, canceledAt });
       playBeep("ok");
       showScanToast(true, raw, "ยกเลิกพัสดุแล้ว");
       showAlert("cancelAlert", `ยกเลิกพัสดุ ${raw} เรียบร้อย (${reason})`, "ok");
@@ -1095,7 +1069,26 @@
     document.getElementById("btnConfirmCancel").addEventListener("click", handleCancelParcel);
     document.getElementById("cancelBarcodeInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); handleCancelParcel(); } });
 
-    // HD Camera Scanner
+    // Render Camera Quick Chips
+    function renderCamQuickChips() {
+      const chRow = document.getElementById("camChannelChips");
+      const coRow = document.getElementById("camCourierChips");
+      if (!chRow || !coRow) return;
+      chRow.innerHTML = state.channels.map(ch => {
+        const logo = state.channelLogos[ch];
+        const imgHtml = logo ? `<img src="${logo}" alt="" />` : "";
+        return `<button type="button" class="cam-chip ${state.selectedChannel === ch ? "active" : ""}" onclick="selectCamChannel('${ch}')">${imgHtml}<span>${ch}</span></button>`;
+      }).join("");
+      coRow.innerHTML = state.couriers.map(co => {
+        const logo = state.courierLogos[co];
+        const imgHtml = logo ? `<img src="${logo}" alt="" />` : "";
+        return `<button type="button" class="cam-chip ${state.selectedCourier === co ? "active" : ""}" onclick="selectCamCourier('${co}')">${imgHtml}<span>${co}</span></button>`;
+      }).join("");
+    }
+    window.selectCamChannel = ch => { state.selectedChannel = ch; renderPills(); renderCamQuickChips(); };
+    window.selectCamCourier = co => { state.selectedCourier = co; renderPills(); renderCamQuickChips(); };
+
+    // Full-Screen Camera Scanner (Fixed aspect ratio on iPhone)
     let camStream = null, codeReader = null, lastCamCode = "", lastCamTime = 0;
     let camPurpose = "scan";
 
@@ -1104,19 +1097,27 @@
       const modal = document.getElementById("camModal"), video = document.getElementById("camVideo");
       const frame = document.getElementById("camFrame"), laser = document.getElementById("camLaser");
       const btnOcr = document.getElementById("btnCaptureOcr"), status = document.getElementById("camStatus");
+      const quickBar = document.getElementById("camQuickBar");
+      renderCamQuickChips();
       modal.classList.add("open");
       if (mode === "barcode") {
-        document.getElementById("camTitle").textContent = camPurpose === "cancel" ? "สแกนบาร์โค้ดเพื่อยกเลิก" : "สแกนบาร์โค้ดความเร็วสูง";
+        document.getElementById("camTitle").textContent = camPurpose === "cancel" ? "สแกนเพื่อยกเลิก" : "สแกนบาร์โค้ด";
         frame.classList.remove("ocr-mode"); laser.style.display = "block"; btnOcr.style.display = "none";
+        quickBar.style.display = camPurpose === "cancel" ? "none" : "flex";
         status.textContent = "เล็งบาร์โค้ด CLM / JTTH / TH / SPXTH";
       } else {
         document.getElementById("camTitle").textContent = "ถ่ายใบออเดอร์";
         frame.classList.add("ocr-mode"); laser.style.display = "none"; btnOcr.style.display = "block";
-        status.textContent = "จัดใบออเดอร์ให้อยู่ในกรอบสีเขียว แล้วกดถ่ายภาพ";
+        quickBar.style.display = "none";
+        status.textContent = "จัดใบออเดอร์ในกรอบสีเขียว แล้วกดถ่ายภาพ";
       }
       try {
-        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: { ideal: "continuous" } }, audio: false });
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
         video.srcObject = camStream;
+        await video.play().catch(() => {});
         if (mode === "barcode" && window.ZXing) {
           codeReader = new ZXing.BrowserMultiFormatReader();
           codeReader.decodeFromStream(camStream, video, (result) => {
@@ -1127,12 +1128,8 @@
               if (txt === lastCamCode && now - lastCamTime < 1500) return;
               lastCamCode = txt; lastCamTime = now;
               status.textContent = `พบ: ${txt}`;
-              if (camPurpose === "cancel") {
-                document.getElementById("cancelBarcodeInput").value = txt;
-                handleCancelParcel();
-              } else {
-                processScanCode(txt);
-              }
+              if (camPurpose === "cancel") { document.getElementById("cancelBarcodeInput").value = txt; handleCancelParcel(); }
+              else { processScanCode(txt); }
             }
           });
         }
@@ -1229,24 +1226,13 @@
       }
 
       Object.entries(orderItems).forEach(([t, v]) => {
-        nextMap[t] = {
-          orderDate: v.orderDate,
-          orderId: v.orderId,
-          detail: v.items.join(", "),
-          amount: isNaN(v.amount) ? null : v.amount,
-          channel: v.channel
-        };
+        nextMap[t] = { orderDate: v.orderDate, orderId: v.orderId, detail: v.items.join(", "), amount: isNaN(v.amount) ? null : v.amount, channel: v.channel };
       });
 
       await setDoc(ORDERDB_DOC, { map: nextMap });
       state.orderDb = nextMap;
       const autoUpdated = await autoMatchExistingScans(nextMap);
-      showAlert(
-        "importAlert",
-        `นำเข้าสำเร็จ ${fileCount} ไฟล์ รวม ${Object.keys(orderItems).length} ออเดอร์` +
-        (autoUpdated > 0 ? ` — และดึงข้อมูลเติมให้ใบที่สแกนไปแล้วอัตโนมัติ ${autoUpdated} รายการ` : " (พร้อมจับคู่ทันที)"),
-        "ok"
-      );
+      showAlert("importAlert", `นำเข้าสำเร็จ ${fileCount} ไฟล์ รวม ${Object.keys(orderItems).length} ออเดอร์` + (autoUpdated > 0 ? ` — ดึงข้อมูลเติมให้ใบที่สแกนไปแล้วอัตโนมัติ ${autoUpdated} รายการ` : " (พร้อมจับคู่ทันที)"), "ok");
     });
 
     document.getElementById("btnRematch").addEventListener("click", async () => {
@@ -1313,7 +1299,7 @@
       await updateDoc(doc(SCANS_COL, id), { detail, amount: val === "" ? null : Number(val) });
     };
 
-    // PDF Monthly Print (Styled Table with Order ID)
+    // PDF Monthly Print
     document.getElementById("btnPrintMonthlyPdf").addEventListener("click", () => {
       const m = pdfMonthEl.value || getMonthStr();
       const rows = state.scans.filter(s => (s.date || "").startsWith(m) && !s.canceled);
@@ -1399,15 +1385,21 @@
     function renderPills() {
       const chWrap = document.getElementById("channelPills"); chWrap.innerHTML = "";
       state.channels.forEach(ch => {
-        const b = document.createElement("button"); b.className = "pill" + (state.selectedChannel === ch ? " active" : "");
-        b.dataset.color = getBrandColorKey(ch); b.textContent = ch;
+        const b = document.createElement("button");
+        b.className = "pill" + (state.selectedChannel === ch ? " active" : "");
+        b.dataset.color = getBrandColorKey(ch);
+        const logo = state.channelLogos[ch];
+        b.innerHTML = `${logo ? `<img src="${logo}" class="pill-logo" alt="" />` : ""}<span>${ch}</span>`;
         b.onclick = () => { state.selectedChannel = ch; renderPills(); document.getElementById("barcodeInput").focus(); };
         chWrap.appendChild(b);
       });
       const coWrap = document.getElementById("courierPills"); coWrap.innerHTML = "";
       state.couriers.forEach(co => {
-        const b = document.createElement("button"); b.className = "pill" + (state.selectedCourier === co ? " active" : "");
-        b.dataset.color = getBrandColorKey(co); b.textContent = co;
+        const b = document.createElement("button");
+        b.className = "pill" + (state.selectedCourier === co ? " active" : "");
+        b.dataset.color = getBrandColorKey(co);
+        const logo = state.courierLogos[co];
+        b.innerHTML = `${logo ? `<img src="${logo}" class="pill-logo" alt="" />` : ""}<span>${co}</span>`;
         b.onclick = () => { state.selectedCourier = co; renderPills(); document.getElementById("barcodeInput").focus(); };
         coWrap.appendChild(b);
       });
@@ -1528,13 +1520,31 @@
       document.getElementById("companyNameInput").value = state.company.name || "";
       document.getElementById("companyTaxInput").value = state.company.taxId || "";
       document.getElementById("companyAddressInput").value = state.company.address || "";
-      document.getElementById("settingsChannelList").innerHTML = state.channels.map(ch => `<div class="list-item"><span>${ch}</span><button class="btn btn-sm btn-outline" onclick="removeChannel('${ch}')">ลบ</button></div>`).join("");
-      document.getElementById("settingsCourierList").innerHTML = state.couriers.map(co => `<div class="list-item"><span>${co}</span><button class="btn btn-sm btn-outline" onclick="removeCourier('${co}')">ลบ</button></div>`).join("");
+      document.getElementById("settingsChannelList").innerHTML = state.channels.map(ch => {
+        const logo = state.channelLogos[ch];
+        return `<div class="list-item">
+          <div class="list-item-left">${logo ? `<img src="${logo}" class="brand-logo-thumb" />` : `<div class="brand-logo-thumb"></div>`}<span><strong>${ch}</strong></span></div>
+          <div class="toolbar">
+            <label class="btn btn-sm btn-outline" style="cursor:pointer;">อัปโหลดโลโก้<input type="file" accept="image/*" style="display:none;" onchange="uploadBrandLogo('channel','${ch}',this)" /></label>
+            <button class="btn btn-sm btn-danger-outline" onclick="removeChannel('${ch}')">ลบ</button>
+          </div>
+        </div>`;
+      }).join("");
+      document.getElementById("settingsCourierList").innerHTML = state.couriers.map(co => {
+        const logo = state.courierLogos[co];
+        return `<div class="list-item">
+          <div class="list-item-left">${logo ? `<img src="${logo}" class="brand-logo-thumb" />` : `<div class="brand-logo-thumb"></div>`}<span><strong>${co}</strong></span></div>
+          <div class="toolbar">
+            <label class="btn btn-sm btn-outline" style="cursor:pointer;">อัปโหลดโลโก้<input type="file" accept="image/*" style="display:none;" onchange="uploadBrandLogo('courier','${co}',this)" /></label>
+            <button class="btn btn-sm btn-danger-outline" onclick="removeCourier('${co}')">ลบ</button>
+          </div>
+        </div>`;
+      }).join("");
       document.getElementById("chkSound").checked = state.soundEnabled;
       document.getElementById("defaultStatusInput").value = state.defaultStatus;
     }
 
-    function renderAll() { renderCompanyHeader(); renderPills(); renderOverview(); renderToday(); renderCancel(); renderPending(); renderOrderDb(); renderHistory(); renderSettings(); }
+    function renderAll() { renderCompanyHeader(); renderPills(); renderCamQuickChips(); renderOverview(); renderToday(); renderCancel(); renderPending(); renderOrderDb(); renderHistory(); renderSettings(); }
     renderAll();
   </script>
 </body>
