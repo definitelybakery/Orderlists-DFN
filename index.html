@@ -21,6 +21,7 @@
     :root {
       --bg: #f2f2f7;
       --card: #ffffff;
+      --card-head: #fcfcfd;
       --fg: #1c1c1e;
       --muted: #6e6e73;
       --border: #e5e5ea;
@@ -36,6 +37,8 @@
       --ok-bg: #f0fdf4;
       --header-h: 92px;
       --sidebar-w: 244px;
+      --custom-bg-portrait: none;
+      --custom-bg-landscape: none;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -61,30 +64,37 @@
       background-attachment: fixed !important;
     }
     body.theme-custom {
+      background-image: var(--custom-bg-portrait) !important;
       background-size: cover !important;
       background-position: center !important;
       background-attachment: fixed !important;
+    }
+    @media (orientation: landscape) {
+      body.theme-custom {
+        background-image: var(--custom-bg-landscape) !important;
+      }
     }
 
     /* Fixed Top Header */
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: #ffffff; border-bottom: 1px solid var(--border);
+      background: var(--card); border-bottom: 1px solid var(--border);
       padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 12px;
       display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      color: var(--fg);
     }
     .company-bar { display: flex; align-items: flex-start; gap: 11px; min-width: 0; flex: 1; }
-    .company-logo { width: 52px; height: 52px; border-radius: 13px; border: 1px solid var(--border); object-fit: cover; background: #fff; flex-shrink: 0; margin-top: 2px; display: none; }
+    .company-logo { width: 52px; height: 52px; border-radius: 13px; border: 1px solid #e5e5ea; object-fit: cover; background: #ffffff !important; flex-shrink: 0; margin-top: 2px; display: none; }
     .company-logo.show { display: block; }
     .company-logo-ph {
-      width: 52px; height: 52px; border-radius: 13px; border: 1.5px dashed #c7c7cc; background: #f9f9fb;
+      width: 52px; height: 52px; border-radius: 13px; border: 1.5px dashed #c7c7cc; background: #ffffff !important;
       color: #8e8e93; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
     }
     .company-logo-ph.hide { display: none; }
     .company-meta { min-width: 0; flex: 1; }
-    .app-brand { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; color: #000; line-height: 1.25; }
-    .company-name { font-size: 14.5px; font-weight: 700; color: #1c1c1e; line-height: 1.3; margin-top: 2px; }
-    .company-tax { font-size: 11.5px; color: #48484a; line-height: 1.35; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .app-brand { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; color: var(--fg); line-height: 1.25; }
+    .company-name { font-size: 14.5px; font-weight: 700; color: var(--fg); line-height: 1.3; margin-top: 2px; }
+    .company-tax { font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; font-variant-numeric: tabular-nums; }
     .company-addr { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 2px; word-break: break-word; }
 
     .topbar-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
@@ -98,22 +108,22 @@
     .clock { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
     .icon-btn {
       width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
-      background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      background: var(--card); color: var(--fg); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .icon-btn svg { width: 16px; height: 16px; stroke: #000; fill: none; stroke-width: 2; }
+    .icon-btn svg { width: 16px; height: 16px; stroke: var(--fg); fill: none; stroke-width: 2; }
 
     /* Left Sidebar (Desktop) */
     .sidebar {
       position: fixed; top: calc(env(safe-area-inset-top, 0px) + 104px); left: 0; bottom: 0; width: var(--sidebar-w);
-      background: #fff; border-right: 1px solid var(--border); padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; z-index: 80;
+      background: var(--card); border-right: 1px solid var(--border); padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; z-index: 80;
     }
     .nav-item {
       width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
-      border-radius: 10px; border: none; background: transparent; color: #3a3a3c; font-size: 13.5px; font-weight: 500;
+      border-radius: 10px; border: none; background: transparent; color: var(--fg); font-size: 13.5px; font-weight: 500;
       font-family: inherit; cursor: pointer; text-align: left;
     }
     .nav-item-left { display: flex; align-items: center; gap: 10px; }
-    .nav-item svg { width: 18px; height: 18px; stroke: #3a3a3c; fill: none; stroke-width: 2; }
+    .nav-item svg { width: 18px; height: 18px; stroke: var(--fg); fill: none; stroke-width: 2; }
     .nav-item:hover { background: var(--soft); }
     .nav-item.active { background: #000; color: #fff; font-weight: 600; }
     .nav-item.active svg { stroke: #fff; }
@@ -138,18 +148,18 @@
     /* Floating Bottom Nav (Mobile) */
     .bottom-nav {
       display: none; position: fixed; left: 10px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom));
-      height: 64px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      height: 64px; background: var(--card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
       z-index: 120; align-items: center; justify-content: space-around; padding: 0 4px;
     }
     .bnav-item {
       position: relative; flex: 1; height: 100%; background: transparent; border: none;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      font-family: inherit; font-size: 9.5px; font-weight: 500; color: #8e8e93; cursor: pointer;
+      font-family: inherit; font-size: 9.5px; font-weight: 500; color: var(--muted); cursor: pointer;
     }
-    .bnav-item svg { width: 19px; height: 19px; stroke: #8e8e93; fill: none; stroke-width: 2; }
-    .bnav-item.active { color: #000; font-weight: 700; }
-    .bnav-item.active svg { stroke: #000; stroke-width: 2.3; }
+    .bnav-item svg { width: 19px; height: 19px; stroke: var(--muted); fill: none; stroke-width: 2; }
+    .bnav-item.active { color: var(--fg); font-weight: 700; }
+    .bnav-item.active svg { stroke: var(--fg); stroke-width: 2.3; }
     .bnav-dot {
       position: absolute; top: 7px; right: calc(50% - 16px); background: var(--danger); color: #fff;
       font-size: 9px; font-weight: 700; border-radius: 999px; padding: 1px 4px; min-width: 15px; text-align: center; display: none;
@@ -160,17 +170,17 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .page-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-    .page-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
     .page-sub { font-size: 12.5px; color: var(--muted); }
 
     /* KPI Grid */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; color: var(--fg); }
     .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
     .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
     .kpi-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--soft); display: flex; align-items: center; justify-content: center; }
-    .kpi-icon svg { width: 15px; height: 15px; stroke: #000; fill: none; stroke-width: 2; }
-    .kpi-val { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 4px; }
+    .kpi-icon svg { width: 15px; height: 15px; stroke: var(--fg); fill: none; stroke-width: 2; }
+    .kpi-val { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 4px; color: var(--fg); }
     .kpi-unit { font-size: 12px; font-weight: 600; color: var(--muted); }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
@@ -190,29 +200,29 @@
     .bar-col.peak .bar-val, .bar-col.peak .bar-day { color: var(--brand-blue); font-weight: 700; }
 
     /* Cards */
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 12px; overflow: hidden; color: var(--fg); }
     .card-head {
-      padding: 10px 14px; border-bottom: 1px solid var(--border); background: #fcfcfd;
-      font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--card-head);
+      font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--fg);
     }
     .card-body { padding: 12px 14px; }
     .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f2f2f7; font-size: 13px; }
+    .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
     .stat-row:last-child { border-bottom: none; }
-    .stat-bar-bg { flex: 1; height: 8px; background: #f2f2f7; border-radius: 999px; margin: 0 12px; overflow: hidden; }
-    .stat-bar-fill { height: 100%; background: #000; border-radius: 999px; }
+    .stat-bar-bg { flex: 1; height: 8px; background: var(--soft); border-radius: 999px; margin: 0 12px; overflow: hidden; }
+    .stat-bar-fill { height: 100%; background: var(--fg); border-radius: 999px; }
 
     /* Square Large Channel & Courier Cards */
     .row-group { margin-bottom: 11px; }
     .row-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: block; text-transform: uppercase; letter-spacing: 0.02em; }
     .pill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
     .pill {
-      background: #fff; color: #1c1c1e; border: 1.5px solid #e5e5ea; border-radius: 14px;
+      background: var(--card); color: var(--fg); border: 1.5px solid var(--border); border-radius: 14px;
       padding: 10px 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 76px;
       transition: all 0.14s ease;
     }
-    .pill-logo { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; flex-shrink: 0; background: #fff; }
+    .pill-logo { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; flex-shrink: 0; background: #ffffff !important; }
     .pill.active { background: #000; color: #fff; border-color: transparent; font-weight: 700; box-shadow: 0 3px 10px rgba(0,0,0,0.14); }
     .pill.active[data-color="tiktok"] { background: #000000; color: #fff; }
     .pill.active[data-color="shopee"] { background: #ee4d2d; color: #fff; }
@@ -236,13 +246,13 @@
 
     /* Inputs & Buttons */
     .scan-row { display: flex; gap: 8px; }
-    .scan-input { flex: 1; border: 2px solid #000; border-radius: 11px; padding: 10px 12px; font-size: 15px; font-weight: 700; font-family: inherit; outline: none; }
+    .scan-input { flex: 1; border: 2px solid var(--fg); border-radius: 11px; padding: 10px 12px; font-size: 15px; font-weight: 700; font-family: inherit; outline: none; background: var(--card); color: var(--fg); }
     .input {
-      border: 1px solid #d1d1d6; border-radius: 10px; padding: 9px 12px; font-size: 13.5px;
-      font-family: inherit; width: 100%; max-width: 100%; background: #fff; color: var(--fg); min-width: 0; height: 42px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 13.5px;
+      font-family: inherit; width: 100%; max-width: 100%; background: var(--card); color: var(--fg); min-width: 0; height: 42px;
     }
     textarea.input { height: auto; min-height: 78px; resize: vertical; }
-    .input:focus { outline: none; border-color: #000; }
+    .input:focus { outline: none; border-color: var(--fg); }
 
     .btn {
       background: #000; color: #fff; border: 1px solid #000; border-radius: 10px; padding: 9px 14px;
@@ -250,9 +260,9 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       user-select: none; -webkit-user-select: none;
     }
-    .btn-outline { background: #fff; color: #000; border: 1px solid #d1d1d6; }
+    .btn-outline { background: var(--card); color: var(--fg); border: 1px solid var(--border); }
     .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
-    .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-danger-outline { background: var(--card); color: var(--danger); border: 1px solid #fecaca; }
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
 
     .alert { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; display: none; border: 1px solid var(--border); }
@@ -267,7 +277,7 @@
     .filter-field label { font-size: 11px; font-weight: 600; color: var(--muted); }
     .filter-field .input, .filter-grid .input {
       -webkit-appearance: none; appearance: none; height: 42px; width: 100%; min-width: 0; padding: 0 12px;
-      border: 1px solid #d1d1d6; border-radius: 10px; background-color: #fff; font-size: 13.5px; line-height: 42px; color: var(--fg); margin: 0; box-sizing: border-box;
+      border: 1px solid var(--border); border-radius: 10px; background-color: var(--card); font-size: 13.5px; line-height: 42px; color: var(--fg); margin: 0; box-sizing: border-box;
     }
     .filter-field select.input {
       background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
@@ -284,10 +294,10 @@
 
     /* Tables */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th { background: #f9f9fb; color: #3a3a3c; text-align: left; padding: 10px; font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    td { border-bottom: 1px solid #f2f2f7; padding: 10px; vertical-align: middle; }
-    .tag { display: inline-block; background: var(--soft); color: #1c1c1e; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; color: var(--fg); }
+    th { background: var(--card-head); color: var(--fg); text-align: left; padding: 10px; font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { border-bottom: 1px solid var(--border); padding: 10px; vertical-align: middle; }
+    .tag { display: inline-block; background: var(--soft); color: var(--fg); border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
     .tag-dark { background: #000; color: #fff; }
     .tag-cancel { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
     .mono { font-variant-numeric: tabular-nums; }
@@ -295,28 +305,33 @@
     .empty { text-align: center; color: var(--muted); padding: 24px 10px; font-size: 13px; }
     input[type="checkbox"].row-chk { width: 17px; height: 17px; accent-color: #000; cursor: pointer; }
 
+    /* Color Picker Row in Theme Settings */
+    .color-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; background: var(--card); }
+    .color-picker-wrap { display: flex; align-items: center; gap: 8px; }
+    input[type="color"].swatch { width: 42px; height: 34px; border: 1px solid var(--border); border-radius: 8px; background: transparent; cursor: pointer; padding: 2px; }
+
     /* Edit Modal */
     .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 250; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { background: #fff; width: 100%; max-width: 440px; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+    .modal-card { background: var(--card); color: var(--fg); width: 100%; max-width: 440px; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
     .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; }
     .modal-body { padding: 16px; max-height: 75vh; overflow-y: auto; }
-    .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: #fcfcfd; }
+    .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: var(--card-head); }
 
     /* Settings Hub */
     .settings-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .settings-tile { background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 15px; display: flex; align-items: center; gap: 13px; cursor: pointer; text-align: left; font-family: inherit; }
+    .settings-tile { background: var(--card); color: var(--fg); border: 1px solid var(--border); border-radius: 15px; padding: 15px; display: flex; align-items: center; gap: 13px; cursor: pointer; text-align: left; font-family: inherit; }
     .tile-icon { width: 42px; height: 42px; border-radius: 11px; background: var(--soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
-    .tile-icon svg { width: 20px; height: 20px; stroke: #000; fill: none; stroke-width: 2; }
+    .tile-icon svg { width: 20px; height: 20px; stroke: var(--fg); fill: none; stroke-width: 2; }
     .tile-title { font-size: 14px; font-weight: 700; }
     .tile-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .settings-subpage { display: none; }
     .settings-subpage.active { display: block; }
-    .back-btn { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 12px; font-family: inherit; }
-    .list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; flex-wrap: wrap; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--card); color: var(--fg); border: 1px solid var(--border); border-radius: 9px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 12px; font-family: inherit; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; flex-wrap: wrap; background: var(--card); }
     .list-item-left { display: flex; align-items: center; gap: 10px; min-width: 120px; }
-    .brand-logo-thumb { width: 32px; height: 32px; border-radius: 7px; object-fit: cover; border: 1px solid var(--border); background: #f8fafc; flex-shrink: 0; }
-    .logo-preview { width: 70px; height: 70px; border-radius: 12px; border: 1px solid var(--border); object-fit: cover; }
+    .brand-logo-thumb { width: 32px; height: 32px; border-radius: 7px; object-fit: cover; border: 1px solid #e5e5ea; background: #ffffff !important; flex-shrink: 0; }
+    .logo-preview { width: 70px; height: 70px; border-radius: 12px; border: 1px solid #e5e5ea; object-fit: cover; background: #ffffff !important; }
 
     /* Toast */
     .scan-toast { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; pointer-events: none; }
@@ -344,9 +359,7 @@
       background: linear-gradient(transparent, rgba(0,0,0,0.84));
       display: flex; flex-direction: column; gap: 7px; z-index: 3;
     }
-    .cam-chip-row {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 2px 6px;
-    }
+    .cam-chip-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 2px 6px; }
     .cam-chip {
       width: 38px; height: 38px; padding: 0; border-radius: 50%;
       background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.45);
@@ -677,7 +690,7 @@
             <button class="settings-tile" onclick="openSettingSub('channels')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div><div class="tile-title">ช่องทางขาย &amp; โลโก้</div><div class="tile-desc">อัปโหลดโลโก้ TikTok, Shopee, LINE, FB, IG</div></div></button>
             <button class="settings-tile" onclick="openSettingSub('couriers')"><div class="tile-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="tile-title">ขนส่ง &amp; โลโก้</div><div class="tile-desc">อัปโหลดโลโก้ J&amp;T, Flash, SPX Express</div></div></button>
             <button class="settings-tile" onclick="openSettingSub('scan')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/></svg></div><div><div class="tile-title">ตั้งค่าสแกน &amp; สถานะเริ่มต้น</div><div class="tile-desc">เสียงแจ้งเตือนสแกนผ่าน/ซ้ำ และสถานะย่อ</div></div></button>
-            <button class="settings-tile" onclick="openSettingSub('theme')"><div class="tile-icon">🎨</div><div><div class="tile-title">ธีม &amp; พื้นหลังเทศกาล</div><div class="tile-desc">เลือกธีมคริสต์มาส ปีใหม่ หรืออัปโหลดรูปพื้นหลังเอง</div></div></button>
+            <button class="settings-tile" onclick="openSettingSub('theme')"><div class="tile-icon">🎨</div><div><div class="tile-title">ธีม &amp; พื้นหลังเทศกาล</div><div class="tile-desc">เลือกสีกรอบ สีตัวอักษร วอลล์เปเปอร์แนวตั้ง/แนวนอน</div></div></button>
           </div>
         </div>
 
@@ -720,7 +733,29 @@
         <div id="settings-theme" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
           <div class="card">
-            <div class="card-head">เลือกธีมพื้นหลังเว็บ</div>
+            <div class="card-head">ปรับสีกรอบ &amp; สีตัวอักษร (ทุกการ์ด + แถบบน/ล่าง ยกเว้นโลโก้)</div>
+            <div class="card-body">
+              <div class="color-row">
+                <div><strong>สีพื้นหลังกรอบ/การ์ด</strong><div style="font-size:11px;color:var(--muted);">เปลี่ยนทุกกรอบสีขาว (ระบบสลับสีตัวหนังสือให้เองอัตโนมัติ)</div></div>
+                <div class="color-picker-wrap">
+                  <input type="color" id="cardColorPicker" class="swatch" value="#ffffff" />
+                </div>
+              </div>
+              <div class="color-row">
+                <div><strong>สีตัวหนังสือ (ปรับเองได้)</strong><div style="font-size:11px;color:var(--muted);">เลือกสีตัวอักษรที่ต้องการบนกรอบ</div></div>
+                <div class="color-picker-wrap">
+                  <input type="color" id="textColorPicker" class="swatch" value="#1c1c1e" />
+                </div>
+              </div>
+              <div class="toolbar" style="margin-top:6px;">
+                <button type="button" class="btn btn-sm" onclick="saveCustomColors()">บันทึกสีกรอบ &amp; ตัวหนังสือ</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetCardColors()">คืนค่าสีขาว-ดำเดิม</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">เลือกธีมพื้นหลัง &amp; วอลล์เปเปอร์ (แยกแนวตั้ง / แนวนอน)</div>
             <div class="card-body">
               <div class="pill-grid" style="margin-bottom:14px;">
                 <button type="button" class="pill" style="min-height:52px;" onclick="applyWebTheme('default')">ปกติ (คลีน)</button>
@@ -728,10 +763,14 @@
                 <button type="button" class="pill" style="min-height:52px;" onclick="applyWebTheme('newyear')">ปีใหม่</button>
               </div>
               <div class="row-group">
-                <span class="row-label">หรืออัปโหลดรูปพื้นหลังเอง</span>
-                <input type="file" accept="image/*" class="input" style="padding:8px;" onchange="uploadCustomBg(this)" />
+                <span class="row-label">วอลล์เปเปอร์แนวตั้ง (สำหรับมือถือ / iPhone)</span>
+                <input type="file" accept="image/*" class="input" style="padding:8px;" onchange="uploadCustomBg('portrait', this)" />
               </div>
-              <button type="button" class="btn btn-outline btn-sm" onclick="applyWebTheme('default')">ลบพื้นหลัง (กลับค่าเริ่มต้น)</button>
+              <div class="row-group">
+                <span class="row-label">วอลล์เปเปอร์แนวนอน (สำหรับคอมพิวเตอร์ / iPad แนวนอน)</span>
+                <input type="file" accept="image/*" class="input" style="padding:8px;" onchange="uploadCustomBg('landscape', this)" />
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="applyWebTheme('default')">ลบวอลล์เปเปอร์ทั้งหมด (กลับค่าเริ่มต้น)</button>
             </div>
           </div>
         </div>
@@ -834,7 +873,10 @@
       defaultStatus: "พร้อมส่ง (หน้าร้าน)",
       soundEnabled: true,
       theme: "default",
-      customBg: "",
+      customBgPortrait: "",
+      customBgLandscape: "",
+      cardBg: "#ffffff",
+      cardText: "#1c1c1e",
       scans: [],
       orderDb: {}
     };
@@ -900,27 +942,82 @@
       document.getElementById("syncText").textContent = label;
     }
 
+    // Auto-contrast helper for dark/light card backgrounds
+    function isDarkHex(hex) {
+      const c = (hex || "#ffffff").replace("#", "");
+      if (c.length !== 6) return false;
+      const r = parseInt(c.substr(0,2), 16), g = parseInt(c.substr(2,2), 16), b = parseInt(c.substr(4,2), 16);
+      return (r * 0.299 + g * 0.587 + b * 0.114) < 140;
+    }
+
     function syncThemeToDOM() {
+      const root = document.documentElement;
+      const bg = state.cardBg || "#ffffff";
+      const dark = isDarkHex(bg);
+      const fg = state.cardText || (dark ? "#ffffff" : "#1c1c1e");
+
+      root.style.setProperty("--card", bg);
+      root.style.setProperty("--card-head", dark ? "rgba(255,255,255,0.06)" : "#fcfcfd");
+      root.style.setProperty("--fg", fg);
+      root.style.setProperty("--muted", dark ? "rgba(255,255,255,0.72)" : "#6e6e73");
+      root.style.setProperty("--border", dark ? "rgba(255,255,255,0.18)" : "#e5e5ea");
+      root.style.setProperty("--soft", dark ? "rgba(255,255,255,0.12)" : "#f2f2f7");
+
+      const pEl = document.getElementById("cardColorPicker");
+      const tEl = document.getElementById("textColorPicker");
+      if (pEl) pEl.value = bg;
+      if (tEl) tEl.value = fg;
+
       document.body.classList.remove("theme-christmas", "theme-newyear", "theme-custom");
-      document.body.style.backgroundImage = "";
       if (state.theme === "christmas") {
         document.body.classList.add("theme-christmas");
       } else if (state.theme === "newyear") {
         document.body.classList.add("theme-newyear");
-      } else if (state.theme === "custom" && state.customBg) {
+      } else if (state.theme === "custom" && (state.customBgPortrait || state.customBgLandscape)) {
+        const pUrl = state.customBgPortrait ? `url('${state.customBgPortrait}')` : `url('${state.customBgLandscape}')`;
+        const lUrl = state.customBgLandscape ? `url('${state.customBgLandscape}')` : `url('${state.customBgPortrait}')`;
+        root.style.setProperty("--custom-bg-portrait", pUrl);
+        root.style.setProperty("--custom-bg-landscape", lUrl);
         document.body.classList.add("theme-custom");
-        document.body.style.backgroundImage = `url('${state.customBg}')`;
       }
     }
 
-    window.applyWebTheme = async (theme) => {
-      state.theme = theme;
-      state.customBg = "";
+    document.getElementById("cardColorPicker").addEventListener("input", e => {
+      const val = e.target.value;
+      state.cardBg = val;
+      state.cardText = isDarkHex(val) ? "#ffffff" : "#1c1c1e";
+      syncThemeToDOM();
+    });
+    document.getElementById("textColorPicker").addEventListener("input", e => {
+      state.cardText = e.target.value;
+      syncThemeToDOM();
+    });
+
+    window.saveCustomColors = async () => {
+      state.cardBg = document.getElementById("cardColorPicker").value;
+      state.cardText = document.getElementById("textColorPicker").value;
+      syncThemeToDOM();
+      await saveConfig();
+      alert("บันทึกสีกรอบและสีตัวหนังสือแล้ว (ซิงก์ทุกเครื่อง)");
+    };
+    window.resetCardColors = async () => {
+      state.cardBg = "#ffffff";
+      state.cardText = "#1c1c1e";
       syncThemeToDOM();
       await saveConfig();
     };
 
-    window.uploadCustomBg = (inputEl) => {
+    window.applyWebTheme = async (theme) => {
+      state.theme = theme;
+      if (theme === "default") {
+        state.customBgPortrait = "";
+        state.customBgLandscape = "";
+      }
+      syncThemeToDOM();
+      await saveConfig();
+    };
+
+    window.uploadCustomBg = (orient, inputEl) => {
       const file = inputEl.files && inputEl.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
@@ -933,8 +1030,10 @@
           else if (h > max) { w = Math.round(w * max / h); h = max; }
           canvas.width = w; canvas.height = h;
           canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          if (orient === "portrait") state.customBgPortrait = dataUrl;
+          else state.customBgLandscape = dataUrl;
           state.theme = "custom";
-          state.customBg = canvas.toDataURL("image/jpeg", 0.72);
           syncThemeToDOM();
           await saveConfig();
         };
@@ -954,7 +1053,10 @@
         if (d.defaultStatus) state.defaultStatus = d.defaultStatus;
         if (typeof d.soundEnabled === "boolean") state.soundEnabled = d.soundEnabled;
         if (d.theme) state.theme = d.theme;
-        if (typeof d.customBg === "string") state.customBg = d.customBg;
+        if (typeof d.customBgPortrait === "string") state.customBgPortrait = d.customBgPortrait;
+        if (typeof d.customBgLandscape === "string") state.customBgLandscape = d.customBgLandscape;
+        if (d.cardBg) state.cardBg = d.cardBg;
+        if (d.cardText) state.cardText = d.cardText;
       }
       syncThemeToDOM();
       setSynced(true, "ออนไลน์"); renderAll();
@@ -978,7 +1080,10 @@
         defaultStatus: state.defaultStatus,
         soundEnabled: state.soundEnabled,
         theme: state.theme,
-        customBg: state.customBg
+        customBgPortrait: state.customBgPortrait,
+        customBgLandscape: state.customBgLandscape,
+        cardBg: state.cardBg,
+        cardText: state.cardText
       }, { merge: true });
     }
 
@@ -1169,7 +1274,7 @@
     document.getElementById("btnConfirmCancel").addEventListener("click", handleCancelParcel);
     document.getElementById("cancelBarcodeInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); handleCancelParcel(); } });
 
-    // Camera Quick Chips: Icon-only circles (No overflow!)
+    // Camera Quick Chips: Icon-only circles
     function renderCamQuickChips() {
       const chRow = document.getElementById("camChannelChips");
       const coRow = document.getElementById("camCourierChips");
@@ -1399,7 +1504,7 @@
       await updateDoc(doc(SCANS_COL, id), { detail, amount: val === "" ? null : Number(val) });
     };
 
-    // Formal B&W A4 PDF Preview Modal (Works on iPhone, iPad, Mac)
+    // Formal B&W A4 PDF Preview Modal
     document.getElementById("btnPrintMonthlyPdf").addEventListener("click", () => {
       const m = pdfMonthEl.value || getMonthStr();
       const rows = state.scans.filter(s => (s.date || "").startsWith(m) && !s.canceled);
