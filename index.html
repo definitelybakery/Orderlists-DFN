@@ -31,6 +31,7 @@
       --brand-blue-bd: #bfdbfe;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
+      --order-green: #15803d;
       --ok: #16a34a;
       --ok-bg: #f0fdf4;
       --header-h: 92px;
@@ -113,6 +114,18 @@
       min-height: calc(100vh - var(--header-h));
     }
     .container { max-width: 1140px; margin: 0 auto; }
+
+    /* Full-width layout specifically on Desktop computers */
+    @media (min-width: 1025px) {
+      .container {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+      }
+      .main-content {
+        padding: 18px 24px 36px;
+      }
+    }
 
     /* Floating Bottom Nav (Mobile) */
     .bottom-nav {
@@ -295,8 +308,9 @@
       padding-right: 30px;
     }
 
-    /* Red Tracking Number */
-    .tracking-red { color: var(--danger); font-weight: 700; font-variant-numeric: tabular-nums; }
+    /* Red Tracking Number & Dark Green Order Number */
+    .tracking-red { color: var(--danger); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .order-green { color: var(--order-green); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     /* Bulk Selection Bar */
     .bulk-bar {
@@ -454,7 +468,7 @@
     <button class="nav-item" data-tab="scan"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg><span>สแกนพัสดุ</span></span></button>
     <button class="nav-item" data-tab="cancel"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span>ยกเลิกพัสดุ</span></span><span class="badge badge-red" id="navCancelBadge">0</span></button>
     <button class="nav-item" data-tab="pending"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>รอกรอกข้อมูล</span></span><span class="badge" id="navPendingBadge">0</span></button>
-    <button class="nav-item" data-tab="import"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>นำเข้าไฟล์ TikTok</span></span></button>
+    <button class="nav-item" data-tab="import"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>นำเข้าไฟล์ข้อมูล</span></span></button>
     <button class="nav-item" data-tab="history"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>ประวัติ &amp; PDF</span></span></button>
     <button class="nav-item" data-tab="settings"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.08 1.24.49 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>ตั้งค่าระบบ</span></span></button>
   </aside>
@@ -468,7 +482,7 @@
           <div><div class="page-title">ภาพรวมทั้งหมด</div><div class="page-sub">ข้อมูลซิงก์เรียลไทม์ทุกเครื่อง</div></div>
           <div class="toolbar">
             <button class="btn btn-sm" onclick="switchTab('scan')">+ สแกนพัสดุ</button>
-            <button class="btn btn-sm btn-blue" onclick="switchTab('import')">นำเข้าไฟล์ TikTok</button>
+            <button class="btn btn-sm btn-blue" onclick="switchTab('import')">นำเข้าไฟล์ข้อมูล</button>
             <button class="btn btn-sm btn-outline" onclick="switchTab('history')">สรุป PDF</button>
           </div>
         </div>
@@ -497,14 +511,14 @@
           <div class="card" style="margin-bottom:0;"><div class="card-head">สัดส่วนยอดสแกนวันนี้ตามขนส่ง</div><div class="card-body" id="ovCourierStats"></div></div>
         </div>
 
-        <div class="card" style="margin-top:14px;"><div class="card-head"><span>รายการสแกนล่าสุดวันนี้</span></div><div class="table-wrap"><table><thead><tr><th style="width:50px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="ovRecentBody"></tbody></table></div></div>
+        <div class="card" style="margin-top:14px;"><div class="card-head"><span>รายการสแกนล่าสุดวันนี้</span></div><div class="table-wrap"><table><thead><tr><th style="width:50px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>หมายเลขคำสั่งซื้อ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="ovRecentBody"></tbody></table></div></div>
       </section>
 
       <!-- SCAN -->
       <section class="tab-panel" id="tab-scan">
         <div class="page-header">
           <div class="page-title">สแกนพัสดุ</div>
-          <button class="btn btn-sm btn-blue" onclick="switchTab('import')">นำเข้าไฟล์ TikTok</button>
+          <button class="btn btn-sm btn-blue" onclick="switchTab('import')">นำเข้าไฟล์ข้อมูล</button>
         </div>
         <div class="mobile-cam-actions">
           <button class="cam-btn" id="btnOpenBarcodeCam"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>สแกนบาร์โค้ด</button>
@@ -524,7 +538,7 @@
         </div>
         <div class="card">
           <div class="card-head"><span>รายการที่สแกนวันนี้</span><button class="btn btn-sm btn-outline" id="btnExportToday">Export CSV</button></div>
-          <div class="table-wrap"><table><thead><tr><th style="width:50px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th>รายละเอียดออเดอร์</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="todayTableBody"></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th style="width:50px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>หมายเลขคำสั่งซื้อ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th>รายละเอียดออเดอร์</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="todayTableBody"></tbody></table></div>
         </div>
       </section>
 
@@ -566,7 +580,7 @@
           <div class="card-head"><span>รายการที่ยกเลิกแล้ว (<span id="cancelCountLabel">0</span> ใบ)</span></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>เลขพัสดุ</th><th>ช่องทาง / ขนส่ง</th><th>เวลาที่สแกนส่ง</th><th>เวลาที่ยกเลิก</th><th>เหตุผล</th><th style="text-align:right;">ยอดเดิม</th></tr></thead>
+              <thead><tr><th>เลขพัสดุ</th><th>หมายเลขคำสั่งซื้อ</th><th>ช่องทาง / ขนส่ง</th><th>เวลาที่สแกนส่ง</th><th>เวลาที่ยกเลิก</th><th>เหตุผล</th><th style="text-align:right;">ยอดเดิม</th></tr></thead>
               <tbody id="cancelTableBody"></tbody>
             </table>
           </div>
@@ -576,13 +590,13 @@
       <!-- PENDING -->
       <section class="tab-panel" id="tab-pending">
         <div class="page-header"><div class="page-title">รอกรอกข้อมูล</div><select id="pendingChannelFilter" class="input" style="width:auto;"></select></div>
-        <div class="card"><div class="table-wrap"><table><thead><tr><th>วันที่ / เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง / ขนส่ง</th><th style="width:240px;">รายละเอียดออเดอร์</th><th style="width:120px;">ยอดขาย (บาท)</th><th style="width:80px;">บันทึก</th></tr></thead><tbody id="pendingTableBody"></tbody></table></div></div>
+        <div class="card"><div class="table-wrap"><table><thead><tr><th>วันที่ / เวลา</th><th>เลขพัสดุ</th><th>หมายเลขคำสั่งซื้อ</th><th>ช่องทาง / ขนส่ง</th><th style="width:240px;">รายละเอียดออเดอร์</th><th style="width:120px;">ยอดขาย (บาท)</th><th style="width:80px;">บันทึก</th></tr></thead><tbody id="pendingTableBody"></tbody></table></div></div>
       </section>
 
-      <!-- IMPORT TIKTOK EXCEL/CSV (MULTI-FILE) -->
+      <!-- IMPORT DATA EXCEL/CSV (MULTI-FILE) -->
       <section class="tab-panel" id="tab-import">
         <div class="page-header">
-          <div><div class="page-title">นำเข้าไฟล์ออเดอร์ TikTok (Excel / CSV)</div><div class="page-sub">เลือกอัปโหลดได้หลายไฟล์พร้อมกัน ดึง Tracking ID, วันที่สั่ง, เมนู (คั่นด้วย ,) และ Order Amount</div></div>
+          <div><div class="page-title">นำเข้าไฟล์ข้อมูล (Excel / CSV)</div><div class="page-sub">เลือกอัปโหลดได้หลายไฟล์พร้อมกัน ดึง Tracking ID, Order ID, วันที่สั่ง, เมนู (คั่นด้วย ,) และ Order Amount อัปเดตใบที่สแกนไปแล้วอัตโนมัติ</div></div>
         </div>
         <div class="card">
           <div class="card-head">อัปโหลดไฟล์ Excel (.xlsx / .xls) หรือ CSV จาก TikTok Seller Center</div>
@@ -602,7 +616,7 @@
           <div class="card-head"><span>ข้อมูลออเดอร์ที่พร้อมจับคู่ (<span id="orderDbLabel">0</span> ออเดอร์)</span></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>เลขพัสดุ (Tracking ID)</th><th>วันที่สั่งซื้อ</th><th>ช่องทาง</th><th>รายการสินค้าที่ลูกค้าสั่ง</th><th style="text-align:right;">ยอดขาย (TikTok)</th></tr></thead>
+              <thead><tr><th>เลขพัสดุ (Tracking ID)</th><th>หมายเลขคำสั่งซื้อ</th><th>วันที่สั่งซื้อ</th><th>ช่องทาง</th><th>รายการสินค้าที่ลูกค้าสั่ง</th><th style="text-align:right;">ยอดขาย (TikTok)</th></tr></thead>
               <tbody id="orderDbBody"></tbody>
             </table>
           </div>
@@ -637,7 +651,7 @@
             <div class="filter-grid">
               <div class="filter-field full">
                 <label>ค้นหา</label>
-                <input type="text" id="histSearch" class="input" placeholder="ค้นหาเลขพัสดุ / รายละเอียด..." />
+                <input type="text" id="histSearch" class="input" placeholder="ค้นหาเลขพัสดุ / หมายเลขคำสั่งซื้อ / รายละเอียด..." />
               </div>
               <div class="filter-field">
                 <label>วันที่สแกน</label>
@@ -665,6 +679,7 @@
                   <th>วันที่ / เวลา</th>
                   <th>วันที่สั่งซื้อ</th>
                   <th>เลขพัสดุ</th>
+                  <th>หมายเลขคำสั่งซื้อ</th>
                   <th>ช่องทาง</th>
                   <th>ขนส่ง</th>
                   <th>สถานะ</th>
@@ -733,6 +748,10 @@
         <div class="row-group">
           <span class="row-label">เลขพัสดุ</span>
           <div id="editTrackingText" class="tracking-red" style="font-size:15px;">-</div>
+        </div>
+        <div class="row-group">
+          <span class="row-label">หมายเลขคำสั่งซื้อ</span>
+          <input type="text" id="editOrderId" class="input" placeholder="กรอกหมายเลขคำสั่งซื้อ" />
         </div>
         <div class="row-group">
           <span class="row-label">ช่องทางการขาย</span>
@@ -1010,6 +1029,7 @@
         date: today,
         time: getTimeStr(),
         orderDate: matched?.orderDate || "",
+        orderId: matched?.orderId || "",
         tracking: raw,
         channel: matched?.channel || channel,
         courier,
@@ -1142,7 +1162,31 @@
       } catch { status.textContent = "ประมวลผลไม่สำเร็จ"; }
     });
 
-    // Multi-file TikTok Excel (.xlsx) & CSV Importer
+    // Helper: Auto-backfill previously scanned parcels from orderDb map
+    async function autoMatchExistingScans(sourceMap) {
+      let updated = 0;
+      for (const s of state.scans) {
+        const m = sourceMap[s.tracking];
+        if (!m) continue;
+        const needAmount = (s.amount === null || s.amount === undefined) && m.amount !== null && m.amount !== undefined;
+        const needDetail = !s.detail && !!m.detail;
+        const needOrderDate = !s.orderDate && !!m.orderDate;
+        const needOrderId = !s.orderId && !!m.orderId;
+        if (needAmount || needDetail || needOrderDate || needOrderId) {
+          await updateDoc(doc(SCANS_COL, s.id), {
+            amount: needAmount ? Number(m.amount) : (s.amount ?? null),
+            detail: needDetail ? m.detail : (s.detail || ""),
+            orderDate: needOrderDate ? m.orderDate : (s.orderDate || ""),
+            orderId: needOrderId ? m.orderId : (s.orderId || ""),
+            channel: m.channel || s.channel
+          });
+          updated++;
+        }
+      }
+      return updated;
+    }
+
+    // Multi-file Excel (.xlsx) & CSV Importer with Auto-Backfill
     document.getElementById("tiktokFileInput").addEventListener("change", async e => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
@@ -1166,6 +1210,7 @@
             };
             const tracking = getCol(["Tracking ID", "tracking_no", "Tracking Number", "เลขพัสดุ"]).toUpperCase();
             if (!tracking) return;
+            const orderId = getCol(["Order ID", "order_id", "Order Number", "หมายเลขคำสั่งซื้อ"]);
             const orderDate = getCol(["Created Time", "Order Date", "Paid Time", "วันที่สั่งซื้อ"]);
             const prod = getCol(["Product Name", "Seller SKU", "detail", "ชื่อสินค้า"]);
             const qty = getCol(["Quantity", "Qty", "จำนวน"]) || "1";
@@ -1173,9 +1218,10 @@
             const amount = rawAmt ? Number(rawAmt.replace(/[^0-9.-]/g, "")) : null;
 
             const itemLabel = prod ? `${prod} x${qty}` : "";
-            if (!orderItems[tracking]) orderItems[tracking] = { items: [], orderDate, amount, channel: "TikTok" };
+            if (!orderItems[tracking]) orderItems[tracking] = { items: [], orderDate, orderId, amount, channel: "TikTok" };
             if (itemLabel && !orderItems[tracking].items.includes(itemLabel)) orderItems[tracking].items.push(itemLabel);
             if (!orderItems[tracking].orderDate && orderDate) orderItems[tracking].orderDate = orderDate;
+            if (!orderItems[tracking].orderId && orderId) orderItems[tracking].orderId = orderId;
             if ((orderItems[tracking].amount === null || isNaN(orderItems[tracking].amount)) && amount !== null && !isNaN(amount)) orderItems[tracking].amount = amount;
           });
           fileCount++;
@@ -1185,6 +1231,7 @@
       Object.entries(orderItems).forEach(([t, v]) => {
         nextMap[t] = {
           orderDate: v.orderDate,
+          orderId: v.orderId,
           detail: v.items.join(", "),
           amount: isNaN(v.amount) ? null : v.amount,
           channel: v.channel
@@ -1192,23 +1239,18 @@
       });
 
       await setDoc(ORDERDB_DOC, { map: nextMap });
-      showAlert("importAlert", `นำเข้าสำเร็จ ${fileCount} ไฟล์ รวม ${Object.keys(orderItems).length} ออเดอร์ (พร้อมจับคู่ทันที)`, "ok");
+      state.orderDb = nextMap;
+      const autoUpdated = await autoMatchExistingScans(nextMap);
+      showAlert(
+        "importAlert",
+        `นำเข้าสำเร็จ ${fileCount} ไฟล์ รวม ${Object.keys(orderItems).length} ออเดอร์` +
+        (autoUpdated > 0 ? ` — และดึงข้อมูลเติมให้ใบที่สแกนไปแล้วอัตโนมัติ ${autoUpdated} รายการ` : " (พร้อมจับคู่ทันที)"),
+        "ok"
+      );
     });
 
     document.getElementById("btnRematch").addEventListener("click", async () => {
-      let updated = 0;
-      for (const s of state.scans) {
-        const m = state.orderDb[s.tracking];
-        if (m && (s.amount === null || !s.detail || !s.orderDate)) {
-          await updateDoc(doc(SCANS_COL, s.id), {
-            amount: s.amount === null && m.amount !== null ? Number(m.amount) : s.amount,
-            detail: !s.detail && m.detail ? m.detail : s.detail,
-            orderDate: !s.orderDate && m.orderDate ? m.orderDate : (s.orderDate || ""),
-            channel: m.channel || s.channel
-          });
-          updated++;
-        }
-      }
+      const updated = await autoMatchExistingScans(state.orderDb);
       showAlert("importAlert", `จับคู่เติมข้อมูลให้ ${updated} รายการแล้ว`, "ok");
     });
     document.getElementById("btnClearOrderDb").addEventListener("click", async () => { if (confirm("ยืนยันล้างฐานข้อมูลจับคู่?")) await setDoc(ORDERDB_DOC, { map: {} }); });
@@ -1219,6 +1261,7 @@
       if (!r) return;
       document.getElementById("editDocId").value = r.id;
       document.getElementById("editTrackingText").textContent = r.tracking;
+      document.getElementById("editOrderId").value = r.orderId || "";
       document.getElementById("editChannel").innerHTML = state.channels.map(c => `<option value="${c}">${c}</option>`).join("");
       document.getElementById("editChannel").value = r.channel || state.channels[0];
       document.getElementById("editCourier").innerHTML = state.couriers.map(c => `<option value="${c}">${c}</option>`).join("");
@@ -1238,6 +1281,7 @@
       const amtVal = document.getElementById("editAmount").value;
       const isCanceled = newStatus.includes("ยกเลิก");
       await updateDoc(doc(SCANS_COL, id), {
+        orderId: document.getElementById("editOrderId").value.trim(),
         channel: document.getElementById("editChannel").value,
         courier: document.getElementById("editCourier").value,
         status: newStatus,
@@ -1269,7 +1313,7 @@
       await updateDoc(doc(SCANS_COL, id), { detail, amount: val === "" ? null : Number(val) });
     };
 
-    // PDF Monthly Print (Styled Table)
+    // PDF Monthly Print (Styled Table with Order ID)
     document.getElementById("btnPrintMonthlyPdf").addEventListener("click", () => {
       const m = pdfMonthEl.value || getMonthStr();
       const rows = state.scans.filter(s => (s.date || "").startsWith(m) && !s.canceled);
@@ -1300,14 +1344,15 @@
         <table class="pdf-table">
           <thead>
             <tr>
-              <th style="width:42px;text-align:center;">ลำดับ</th>
-              <th style="width:74px;">วันที่</th>
-              <th style="width:58px;">เวลา</th>
-              <th style="width:125px;">เลขพัสดุ</th>
-              <th style="width:65px;">ช่องทาง</th>
-              <th style="width:80px;">ขนส่ง</th>
+              <th style="width:36px;text-align:center;">ลำดับ</th>
+              <th style="width:68px;">วันที่</th>
+              <th style="width:52px;">เวลา</th>
+              <th style="width:110px;">เลขพัสดุ</th>
+              <th style="width:115px;">หมายเลขคำสั่งซื้อ</th>
+              <th style="width:58px;">ช่องทาง</th>
+              <th style="width:72px;">ขนส่ง</th>
               <th>รายละเอียดออเดอร์</th>
-              <th style="width:74px;text-align:right;">ยอดขาย</th>
+              <th style="width:68px;text-align:right;">ยอดขาย</th>
             </tr>
           </thead>
           <tbody>
@@ -1317,19 +1362,20 @@
                 <td>${r.date}</td>
                 <td>${r.time}</td>
                 <td style="color:#dc2626;font-weight:700;">${r.tracking}</td>
+                <td style="color:#15803d;font-weight:700;">${r.orderId || "-"}</td>
                 <td>${r.channel}</td>
                 <td>${r.courier}</td>
                 <td>${r.detail || "-"}</td>
                 <td style="text-align:right;font-weight:600;">${r.amount != null ? Number(r.amount).toLocaleString() : "-"}</td>
-              </tr>`).join("") : `<tr><td colspan="8" style="text-align:center;padding:18px;color:#64748b;">ไม่มีรายการในเดือนนี้</td></tr>`}
+              </tr>`).join("") : `<tr><td colspan="9" style="text-align:center;padding:18px;color:#64748b;">ไม่มีรายการในเดือนนี้</td></tr>`}
           </tbody>
         </table>`;
       window.print();
     });
 
     function exportCsv(rows, filename) {
-      const lines = [["ลำดับ","วันที่","เวลา","วันที่สั่งซื้อ","เลขพัสดุ","ช่องทาง","ขนส่ง","สถานะ","รายละเอียด","ยอดขาย"].join(",")];
-      rows.forEach(r => lines.push([r.seq,r.date,r.time,r.orderDate||"",r.tracking,r.channel,r.courier,r.status,`"${(r.detail||"").replace(/"/g,'""')}"`,r.amount??""].join(",")));
+      const lines = [["ลำดับ","วันที่","เวลา","วันที่สั่งซื้อ","เลขพัสดุ","หมายเลขคำสั่งซื้อ","ช่องทาง","ขนส่ง","สถานะ","รายละเอียด","ยอดขาย"].join(",")];
+      rows.forEach(r => lines.push([r.seq,r.date,r.time,r.orderDate||"",r.tracking,r.orderId||"",r.channel,r.courier,r.status,`"${(r.detail||"").replace(/"/g,'""')}"`,r.amount??""].join(",")));
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
     }
@@ -1338,7 +1384,7 @@
 
     function getFilteredHistory() {
       const q = document.getElementById("histSearch").value.trim().toUpperCase(), d = document.getElementById("histDate").value, c = document.getElementById("histCourier").value;
-      return state.scans.filter(s => (!q || s.tracking.includes(q) || (s.detail||"").toUpperCase().includes(q)) && (!d || s.date === d) && (!c || s.courier === c));
+      return state.scans.filter(s => (!q || s.tracking.includes(q) || (s.orderId||"").toUpperCase().includes(q) || (s.detail||"").toUpperCase().includes(q)) && (!d || s.date === d) && (!c || s.courier === c));
     }
     ["histSearch","histDate","histCourier"].forEach(id => document.getElementById(id).addEventListener("input", renderHistory));
     document.getElementById("pendingChannelFilter").addEventListener("change", renderPending);
@@ -1417,23 +1463,23 @@
         : `<div class="empty" style="padding:10px;">ยังไม่มีข้อมูลสแกนวันนี้</div>`;
 
       document.getElementById("ovRecentBody").innerHTML = rows.length
-        ? rows.slice(0, 8).map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
-        : `<tr><td colspan="7" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
+        ? rows.slice(0, 8).map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
+        : `<tr><td colspan="8" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
     }
 
     function renderToday() {
       const rows = state.scans.filter(s => s.date === getTodayStr() && !s.canceled);
       document.getElementById("todayTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
-        : `<tr><td colspan="8" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
+        ? rows.map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
+        : `<tr><td colspan="9" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
     }
 
     function renderCancel() {
       const rows = state.scans.filter(s => s.canceled);
       document.getElementById("cancelCountLabel").textContent = rows.length;
       document.getElementById("cancelTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td class="tracking-red">${r.tracking}</td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td class="mono">${r.date} ${r.time}</td><td class="mono">${r.canceledAt||"-"}</td><td>${r.cancelReason||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
-        : `<tr><td colspan="6" class="empty">ยังไม่มีพัสดุที่ยกเลิก</td></tr>`;
+        ? rows.map(r => `<tr><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td class="mono">${r.date} ${r.time}</td><td class="mono">${r.canceledAt||"-"}</td><td>${r.cancelReason||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
+        : `<tr><td colspan="7" class="empty">ยังไม่มีพัสดุที่ยกเลิก</td></tr>`;
     }
 
     function renderPending() {
@@ -1441,15 +1487,15 @@
       f.innerHTML = `<option value="">ทุกช่องทาง</option>` + state.channels.map(c => `<option value="${c}">${c}</option>`).join(""); f.value = cur;
       const rows = state.scans.filter(s => !s.canceled && (s.amount == null || !s.detail) && (!cur || s.channel === cur));
       document.getElementById("pendingTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td><td class="tracking-red">${r.tracking}</td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td><input type="text" class="input" id="pd_${r.id}" value="${r.detail||""}" placeholder="รายละเอียดสินค้า"/></td><td><input type="number" class="input" id="pa_${r.id}" value="${r.amount??""}" placeholder="0"/></td><td><button class="btn btn-sm" onclick="savePendingRow('${r.id}')">บันทึก</button></td></tr>`).join("")
-        : `<tr><td colspan="6" class="empty">ไม่มีรายการค้างกรอกข้อมูล</td></tr>`;
+        ? rows.map(r => `<tr><td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td><input type="text" class="input" id="pd_${r.id}" value="${r.detail||""}" placeholder="รายละเอียดสินค้า"/></td><td><input type="number" class="input" id="pa_${r.id}" value="${r.amount??""}" placeholder="0"/></td><td><button class="btn btn-sm" onclick="savePendingRow('${r.id}')">บันทึก</button></td></tr>`).join("")
+        : `<tr><td colspan="7" class="empty">ไม่มีรายการค้างกรอกข้อมูล</td></tr>`;
     }
 
     function renderOrderDb() {
       const keys = Object.keys(state.orderDb); document.getElementById("orderDbLabel").textContent = keys.length;
       document.getElementById("orderDbBody").innerHTML = keys.length
-        ? keys.slice(0, 60).map(k => { const o = state.orderDb[k]; return `<tr><td class="tracking-red">${k}</td><td class="mono">${o.orderDate||"-"}</td><td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td><td>${o.detail||"-"}</td><td style="text-align:right;" class="mono">${o.amount!=null?Number(o.amount).toLocaleString()+" บาท":"-"}</td></tr>`; }).join("")
-        : `<tr><td colspan="5" class="empty">ยังไม่มีข้อมูลจับคู่</td></tr>`;
+        ? keys.slice(0, 60).map(k => { const o = state.orderDb[k]; return `<tr><td class="tracking-red">${k}</td><td class="order-green">${o.orderId||"-"}</td><td class="mono">${o.orderDate||"-"}</td><td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td><td>${o.detail||"-"}</td><td style="text-align:right;" class="mono">${o.amount!=null?Number(o.amount).toLocaleString()+" บาท":"-"}</td></tr>`; }).join("")
+        : `<tr><td colspan="6" class="empty">ยังไม่มีข้อมูลจับคู่</td></tr>`;
     }
 
     function renderHistory() {
@@ -1464,6 +1510,7 @@
             <td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td>
             <td class="mono">${r.orderDate||"-"}</td>
             <td class="tracking-red">${r.tracking}</td>
+            <td class="order-green">${r.orderId||"-"}</td>
             <td><span class="tag">${r.channel}</span></td>
             <td><span class="tag">${r.courier}</span></td>
             <td><span class="tag ${r.canceled ? "tag-cancel" : "tag-dark"}">${r.status}</span></td>
@@ -1474,7 +1521,7 @@
               <button class="btn btn-sm btn-danger-outline" onclick="deleteSingleScan('${r.id}')">ลบ</button>
             </td>
           </tr>`).join("")
-        : `<tr><td colspan="11" class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</td></tr>`;
+        : `<tr><td colspan="12" class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</td></tr>`;
     }
 
     function renderSettings() {
