@@ -12,8 +12,10 @@
   <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1i5lyz0-poECzwC54boXMKtTLGliERvY_&sz=w512" />
   <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1i5lyz0-poECzwC54boXMKtTLGliERvY_&sz=w192" />
 
+  <!-- Libraries: Barcode, OCR, Excel (.xlsx) -->
   <script src="https://unpkg.com/@zxing/library@0.20.0/umd/index.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <style>
     :root {
@@ -24,10 +26,13 @@
       --border: #e5e5ea;
       --soft: #f2f2f7;
       --accent: #000000;
-      --danger: #ff3b30;
-      --danger-bg: #fff2f1;
-      --ok: #34c759;
-      --ok-bg: #eefcf2;
+      --brand-blue: #1d4ed8;
+      --brand-blue-bg: #eff6ff;
+      --brand-blue-bd: #bfdbfe;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
       --header-h: 92px;
       --sidebar-w: 244px;
     }
@@ -47,16 +52,10 @@
 
     /* Fixed Top Header */
     .topbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: #ffffff; border-bottom: 1px solid var(--border);
       padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 12px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
     }
     .company-bar { display: flex; align-items: flex-start; gap: 11px; min-width: 0; flex: 1; }
     .company-logo { width: 52px; height: 52px; border-radius: 13px; border: 1px solid var(--border); object-fit: cover; background: #fff; flex-shrink: 0; margin-top: 2px; display: none; }
@@ -76,7 +75,7 @@
     .topbar-actions { display: flex; align-items: center; gap: 6px; }
     .sync-pill {
       font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
-      background: var(--ok-bg); color: #1f8a3e; border: 1px solid #b7e8c6; display: inline-flex; align-items: center; gap: 4px;
+      background: var(--ok-bg); color: #15803d; border: 1px solid #bbf7d0; display: inline-flex; align-items: center; gap: 4px;
     }
     .sync-pill.offline { background: #fff9e6; color: #b25e09; border-color: #ffe299; }
     .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -90,7 +89,7 @@
     /* Left Sidebar (Desktop) */
     .sidebar {
       position: fixed; top: calc(env(safe-area-inset-top, 0px) + 104px); left: 0; bottom: 0; width: var(--sidebar-w);
-      background: #fff; border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; z-index: 80;
+      background: #fff; border-right: 1px solid var(--border); padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; z-index: 80;
     }
     .nav-item {
       width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
@@ -103,6 +102,7 @@
     .nav-item.active { background: #000; color: #fff; font-weight: 600; }
     .nav-item.active svg { stroke: #fff; }
     .badge { background: #000; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 11px; font-weight: 700; min-width: 22px; text-align: center; }
+    .badge-red { background: var(--danger); }
     .nav-item.active .badge { background: #fff; color: #000; }
 
     /* Main Content */
@@ -112,26 +112,26 @@
       padding: 14px 20px 30px;
       min-height: calc(100vh - var(--header-h));
     }
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container { max-width: 1140px; margin: 0 auto; }
 
     /* Floating Bottom Nav (Mobile) */
     .bottom-nav {
-      display: none; position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
-      height: 64px; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      display: none; position: fixed; left: 10px; right: 10px; bottom: max(12px, env(safe-area-inset-bottom));
+      height: 64px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-      z-index: 120; align-items: center; justify-content: space-around; padding: 0 6px;
+      z-index: 120; align-items: center; justify-content: space-around; padding: 0 4px;
     }
     .bnav-item {
       position: relative; flex: 1; height: 100%; background: transparent; border: none;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      font-family: inherit; font-size: 10.5px; font-weight: 500; color: #8e8e93; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-family: inherit; font-size: 9.5px; font-weight: 500; color: #8e8e93; cursor: pointer;
     }
-    .bnav-item svg { width: 21px; height: 21px; stroke: #8e8e93; fill: none; stroke-width: 2; }
+    .bnav-item svg { width: 19px; height: 19px; stroke: #8e8e93; fill: none; stroke-width: 2; }
     .bnav-item.active { color: #000; font-weight: 700; }
     .bnav-item.active svg { stroke: #000; stroke-width: 2.3; }
     .bnav-dot {
-      position: absolute; top: 7px; right: calc(50% - 17px); background: #ff3b30; color: #fff;
-      font-size: 9px; font-weight: 700; border-radius: 999px; padding: 1px 5px; min-width: 16px; text-align: center; display: none;
+      position: absolute; top: 7px; right: calc(50% - 16px); background: var(--danger); color: #fff;
+      font-size: 9px; font-weight: 700; border-radius: 999px; padding: 1px 4px; min-width: 15px; text-align: center; display: none;
     }
     .bnav-dot.show { display: inline-block; }
 
@@ -139,7 +139,7 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .page-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .page-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-title { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
     .page-sub { font-size: 12.5px; color: var(--muted); }
 
     /* KPI Grid */
@@ -152,6 +152,36 @@
     .kpi-val { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 4px; }
     .kpi-unit { font-size: 12px; font-weight: 600; color: var(--muted); }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Highlight Monthly PDF Box */
+    .pdf-highlight-card {
+      background: var(--brand-blue-bg);
+      border: 1.5px solid var(--brand-blue-bd);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .pdf-highlight-head {
+      padding: 12px 16px;
+      background: #dbeafe;
+      color: var(--brand-blue);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-blue { background: var(--brand-blue); color: #fff; border-color: var(--brand-blue); }
+
+    /* Monthly Bar Chart */
+    .chart-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 150px; min-width: 520px; padding-top: 22px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar-val { font-size: 9.5px; font-weight: 700; color: var(--muted); margin-bottom: 3px; min-height: 12px; }
+    .bar-stick { width: 100%; max-width: 22px; background: #cbd5e1; border-radius: 5px 5px 0 0; min-height: 3px; transition: height 0.25s ease; }
+    .bar-stick.peak { background: var(--brand-blue); }
+    .bar-day { font-size: 10px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .bar-col.peak .bar-val, .bar-col.peak .bar-day { color: var(--brand-blue); font-weight: 700; }
 
     /* Cards */
     .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; margin-bottom: 14px; overflow: hidden; }
@@ -172,7 +202,7 @@
     .pill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .pill {
       background: #fff; color: #1c1c1e; border: 1.5px solid #d1d1d6; border-radius: 11px;
-      padding: 10px 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; text-align: center; transition: all 0.15s ease;
+      padding: 10px 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; text-align: center;
     }
     .pill.active { background: #000; color: #fff; border-color: transparent; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.14); }
     .pill.active[data-color="tiktok"] { background: #000000; color: #fff; }
@@ -184,28 +214,25 @@
     .pill.active[data-color="jt"] { background: #dc2626; color: #fff; }
     .pill.active[data-color="flash"] { background: #facc15; color: #000000; }
 
-    /* Camera Action Bar (Mobile & iPad ONLY) */
+    /* Mobile Camera Actions */
     .mobile-cam-actions { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .cam-btn {
       background: linear-gradient(135deg, #111 0%, #2c2c2e 100%); color: #fff; border: none; border-radius: 13px;
       padding: 13px 10px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 16px rgba(0,0,0,0.14);
     }
-    .cam-btn.ai { background: linear-gradient(135deg, #007aff 0%, #5856d6 100%); }
+    .cam-btn.ai { background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 100%); }
     .cam-btn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
 
     /* Inputs & Buttons */
     .scan-row { display: flex; gap: 8px; }
-    .scan-input {
-      flex: 1; border: 2px solid #000; border-radius: 12px; padding: 12px 14px;
-      font-size: 16px; font-weight: 700; font-family: inherit; outline: none;
-    }
+    .scan-input { flex: 1; border: 2px solid #000; border-radius: 12px; padding: 12px 14px; font-size: 16px; font-weight: 700; font-family: inherit; outline: none; }
     .input {
       border: 1px solid #d1d1d6; border-radius: 10px; padding: 9px 12px; font-size: 13.5px;
-      font-family: inherit; width: 100%; max-width: 100%; background: #fff; color: var(--fg); min-width: 0;
+      font-family: inherit; width: 100%; max-width: 100%; background: #fff; color: var(--fg); min-width: 0; height: 40px;
     }
+    textarea.input { height: auto; min-height: 78px; resize: vertical; }
     .input:focus { outline: none; border-color: #000; }
-    textarea.input { resize: vertical; min-height: 78px; }
 
     .btn {
       background: #000; color: #fff; border: 1px solid #000; border-radius: 10px; padding: 10px 16px;
@@ -222,43 +249,36 @@
     .alert.ok { background: var(--ok-bg); color: #166534; border-color: #bbf7d0; }
     .alert.dup { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
 
-    /* Fixed History Filter Layout */
+    /* Balanced Filter Grid */
     .filter-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      align-items: stretch;
+      align-items: center;
     }
     .filter-grid .full { grid-column: 1 / -1; }
 
+    /* Red Tracking Number */
+    .tracking-red { color: var(--danger); font-weight: 700; font-variant-numeric: tabular-nums; }
+
     /* Bulk Selection Bar */
     .bulk-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      background: #fff2f1;
-      border-bottom: 1px solid #fecaca;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--danger);
+      display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px;
+      background: var(--danger-bg); border-bottom: 1px solid #fecaca; font-size: 13px; font-weight: 600; color: var(--danger);
     }
     .bulk-bar.show { display: flex; }
 
     /* Tables */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th {
-      background: #f9f9fb; color: #3a3a3c; text-align: left; padding: 10px 10px;
-      font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap;
-    }
-    td { border-bottom: 1px solid #f2f2f7; padding: 10px 10px; vertical-align: middle; }
+    th { background: #f9f9fb; color: #3a3a3c; text-align: left; padding: 10px; font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { border-bottom: 1px solid #f2f2f7; padding: 10px; vertical-align: middle; }
     .tag { display: inline-block; background: var(--soft); color: #1c1c1e; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
     .tag-dark { background: #000; color: #fff; }
+    .tag-cancel { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
     .mono { font-variant-numeric: tabular-nums; }
     .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .empty { text-align: center; color: var(--muted); padding: 28px 10px; font-size: 13px; }
+    .empty { text-align: center; color: var(--muted); padding: 26px 10px; font-size: 13px; }
     input[type="checkbox"].row-chk { width: 17px; height: 17px; accent-color: #000; cursor: pointer; }
 
     /* Settings Hub */
@@ -273,53 +293,25 @@
     .tile-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .settings-subpage { display: none; }
     .settings-subpage.active { display: block; }
-    .back-btn {
-      display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border);
-      border-radius: 9px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 12px; font-family: inherit;
-    }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 12px; font-family: inherit; }
     .list-item { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin-bottom: 7px; font-size: 13.5px; }
     .logo-preview { width: 70px; height: 70px; border-radius: 12px; border: 1px solid var(--border); object-fit: cover; }
 
-    /* Scan Feedback Overlay (Green Tick / Red Cross) */
-    .scan-toast {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
+    /* Toast */
+    .scan-toast { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; pointer-events: none; }
     .scan-toast.show { display: flex; }
     .scan-toast-card {
-      background: rgba(20, 20, 22, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #fff;
-      border-radius: 24px;
-      padding: 24px 32px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      background: rgba(20, 20, 22, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: #fff; border-radius: 24px; padding: 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 10px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-      animation: popIn 0.16s ease-out;
     }
-    .toast-icon {
-      width: 64px; height: 64px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 34px; font-weight: 700; color: #fff;
-    }
+    .toast-icon { width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; color: #fff; }
     .toast-icon.ok { background: var(--ok); }
     .toast-icon.dup { background: var(--danger); }
     .toast-text { font-size: 18px; font-weight: 700; }
     .toast-sub { font-size: 12.5px; color: #d1d1d6; font-variant-numeric: tabular-nums; }
-    @keyframes popIn {
-      from { transform: scale(0.82); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
 
-    /* Camera / AI OCR Modal */
+    /* Camera Modal */
     .cam-modal { display: none; position: fixed; inset: 0; z-index: 200; background: #000; color: #fff; flex-direction: column; }
     .cam-modal.open { display: flex; }
     .cam-top { padding: max(14px, env(safe-area-inset-top)) 16px 12px; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.7); }
@@ -332,7 +324,6 @@
     .cam-bottom { padding: 14px 16px max(22px, env(safe-area-inset-bottom)); background: rgba(0,0,0,0.88); text-align: center; }
     .cam-status { font-size: 13px; color: #e5e5ea; margin-bottom: 10px; }
 
-    /* Responsive Mobile & iPad */
     @media (max-width: 1024px) { .mobile-cam-actions { display: grid; } }
     @media (max-width: 860px) {
       .sidebar { display: none; }
@@ -351,14 +342,14 @@
       #printReportArea { display: block !important; }
     }
     #printReportArea { display: none; padding: 16px; color: #111; }
-    .pdf-head { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px; }
+    .pdf-head { display: flex; justify-content: space-between; border-bottom: 2px solid #1d4ed8; padding-bottom: 10px; margin-bottom: 14px; }
     .pdf-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .pdf-box { border: 1px solid #d1d1d6; border-radius: 8px; padding: 10px; }
+    .pdf-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; }
   </style>
 </head>
 <body>
 
-  <!-- Instant Scan Feedback Toast (Green ✓ / Red ✕) -->
+  <!-- Instant Toast -->
   <div class="scan-toast" id="scanToast">
     <div class="scan-toast-card">
       <div class="toast-icon ok" id="toastIcon">✓</div>
@@ -394,8 +385,9 @@
   <aside class="sidebar">
     <button class="nav-item active" data-tab="overview"><span class="nav-item-left"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>ภาพรวม</span></span></button>
     <button class="nav-item" data-tab="scan"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg><span>สแกนพัสดุ</span></span></button>
+    <button class="nav-item" data-tab="cancel"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span>ยกเลิกพัสดุ</span></span><span class="badge badge-red" id="navCancelBadge">0</span></button>
     <button class="nav-item" data-tab="pending"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>รอกรอกข้อมูล</span></span><span class="badge" id="navPendingBadge">0</span></button>
-    <button class="nav-item" data-tab="import"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>นำเข้าไฟล์ออเดอร์</span></span></button>
+    <button class="nav-item" data-tab="import"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>นำเข้าไฟล์ TikTok</span></span></button>
     <button class="nav-item" data-tab="history"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>ประวัติ &amp; PDF</span></span></button>
     <button class="nav-item" data-tab="settings"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.08 1.24.49 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>ตั้งค่าระบบ</span></span></button>
   </aside>
@@ -409,44 +401,102 @@
           <div><div class="page-title">ภาพรวมทั้งหมด</div><div class="page-sub">ข้อมูลซิงก์เรียลไทม์ทุกเครื่อง</div></div>
           <div class="toolbar">
             <button class="btn btn-sm" onclick="switchTab('scan')">+ สแกนพัสดุ</button>
+            <button class="btn btn-sm btn-blue" onclick="switchTab('import')">นำเข้าไฟล์ TikTok</button>
             <button class="btn btn-sm btn-outline" onclick="switchTab('history')">สรุป PDF</button>
           </div>
         </div>
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">สแกนแล้ววันนี้</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div></div><div class="kpi-val"><span id="ovTodayCount">0</span><span class="kpi-unit">กล่อง</span></div><div class="kpi-sub">ลำดับต่อเนื่องประจำวัน</div></div>
-          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">ยอดรวมวันนี้</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div><div class="kpi-val"><span id="ovTodaySales">0</span><span class="kpi-unit">บาท</span></div><div class="kpi-sub">เฉพาะใบที่ระบุยอดแล้ว</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">สแกนส่งวันนี้</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div></div><div class="kpi-val"><span id="ovTodayCount">0</span><span class="kpi-unit">กล่อง</span></div><div class="kpi-sub">ไม่รวมใบที่ยกเลิก</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">ยอดรวมวันนี้</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div><div class="kpi-val"><span id="ovTodaySales">0</span><span class="kpi-unit">บาท</span></div><div class="kpi-sub">ราคาหน้า TikTok (ไม่หักค่าธรรมเนียม)</div></div>
           <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">ยอดส่งเดือนนี้</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div></div><div class="kpi-val"><span id="ovMonthCount">0</span><span class="kpi-unit">ออเดอร์</span></div><div class="kpi-sub" id="ovMonthSalesSub">ยอดรวม 0 บาท</div></div>
-          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">รอกรอกข้อมูล</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div></div><div class="kpi-val"><span id="ovPendingCount">0</span><span class="kpi-unit">รายการ</span></div><div class="kpi-sub">ยังไม่มีรายละเอียด</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">ยกเลิก / รอกรอก</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div></div><div class="kpi-val"><span id="ovPendingCount">0</span><span class="kpi-unit">รายการ</span></div><div class="kpi-sub" id="ovCancelSub">ยกเลิกแล้ว 0 ใบ</div></div>
         </div>
+
+        <!-- Monthly Daily Peak Chart -->
+        <div class="card">
+          <div class="card-head">
+            <span>กราฟจำนวนพัสดุที่ส่งรายวัน (เดือนนี้)</span>
+            <span id="peakDayLabel" style="font-size:12px; color:var(--brand-blue); font-weight:700;">ยังไม่มีข้อมูลเดือนนี้</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-scroll">
+              <div class="bar-chart" id="monthlyBarChart"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="overview-grid">
           <div class="card" style="margin-bottom:0;"><div class="card-head">สัดส่วนยอดสแกนวันนี้ตามช่องทาง</div><div class="card-body" id="ovChannelStats"></div></div>
           <div class="card" style="margin-bottom:0;"><div class="card-head">สัดส่วนยอดสแกนวันนี้ตามขนส่ง</div><div class="card-body" id="ovCourierStats"></div></div>
         </div>
-        <div class="card" style="margin-top:14px;"><div class="card-head"><span>รายการสแกนล่าสุดวันนี้</span></div><div class="table-wrap"><table><thead><tr><th style="width:55px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="ovRecentBody"></tbody></table></div></div>
+
+        <div class="card" style="margin-top:14px;"><div class="card-head"><span>รายการสแกนล่าสุดวันนี้</span></div><div class="table-wrap"><table><thead><tr><th style="width:50px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="ovRecentBody"></tbody></table></div></div>
       </section>
 
       <!-- SCAN -->
       <section class="tab-panel" id="tab-scan">
-        <div class="page-header"><div class="page-title">สแกนพัสดุ</div></div>
+        <div class="page-header">
+          <div class="page-title">สแกนพัสดุ</div>
+          <button class="btn btn-sm btn-blue" onclick="switchTab('import')">นำเข้าไฟล์ TikTok</button>
+        </div>
         <div class="mobile-cam-actions">
           <button class="cam-btn" id="btnOpenBarcodeCam"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>สแกนบาร์โค้ด</button>
-          <button class="cam-btn ai" id="btnOpenOcrCam"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>ถ่ายใบออเดอร์ (AI)</button>
+          <button class="cam-btn ai" id="btnOpenOcrCam"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>ถ่ายใบออเดอร์</button>
         </div>
         <div class="card">
-          <div class="card-head"><span>แผงควบคุมการสแกน</span><span style="font-size:11.5px; font-weight:400; color:#6e6e73;">JTTH สลับ J&amp;T อัตโนมัติ • ยิงรัวๆ ได้เลย</span></div>
+          <div class="card-head"><span>แผงควบคุมการสแกน</span><span style="font-size:11.5px; font-weight:400; color:#6e6e73;">รองรับ JTTH, TH, SPXTH และใบเคลม CLM-...</span></div>
           <div class="card-body">
             <div class="row-group"><span class="row-label">ช่องทางการขาย</span><div class="pill-grid" id="channelPills"></div></div>
             <div class="row-group"><span class="row-label">ขนส่ง</span><div class="pill-grid" id="courierPills"></div></div>
             <div class="row-group" style="margin-bottom:0;">
-              <span class="row-label">ยิงบาร์โค้ด (บันทึกอัตโนมัติพร้อมยิงชิ้นถัดไปทันที)</span>
-              <div class="scan-row"><input type="text" id="barcodeInput" class="scan-input" placeholder="เช่น JTTH211550183563..." autocomplete="off" /><button class="btn" id="btnManualScan">บันทึกสแกน</button></div>
+              <span class="row-label">ยิงบาร์โค้ด (บันทึกเวลาถึงวินาทีอัตโนมัติ)</span>
+              <div class="scan-row"><input type="text" id="barcodeInput" class="scan-input" placeholder="เช่น JTTH211550183563 หรือ CLM-20261226001" autocomplete="off" /><button class="btn" id="btnManualScan">บันทึกสแกน</button></div>
               <div class="alert" id="scanAlert"></div>
             </div>
           </div>
         </div>
         <div class="card">
           <div class="card-head"><span>รายการที่สแกนวันนี้</span><button class="btn btn-sm btn-outline" id="btnExportToday">Export CSV</button></div>
-          <div class="table-wrap"><table><thead><tr><th style="width:55px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th>รายละเอียดออเดอร์</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="todayTableBody"></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th style="width:50px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th>รายละเอียดออเดอร์</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="todayTableBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- CANCEL PARCEL TAB -->
+      <section class="tab-panel" id="tab-cancel">
+        <div class="page-header">
+          <div><div class="page-title">ยกเลิกพัสดุ</div><div class="page-sub">สแกนพัสดุที่ลูกค้ายกเลิกหรือตีกลับ เพื่อตัดออกจากยอดส่งจริง</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head">สแกนพัสดุเพื่อยกเลิก</div>
+          <div class="card-body">
+            <div class="row-group">
+              <span class="row-label">เหตุผลการยกเลิก</span>
+              <select id="cancelReasonSelect" class="input">
+                <option value="ลูกค้ายกเลิกก่อนขนส่งรับ">ลูกค้ายกเลิกก่อนขนส่งรับ</option>
+                <option value="ขนส่งรับไปแล้วแต่ลูกค้ายกเลิก/ตีกลับ">ขนส่งรับไปแล้วแต่ลูกค้ายกเลิก/ตีกลับ</option>
+                <option value="สแกนผิดชิ้น/แพ็กผิด">สแกนผิดชิ้น/แพ็กผิด</option>
+                <option value="สินค้าเสียหาย/เคลมใหม่">สินค้าเสียหาย/เคลมใหม่</option>
+                <option value="อื่นๆ">อื่นๆ</option>
+              </select>
+            </div>
+            <div class="row-group" style="margin-bottom:0;">
+              <span class="row-label">ยิงบาร์โค้ดหรือกรอกเลขพัสดุที่ต้องการยกเลิก</span>
+              <div class="scan-row">
+                <input type="text" id="cancelBarcodeInput" class="scan-input" placeholder="สแกนเลขพัสดุเพื่อยกเลิก..." autocomplete="off" />
+                <button class="btn btn-danger" id="btnConfirmCancel">ยืนยันยกเลิก</button>
+              </div>
+              <div class="alert" id="cancelAlert"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span>รายการที่ยกเลิกแล้ว (<span id="cancelCountLabel">0</span> ใบ)</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>เลขพัสดุ</th><th>ช่องทาง / ขนส่ง</th><th>เวลาที่สแกนส่ง</th><th>เวลาที่ยกเลิก</th><th>เหตุผล</th><th style="text-align:right;">ยอดเดิม</th></tr></thead>
+              <tbody id="cancelTableBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -456,29 +506,51 @@
         <div class="card"><div class="table-wrap"><table><thead><tr><th>วันที่ / เวลา</th><th>เลขพัสดุ</th><th>ช่องทาง / ขนส่ง</th><th style="width:240px;">รายละเอียดออเดอร์</th><th style="width:120px;">ยอดขาย (บาท)</th><th style="width:80px;">บันทึก</th></tr></thead><tbody id="pendingTableBody"></tbody></table></div></div>
       </section>
 
-      <!-- IMPORT -->
+      <!-- IMPORT TIKTOK EXCEL/CSV (MULTI-FILE) -->
       <section class="tab-panel" id="tab-import">
-        <div class="page-header"><div class="page-title">นำเข้าไฟล์ออเดอร์</div></div>
-        <div class="card"><div class="card-head">อัปโหลดไฟล์ CSV จับคู่ยอดขายอัตโนมัติ</div><div class="card-body">
-          <p style="font-size:12.5px; color:#6e6e73; margin-bottom:10px;">รูปแบบ: <strong>tracking_no, amount, detail, channel</strong></p>
-          <div class="toolbar"><input type="file" id="csvFileInput" accept=".csv,.txt" class="input" style="max-width:300px;" /><button class="btn" id="btnRematch">จับคู่ซ้ำ (Re-match)</button></div>
-          <div class="alert" id="importAlert"></div>
-        </div></div>
-        <div class="card"><div class="card-head"><span>ข้อมูลจับคู่ (<span id="orderDbLabel">0</span> รายการ)</span><button class="btn btn-sm btn-outline" id="btnClearOrderDb">ล้างข้อมูล</button></div><div class="table-wrap"><table><thead><tr><th>เลขพัสดุ</th><th>ช่องทาง</th><th>รายละเอียด</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="orderDbBody"></tbody></table></div></div>
+        <div class="page-header">
+          <div><div class="page-title">นำเข้าไฟล์ออเดอร์ TikTok (Excel / CSV)</div><div class="page-sub">เลือกอัปโหลดได้หลายไฟล์พร้อมกัน ดึง Tracking ID, วันที่สั่ง, เมนู (คั่นด้วย ,) และ Order Amount</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head">อัปโหลดไฟล์ Excel (.xlsx / .xls) หรือ CSV จาก TikTok Seller Center</div>
+          <div class="card-body">
+            <div class="row-group">
+              <span class="row-label">เลือกไฟล์ (กดเลือกได้มากกว่า 1 ไฟล์พร้อมกัน)</span>
+              <input type="file" id="tiktokFileInput" accept=".xlsx,.xls,.csv,.txt" multiple class="input" style="padding:8px;" />
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-blue" id="btnRematch">จับคู่ข้อมูลซ้ำ (Re-match) กับใบที่สแกนไปแล้ว</button>
+              <button class="btn btn-outline" id="btnClearOrderDb">ล้างฐานข้อมูลจับคู่</button>
+            </div>
+            <div class="alert" id="importAlert"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span>ข้อมูลออเดอร์ที่พร้อมจับคู่ (<span id="orderDbLabel">0</span> ออเดอร์)</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>เลขพัสดุ (Tracking ID)</th><th>วันที่สั่งซื้อ</th><th>ช่องทาง</th><th>รายการสินค้าที่ลูกค้าสั่ง</th><th style="text-align:right;">ยอดขาย (TikTok)</th></tr></thead>
+              <tbody id="orderDbBody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
-      <!-- HISTORY & DELETE & PDF -->
+      <!-- HISTORY & DELETE & HIGHLIGHT PDF -->
       <section class="tab-panel" id="tab-history">
         <div class="page-header">
           <div><div class="page-title">ประวัติ &amp; PDF</div><div class="page-sub">ค้นหา ลบข้อมูล หรือบันทึก PDF สรุปรายเดือน</div></div>
         </div>
 
-        <div class="card">
-          <div class="card-head">สรุปรายงานประจำเดือน (PDF)</div>
+        <div class="pdf-highlight-card">
+          <div class="pdf-highlight-head">
+            <span>สรุปรายงานประจำเดือน (PDF)</span>
+            <span id="pdfMonthDisplay" style="font-size:12px;">ธันวาคม 2569</span>
+          </div>
           <div class="card-body">
             <div class="toolbar">
-              <input type="month" id="pdfMonthInput" class="input" style="flex:1; min-width:150px;" />
-              <button class="btn" id="btnPrintMonthlyPdf">บันทึก PDF ประจำเดือน</button>
+              <input type="month" id="pdfMonthInput" class="input" style="flex:1; min-width:160px; font-weight:700;" />
+              <button class="btn btn-blue" id="btnPrintMonthlyPdf">บันทึก PDF ประจำเดือน</button>
             </div>
           </div>
         </div>
@@ -497,7 +569,6 @@
             </div>
           </div>
 
-          <!-- Bulk Delete Bar -->
           <div class="bulk-bar" id="bulkBar">
             <span id="bulkCountText">เลือกแล้ว 0 รายการ</span>
             <button class="btn btn-sm btn-danger" id="btnBulkDelete">ลบที่เลือก</button>
@@ -508,15 +579,16 @@
               <thead>
                 <tr>
                   <th style="width:36px; text-align:center;"><input type="checkbox" class="row-chk" id="chkSelectAll" /></th>
-                  <th style="width:48px;">ลำดับ</th>
+                  <th style="width:46px;">ลำดับ</th>
                   <th>วันที่ / เวลา</th>
+                  <th>วันที่สั่งซื้อ</th>
                   <th>เลขพัสดุ</th>
                   <th>ช่องทาง</th>
                   <th>ขนส่ง</th>
                   <th>สถานะ</th>
                   <th>รายละเอียด</th>
                   <th style="text-align:right;">ยอดขาย</th>
-                  <th style="width:60px; text-align:center;">ลบ</th>
+                  <th style="width:58px; text-align:center;">ลบ</th>
                 </tr>
               </thead>
               <tbody id="historyTableBody"></tbody>
@@ -567,7 +639,7 @@
     </div>
   </main>
 
-  <!-- Camera Modal (HD Main Camera) -->
+  <!-- Camera Modal -->
   <div class="cam-modal" id="camModal">
     <div class="cam-top">
       <strong id="camTitle">สแกนบาร์โค้ดด้วยกล้อง</strong>
@@ -589,6 +661,7 @@
   <nav class="bottom-nav">
     <button class="bnav-item active" data-tab="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>ภาพรวม</span></button>
     <button class="bnav-item" data-tab="scan"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg><span>สแกน</span></button>
+    <button class="bnav-item" data-tab="cancel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span>ยกเลิก</span></button>
     <button class="bnav-item" data-tab="pending"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>รอกรอก</span><span class="bnav-dot" id="bnavPendingBadge">0</span></button>
     <button class="bnav-item" data-tab="history"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>ประวัติ</span></button>
     <button class="bnav-item" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.08 1.24.49 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>ตั้งค่า</span></button>
@@ -628,31 +701,26 @@
 
     let selectedIds = new Set();
     let audioCtx = null;
-
     function unlockAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
     }
-
     function playBeep(type = "ok") {
       if (!state.soundEnabled) return;
       try {
         unlockAudio();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
         osc.connect(gain); gain.connect(audioCtx.destination);
         if (type === "ok") {
           osc.type = "sine"; osc.frequency.value = 1175;
           gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.11);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.11);
         } else {
           osc.type = "sawtooth"; osc.frequency.value = 240;
           gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
           gain.gain.setValueAtTime(0, audioCtx.currentTime + 0.12);
           gain.gain.setValueAtTime(0.2, audioCtx.currentTime + 0.18);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.34);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.34);
         }
       } catch {}
     }
@@ -661,15 +729,18 @@
     function showScanToast(ok, code, detailText = "") {
       const el = document.getElementById("scanToast");
       const icon = document.getElementById("toastIcon");
-      const txt = document.getElementById("toastText");
-      const sub = document.getElementById("toastSub");
       icon.className = "toast-icon " + (ok ? "ok" : "dup");
       icon.textContent = ok ? "✓" : "✕";
-      txt.textContent = ok ? "สแกนแล้ว" : "ซ้ำ!";
-      sub.textContent = detailText || code;
+      document.getElementById("toastText").textContent = ok ? "สแกนแล้ว" : "ซ้ำ!";
+      document.getElementById("toastSub").textContent = detailText || code;
       el.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), ok ? 850 : 1400);
+    }
+
+    // Strict Validator so barcode scanner ignores random numbers on labels
+    function isValidTrackingCode(raw) {
+      return /^(CLM-\d{8,14}|JTTH\d{10,14}|SPXTH[A-Z0-9]{8,14}|TH\d{10,14}[A-Z]?)$/i.test(raw);
     }
 
     function getBrandColorKey(name) {
@@ -699,8 +770,7 @@
         if (d.defaultStatus) state.defaultStatus = d.defaultStatus;
         if (typeof d.soundEnabled === "boolean") state.soundEnabled = d.soundEnabled;
       }
-      setSynced(true, "ออนไลน์");
-      renderAll();
+      setSynced(true, "ออนไลน์"); renderAll();
     }, () => setSynced(false, "ออฟไลน์"));
 
     onSnapshot(ORDERDB_DOC, snap => { state.orderDb = snap.exists() ? (snap.data().map || {}) : {}; renderOrderDb(); });
@@ -708,51 +778,46 @@
       const list = []; snap.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
       list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       state.scans = list;
-      setSynced(true, "ออนไลน์");
-      renderAll();
+      setSynced(true, "ออนไลน์"); renderAll();
     }, () => setSynced(false, "ออฟไลน์"));
 
     async function saveConfig() {
-      await setDoc(SETTINGS_DOC, {
-        company: state.company, channels: state.channels, couriers: state.couriers,
-        defaultStatus: state.defaultStatus, soundEnabled: state.soundEnabled
-      }, { merge: true });
+      await setDoc(SETTINGS_DOC, { company: state.company, channels: state.channels, couriers: state.couriers, defaultStatus: state.defaultStatus, soundEnabled: state.soundEnabled }, { merge: true });
     }
 
-    function getTodayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
+    function getTodayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
     function getMonthStr() { return getTodayStr().slice(0, 7); }
     function getTimeStr() { return new Date().toLocaleTimeString("th-TH", { hour12: false }); }
-    document.getElementById("pdfMonthInput").value = getMonthStr();
+
+    const pdfMonthEl = document.getElementById("pdfMonthInput");
+    pdfMonthEl.value = getMonthStr();
+    function updatePdfMonthDisplay() {
+      const [y, m] = (pdfMonthEl.value || getMonthStr()).split("-");
+      const thMonths = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+      document.getElementById("pdfMonthDisplay").textContent = `${thMonths[Number(m)-1] || ""} ${Number(y)+543}`;
+    }
+    pdfMonthEl.addEventListener("input", updatePdfMonthDisplay);
+    updatePdfMonthDisplay();
 
     function updateClock() {
       const d = new Date();
-      document.getElementById("liveClock").textContent =
-        `${d.toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "numeric" })} • ${d.toLocaleTimeString("th-TH", { hour12: false })}`;
+      document.getElementById("liveClock").textContent = `${d.toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "numeric" })} • ${d.toLocaleTimeString("th-TH", { hour12: false })}`;
     }
     setInterval(updateClock, 1000); updateClock();
 
-    function showAlert(id, msg, kind = "ok") {
-      const el = document.getElementById(id);
-      el.textContent = msg;
-      el.className = `alert show ${kind}`;
-    }
+    function showAlert(id, msg, kind = "ok") { const el = document.getElementById(id); el.textContent = msg; el.className = `alert show ${kind}`; }
 
     window.switchTab = target => {
       document.querySelectorAll(".nav-item, .bnav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${target}`));
       if (target === "settings") window.openSettingSub("hub");
       if (target === "scan") setTimeout(() => document.getElementById("barcodeInput").focus(), 60);
+      if (target === "cancel") setTimeout(() => document.getElementById("cancelBarcodeInput").focus(), 60);
       window.scrollTo({ top: 0, behavior: "instant" });
       renderAll();
     };
     document.querySelectorAll(".nav-item, .bnav-item").forEach(btn => btn.addEventListener("click", () => window.switchTab(btn.dataset.tab)));
-    window.openSettingSub = sub => {
-      document.querySelectorAll(".settings-subpage").forEach(el => el.classList.remove("active"));
-      document.getElementById(`settings-${sub}`).classList.add("active");
-    };
+    window.openSettingSub = sub => { document.querySelectorAll(".settings-subpage").forEach(el => el.classList.remove("active")); document.getElementById(`settings-${sub}`).classList.add("active"); };
 
     function renderCompanyHeader() {
       const c = state.company;
@@ -800,10 +865,14 @@
         return false;
       }
 
+      let channel = state.selectedChannel;
       let courier = state.selectedCourier;
-      if (raw.startsWith("JTTH")) {
+      if (raw.startsWith("CLM-")) {
+        const clm = state.channels.find(c => c.includes("เคลม"));
+        if (clm) channel = clm;
+      } else if (raw.startsWith("JTTH")) {
         const jt = state.couriers.find(c => c.toUpperCase().includes("J&T"));
-        if (jt) { courier = jt; state.selectedCourier = jt; }
+        if (jt) courier = jt;
       }
 
       const today = getTodayStr();
@@ -814,10 +883,14 @@
         seq: todayCount + 1,
         date: today,
         time: getTimeStr(),
+        orderDate: matched?.orderDate || "",
         tracking: raw,
-        channel: matched?.channel || state.selectedChannel,
+        channel: matched?.channel || channel,
         courier,
         status: state.defaultStatus,
+        canceled: false,
+        cancelReason: "",
+        canceledAt: "",
         detail: extraDetail || matched?.detail || "",
         amount: matched?.amount != null ? Number(matched.amount) : null,
         createdAt: Date.now()
@@ -839,51 +912,67 @@
     document.getElementById("btnManualScan").addEventListener("click", handleInputScan);
     document.getElementById("barcodeInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); handleInputScan(); } });
 
-    // HD Main Camera & Fast Scanner
-    let camStream = null, codeReader = null, lastCamCode = "", lastCamTime = 0;
+    // Cancel Parcel Flow
+    async function handleCancelParcel() {
+      unlockAudio();
+      const input = document.getElementById("cancelBarcodeInput");
+      const raw = input.value.trim().toUpperCase();
+      input.value = ""; input.focus();
+      if (!raw) return;
 
+      const reason = document.getElementById("cancelReasonSelect").value;
+      const target = state.scans.find(s => s.tracking === raw);
+      if (!target) {
+        playBeep("dup");
+        showAlert("cancelAlert", `ไม่พบเลขพัสดุ ${raw} ในระบบที่สแกนไว้`, "dup");
+        return;
+      }
+      if (target.canceled) {
+        playBeep("dup");
+        showAlert("cancelAlert", `พัสดุ ${raw} ถูกยกเลิกไปแล้วเมื่อ ${target.canceledAt}`, "dup");
+        return;
+      }
+
+      const canceledAt = `${getTodayStr()} ${getTimeStr()}`;
+      await updateDoc(doc(SCANS_COL, target.id), {
+        canceled: true,
+        status: "ยกเลิกแล้ว",
+        cancelReason: reason,
+        canceledAt
+      });
+      playBeep("ok");
+      showScanToast(true, raw, "ยกเลิกพัสดุแล้ว");
+      showAlert("cancelAlert", `ยกเลิกพัสดุ ${raw} เรียบร้อย (${reason})`, "ok");
+    }
+    document.getElementById("btnConfirmCancel").addEventListener("click", handleCancelParcel);
+    document.getElementById("cancelBarcodeInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); handleCancelParcel(); } });
+
+    // HD Camera Scanner (Filters strictly for CLM-, JTTH, SPXTH, TH codes)
+    let camStream = null, codeReader = null, lastCamCode = "", lastCamTime = 0;
     async function openCamera(mode) {
       unlockAudio();
-      const modal = document.getElementById("camModal");
-      const video = document.getElementById("camVideo");
-      const frame = document.getElementById("camFrame");
-      const laser = document.getElementById("camLaser");
-      const btnOcr = document.getElementById("btnCaptureOcr");
-      const status = document.getElementById("camStatus");
-      const title = document.getElementById("camTitle");
-
+      const modal = document.getElementById("camModal"), video = document.getElementById("camVideo");
+      const frame = document.getElementById("camFrame"), laser = document.getElementById("camLaser");
+      const btnOcr = document.getElementById("btnCaptureOcr"), status = document.getElementById("camStatus");
       modal.classList.add("open");
       if (mode === "barcode") {
-        title.textContent = "สแกนบาร์โค้ดความเร็วสูง";
+        document.getElementById("camTitle").textContent = "สแกนบาร์โค้ดความเร็วสูง";
         frame.classList.remove("ocr-mode"); laser.style.display = "block"; btnOcr.style.display = "none";
-        status.textContent = "เล็งบาร์โค้ดในกรอบ ระบบจะอ่านและบันทึกทันที";
+        status.textContent = "เล็งบาร์โค้ด CLM / JTTH / TH / SPXTH";
       } else {
-        title.textContent = "ถ่ายใบออเดอร์ (AI)";
+        document.getElementById("camTitle").textContent = "ถ่ายใบออเดอร์";
         frame.classList.add("ocr-mode"); laser.style.display = "none"; btnOcr.style.display = "block";
         status.textContent = "จัดใบออเดอร์ให้อยู่ในกรอบสีเขียว แล้วกดถ่ายภาพ";
       }
-
       try {
-        camStream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: "environment" },
-            width: { ideal: 1920 },
-            height: { ideal: 1080 },
-            focusMode: { ideal: "continuous" }
-          },
-          audio: false
-        });
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: { ideal: "continuous" } }, audio: false });
         video.srcObject = camStream;
-        const track = camStream.getVideoTracks()[0];
-        if (track && track.applyConstraints) {
-          track.applyConstraints({ advanced: [{ focusMode: "continuous" }] }).catch(() => {});
-        }
-
         if (mode === "barcode" && window.ZXing) {
           codeReader = new ZXing.BrowserMultiFormatReader();
           codeReader.decodeFromStream(camStream, video, (result) => {
             if (result) {
               const txt = result.getText().trim().toUpperCase();
+              if (!isValidTrackingCode(txt)) return; // Ignore stray numbers!
               const now = Date.now();
               if (txt === lastCamCode && now - lastCamTime < 1500) return;
               lastCamCode = txt; lastCamTime = now;
@@ -892,11 +981,8 @@
             }
           });
         }
-      } catch {
-        status.textContent = "ไม่สามารถเปิดกล้องได้ กรุณาอนุญาตสิทธิ์การใช้กล้อง";
-      }
+      } catch { status.textContent = "ไม่สามารถเปิดกล้องได้ กรุณาอนุญาตสิทธิ์การใช้กล้อง"; }
     }
-
     function closeCamera() {
       document.getElementById("camModal").classList.remove("open");
       if (codeReader) { try { codeReader.reset(); } catch {} codeReader = null; }
@@ -906,140 +992,135 @@
     document.getElementById("btnOpenOcrCam").addEventListener("click", () => openCamera("ocr"));
     document.getElementById("btnCloseCam").addEventListener("click", closeCamera);
 
-    // Clean AI OCR (Only extracts valid Tracking & Order ID — NO garbled screen text!)
     document.getElementById("btnCaptureOcr").addEventListener("click", async () => {
-      const video = document.getElementById("camVideo");
-      const status = document.getElementById("camStatus");
-      status.textContent = "กำลังอ่านเลขพัสดุและหมายเลขคำสั่งซื้อ...";
-
-      const canvas = document.createElement("canvas");
-      canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+      const video = document.getElementById("camVideo"), status = document.getElementById("camStatus");
+      status.textContent = "กำลังอ่านเลขพัสดุ...";
+      const canvas = document.createElement("canvas"); canvas.width = video.videoWidth; canvas.height = video.videoHeight;
       canvas.getContext("2d").drawImage(video, 0, 0);
-
       try {
         const { data: { text } } = await Tesseract.recognize(canvas, "eng");
         const cleanText = text.replace(/\s+/g, " ").trim();
-        const trackingMatch = cleanText.match(/(JTTH\d{10,14}|SPXTH[A-Z0-9]{8,14}|TH\d{10,14}[A-Z]?)/i);
-        const orderMatch = cleanText.match(/(?:Order\s*ID|Order)[:\s#]*([0-9]{12,22})/i);
+        const match = cleanText.match(/(CLM-\d{8,14}|JTTH\d{10,14}|SPXTH[A-Z0-9]{8,14}|TH\d{10,14}[A-Z]?)/i);
+        if (match) { await processScanCode(match[1].toUpperCase()); closeCamera(); }
+        else status.textContent = "ไม่พบเลขพัสดุหรือเลข CLM-... ชัดเจน ลองถ่ายใหม่";
+      } catch { status.textContent = "ประมวลผลไม่สำเร็จ"; }
+    });
 
-        const foundTracking = trackingMatch ? trackingMatch[1].toUpperCase() : "";
-        const cleanDetail = orderMatch ? `Order ID: ${orderMatch[1]}` : "";
+    // Multi-file TikTok Excel (.xlsx) & CSV Importer
+    document.getElementById("tiktokFileInput").addEventListener("change", async e => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const nextMap = { ...state.orderDb };
+      const orderItems = {};
+      let fileCount = 0;
 
-        if (foundTracking) {
-          await processScanCode(foundTracking, cleanDetail);
-          closeCamera();
-        } else {
-          status.textContent = "ไม่พบเลขพัสดุชัดเจน ลองขยับให้ตรงแล้วถ่ายใหม่อีกครั้ง";
-        }
-      } catch {
-        status.textContent = "ประมวลผลไม่สำเร็จ กรุณาลองใหม่";
+      for (const file of files) {
+        try {
+          const buf = await file.arrayBuffer();
+          const wb = XLSX.read(buf, { type: "array" });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+          rows.forEach(r => {
+            const getCol = (names) => {
+              for (const n of names) {
+                const key = Object.keys(r).find(k => k.trim().toLowerCase() === n.toLowerCase());
+                if (key !== undefined && String(r[key]).trim() !== "") return String(r[key]).trim();
+              }
+              return "";
+            };
+            const tracking = getCol(["Tracking ID", "tracking_no", "Tracking Number", "เลขพัสดุ"]).toUpperCase();
+            if (!tracking) return;
+            const orderDate = getCol(["Created Time", "Order Date", "Paid Time", "วันที่สั่งซื้อ"]);
+            const prod = getCol(["Product Name", "Seller SKU", "detail", "ชื่อสินค้า"]);
+            const qty = getCol(["Quantity", "Qty", "จำนวน"]) || "1";
+            // Use TikTok customer-facing Order Amount (NOT net payout after fees)
+            const rawAmt = getCol(["Order Amount", "Total", "Subtotal After Discount", "amount", "ยอดขาย"]);
+            const amount = rawAmt ? Number(rawAmt.replace(/[^0-9.-]/g, "")) : null;
+
+            const itemLabel = prod ? `${prod} x${qty}` : "";
+            if (!orderItems[tracking]) orderItems[tracking] = { items: [], orderDate, amount, channel: "TikTok" };
+            if (itemLabel && !orderItems[tracking].items.includes(itemLabel)) orderItems[tracking].items.push(itemLabel);
+            if (!orderItems[tracking].orderDate && orderDate) orderItems[tracking].orderDate = orderDate;
+            if ((orderItems[tracking].amount === null || isNaN(orderItems[tracking].amount)) && amount !== null && !isNaN(amount)) orderItems[tracking].amount = amount;
+          });
+          fileCount++;
+        } catch (err) { console.error(err); }
       }
-    });
 
-    // Delete Single & Bulk Functions
-    window.deleteSingleScan = async id => {
-      if (!confirm(`ต้องการลบรายการ ${id} หรือไม่?`)) return;
-      await deleteDoc(doc(SCANS_COL, id));
-      selectedIds.delete(id);
-      updateBulkBar();
-    };
+      Object.entries(orderItems).forEach(([t, v]) => {
+        nextMap[t] = {
+          orderDate: v.orderDate,
+          detail: v.items.join(", "),
+          amount: isNaN(v.amount) ? null : v.amount,
+          channel: v.channel
+        };
+      });
 
-    window.toggleRowSelect = (id, checked) => {
-      if (checked) selectedIds.add(id); else selectedIds.delete(id);
-      updateBulkBar();
-    };
-
-    function updateBulkBar() {
-      const bar = document.getElementById("bulkBar");
-      const count = selectedIds.size;
-      bar.classList.toggle("show", count > 0);
-      document.getElementById("bulkCountText").textContent = `เลือกแล้ว ${count} รายการ`;
-    }
-
-    document.getElementById("chkSelectAll").addEventListener("change", e => {
-      const rows = getFilteredHistory();
-      if (e.target.checked) rows.forEach(r => selectedIds.add(r.id));
-      else rows.forEach(r => selectedIds.delete(r.id));
-      renderHistory();
-      updateBulkBar();
-    });
-
-    document.getElementById("btnBulkDelete").addEventListener("click", async () => {
-      const count = selectedIds.size;
-      if (!count) return;
-      if (!confirm(`ยืนยันลบทั้งหมด ${count} รายการที่เลือก?`)) return;
-      for (const id of Array.from(selectedIds)) {
-        await deleteDoc(doc(SCANS_COL, id));
-      }
-      selectedIds.clear();
-      document.getElementById("chkSelectAll").checked = false;
-      updateBulkBar();
-    });
-
-    // Pending / Import / PDF / CSV
-    window.savePendingRow = async id => {
-      const detail = document.getElementById(`pd_${id}`).value.trim();
-      const val = document.getElementById(`pa_${id}`).value;
-      await updateDoc(doc(SCANS_COL, id), { detail, amount: val === "" ? null : Number(val) });
-    };
-
-    document.getElementById("csvFileInput").addEventListener("change", e => {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async ev => {
-        const nextMap = { ...state.orderDb }; let added = 0;
-        ev.target.result.split(/\r?\n/).filter(l => l.trim()).forEach(line => {
-          const cols = line.split(",").map(c => c.trim().replace(/^"|"$/g, ""));
-          const t = (cols[0] || "").toUpperCase();
-          if (!t || t === "TRACKING_NO" || t === "เลขพัสดุ") return;
-          nextMap[t] = { amount: cols[1] !== undefined && !isNaN(Number(cols[1])) ? Number(cols[1]) : null, detail: cols[2] || "", channel: cols[3] || "" };
-          added++;
-        });
-        await setDoc(ORDERDB_DOC, { map: nextMap });
-        showAlert("importAlert", `นำเข้าไฟล์สำเร็จ ${added} รายการ`, "ok");
-      };
-      reader.readAsText(file, "utf-8");
+      await setDoc(ORDERDB_DOC, { map: nextMap });
+      showAlert("importAlert", `นำเข้าสำเร็จ ${fileCount} ไฟล์ รวม ${Object.keys(orderItems).length} ออเดอร์ (พร้อมจับคู่ทันที)`, "ok");
     });
 
     document.getElementById("btnRematch").addEventListener("click", async () => {
       let updated = 0;
       for (const s of state.scans) {
         const m = state.orderDb[s.tracking];
-        if (m && (s.amount === null || !s.detail)) {
+        if (m && (s.amount === null || !s.detail || !s.orderDate)) {
           await updateDoc(doc(SCANS_COL, s.id), {
             amount: s.amount === null && m.amount !== null ? Number(m.amount) : s.amount,
             detail: !s.detail && m.detail ? m.detail : s.detail,
+            orderDate: !s.orderDate && m.orderDate ? m.orderDate : (s.orderDate || ""),
             channel: m.channel || s.channel
           });
           updated++;
         }
       }
-      showAlert("importAlert", `จับคู่เติมยอดให้ ${updated} รายการแล้ว`, "ok");
+      showAlert("importAlert", `จับคู่เติมข้อมูลให้ ${updated} รายการแล้ว`, "ok");
     });
-    document.getElementById("btnClearOrderDb").addEventListener("click", async () => { if (confirm("ยืนยันล้างข้อมูล?")) await setDoc(ORDERDB_DOC, { map: {} }); });
+    document.getElementById("btnClearOrderDb").addEventListener("click", async () => { if (confirm("ยืนยันล้างฐานข้อมูลจับคู่?")) await setDoc(ORDERDB_DOC, { map: {} }); });
 
+    // Delete Single & Bulk
+    window.deleteSingleScan = async id => { if (!confirm(`ต้องการลบรายการ ${id}?`)) return; await deleteDoc(doc(SCANS_COL, id)); selectedIds.delete(id); updateBulkBar(); };
+    window.toggleRowSelect = (id, checked) => { if (checked) selectedIds.add(id); else selectedIds.delete(id); updateBulkBar(); };
+    function updateBulkBar() { document.getElementById("bulkBar").classList.toggle("show", selectedIds.size > 0); document.getElementById("bulkCountText").textContent = `เลือกแล้ว ${selectedIds.size} รายการ`; }
+    document.getElementById("chkSelectAll").addEventListener("change", e => {
+      const rows = getFilteredHistory();
+      if (e.target.checked) rows.forEach(r => selectedIds.add(r.id)); else rows.forEach(r => selectedIds.delete(r.id));
+      renderHistory(); updateBulkBar();
+    });
+    document.getElementById("btnBulkDelete").addEventListener("click", async () => {
+      if (!selectedIds.size || !confirm(`ยืนยันลบทั้งหมด ${selectedIds.size} รายการ?`)) return;
+      for (const id of Array.from(selectedIds)) await deleteDoc(doc(SCANS_COL, id));
+      selectedIds.clear(); document.getElementById("chkSelectAll").checked = false; updateBulkBar();
+    });
+
+    window.savePendingRow = async id => {
+      const detail = document.getElementById(`pd_${id}`).value.trim(), val = document.getElementById(`pa_${id}`).value;
+      await updateDoc(doc(SCANS_COL, id), { detail, amount: val === "" ? null : Number(val) });
+    };
+
+    // PDF Monthly Print
     document.getElementById("btnPrintMonthlyPdf").addEventListener("click", () => {
-      const m = document.getElementById("pdfMonthInput").value || getMonthStr();
-      const rows = state.scans.filter(s => (s.date || "").startsWith(m));
+      const m = pdfMonthEl.value || getMonthStr();
+      const rows = state.scans.filter(s => (s.date || "").startsWith(m) && !s.canceled);
       const totalSales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
       const uniqueHouses = new Set(rows.map(r => (r.detail || r.tracking))).size;
       const c = state.company;
       document.getElementById("printReportArea").innerHTML = `
         <div class="pdf-head">
-          <div><div style="font-size:11px;font-weight:700;">Order Lists by DFN’s</div><h2>${c.name || "รายงานสรุปประจำเดือน"}</h2><div style="font-size:11px;">เลขผู้เสียภาษี: ${c.taxId || "-"} | ${c.address || "-"}</div></div>
-          <div style="text-align:right;font-size:12px;"><strong>เดือน: ${m}</strong></div>
+          <div><div style="font-size:11px;font-weight:700;color:#1d4ed8;">Order Lists by DFN’s</div><h2>${c.name || "รายงานสรุปประจำเดือน"}</h2><div style="font-size:11px;">เลขผู้เสียภาษี: ${c.taxId || "-"} | ${c.address || "-"}</div></div>
+          <div style="text-align:right;font-size:12px;"><strong>${document.getElementById("pdfMonthDisplay").textContent}</strong></div>
         </div>
-        <div class="pdf-kpi"><div class="pdf-box"><div>ออเดอร์ทั้งหมด</div><strong>${rows.length} กล่อง</strong></div><div class="pdf-box"><div>จำนวนบ้าน</div><strong>${uniqueHouses} บ้าน</strong></div><div class="pdf-box"><div>ยอดขายรวม</div><strong>${totalSales.toLocaleString()} บาท</strong></div></div>
+        <div class="pdf-kpi"><div class="pdf-box"><div>ออเดอร์ที่ส่ง</div><strong>${rows.length} กล่อง</strong></div><div class="pdf-box"><div>จำนวนบ้าน</div><strong>${uniqueHouses} บ้าน</strong></div><div class="pdf-box"><div>ยอดขายรวม</div><strong>${totalSales.toLocaleString()} บาท</strong></div></div>
         <table style="width:100%;border-collapse:collapse;font-size:11px;">
           <thead><tr><th style="border:1px solid #ddd;padding:5px;">วันที่</th><th style="border:1px solid #ddd;padding:5px;">เวลา</th><th style="border:1px solid #ddd;padding:5px;">เลขพัสดุ</th><th style="border:1px solid #ddd;padding:5px;">ช่องทาง</th><th style="border:1px solid #ddd;padding:5px;">ขนส่ง</th><th style="border:1px solid #ddd;padding:5px;">ยอดขาย</th></tr></thead>
-          <tbody>${rows.map(r => `<tr><td style="border:1px solid #eee;padding:5px;">${r.date}</td><td style="border:1px solid #eee;padding:5px;">${r.time}</td><td style="border:1px solid #eee;padding:5px;">${r.tracking}</td><td style="border:1px solid #eee;padding:5px;">${r.channel}</td><td style="border:1px solid #eee;padding:5px;">${r.courier}</td><td style="border:1px solid #eee;padding:5px;">${r.amount!=null?Number(r.amount).toLocaleString():"-"}</td></tr>`).join("")}</tbody>
+          <tbody>${rows.map(r => `<tr><td style="border:1px solid #eee;padding:5px;">${r.date}</td><td style="border:1px solid #eee;padding:5px;">${r.time}</td><td style="border:1px solid #eee;padding:5px;color:#dc2626;font-weight:700;">${r.tracking}</td><td style="border:1px solid #eee;padding:5px;">${r.channel}</td><td style="border:1px solid #eee;padding:5px;">${r.courier}</td><td style="border:1px solid #eee;padding:5px;">${r.amount!=null?Number(r.amount).toLocaleString():"-"}</td></tr>`).join("")}</tbody>
         </table>`;
       window.print();
     });
 
     function exportCsv(rows, filename) {
-      const lines = [["ลำดับ","วันที่","เวลา","เลขพัสดุ","ช่องทาง","ขนส่ง","สถานะ","รายละเอียด","ยอดขาย"].join(",")];
-      rows.forEach(r => lines.push([r.seq,r.date,r.time,r.tracking,r.channel,r.courier,r.status,`"${(r.detail||"").replace(/"/g,'""')}"`,r.amount??""].join(",")));
+      const lines = [["ลำดับ","วันที่","เวลา","วันที่สั่งซื้อ","เลขพัสดุ","ช่องทาง","ขนส่ง","สถานะ","รายละเอียด","ยอดขาย"].join(",")];
+      rows.forEach(r => lines.push([r.seq,r.date,r.time,r.orderDate||"",r.tracking,r.channel,r.courier,r.status,`"${(r.detail||"").replace(/"/g,'""')}"`,r.amount??""].join(",")));
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
     }
@@ -1047,9 +1128,7 @@
     document.getElementById("btnExportAll").addEventListener("click", () => exportCsv(getFilteredHistory(), `parcel_history.csv`));
 
     function getFilteredHistory() {
-      const q = document.getElementById("histSearch").value.trim().toUpperCase();
-      const d = document.getElementById("histDate").value;
-      const c = document.getElementById("histCourier").value;
+      const q = document.getElementById("histSearch").value.trim().toUpperCase(), d = document.getElementById("histDate").value, c = document.getElementById("histCourier").value;
       return state.scans.filter(s => (!q || s.tracking.includes(q) || (s.detail||"").toUpperCase().includes(q)) && (!d || s.date === d) && (!c || s.courier === c));
     }
     ["histSearch","histDate","histCourier"].forEach(id => document.getElementById(id).addEventListener("input", renderHistory));
@@ -1081,19 +1160,41 @@
 
     function renderOverview() {
       const today = getTodayStr(), month = getMonthStr();
-      const rows = state.scans.filter(s => s.date === today);
-      const mRows = state.scans.filter(s => (s.date || "").startsWith(month));
+      const rows = state.scans.filter(s => s.date === today && !s.canceled);
+      const mRows = state.scans.filter(s => (s.date || "").startsWith(month) && !s.canceled);
+      const cancelCount = state.scans.filter(s => s.canceled).length;
       const sales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
       const mSales = mRows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-      const pending = state.scans.filter(s => s.amount == null || !s.detail).length;
+      const pending = state.scans.filter(s => !s.canceled && (s.amount == null || !s.detail)).length;
 
       document.getElementById("ovTodayCount").textContent = rows.length.toLocaleString();
       document.getElementById("ovTodaySales").textContent = sales.toLocaleString();
       document.getElementById("ovMonthCount").textContent = mRows.length.toLocaleString();
       document.getElementById("ovMonthSalesSub").textContent = `ยอดรวม ${mSales.toLocaleString()} บาท`;
       document.getElementById("ovPendingCount").textContent = pending.toLocaleString();
+      document.getElementById("ovCancelSub").textContent = `ยกเลิกแล้ว ${cancelCount} ใบ`;
       document.getElementById("navPendingBadge").textContent = pending;
+      document.getElementById("navCancelBadge").textContent = cancelCount;
       const bdot = document.getElementById("bnavPendingBadge"); bdot.textContent = pending; bdot.classList.toggle("show", pending > 0);
+
+      // Monthly Daily Peak Chart
+      const [yy, mm] = month.split("-").map(Number);
+      const daysInMonth = new Date(yy, mm, 0).getDate();
+      const dayCounts = {};
+      mRows.forEach(r => { const dNum = Number((r.date || "").slice(8, 10)); dayCounts[dNum] = (dayCounts[dNum] || 0) + 1; });
+      const maxVal = Math.max(0, ...Object.values(dayCounts));
+      let peakDay = 0;
+      if (maxVal > 0) peakDay = Number(Object.keys(dayCounts).find(k => dayCounts[k] === maxVal));
+      document.getElementById("peakDayLabel").textContent = maxVal > 0 ? `วันพีคสุด: วันที่ ${peakDay} (${maxVal} กล่อง)` : "ยังไม่มีข้อมูลเดือนนี้";
+
+      let chartHtml = "";
+      for (let i = 1; i <= daysInMonth; i++) {
+        const cnt = dayCounts[i] || 0;
+        const pct = maxVal > 0 ? Math.round((cnt / maxVal) * 100) : 0;
+        const isPeak = maxVal > 0 && i === peakDay;
+        chartHtml += `<div class="bar-col ${isPeak ? "peak" : ""}"><div class="bar-val">${cnt || ""}</div><div class="bar-stick ${isPeak ? "peak" : ""}" style="height:${Math.max(3, pct)}%;"></div><div class="bar-day">${i}</div></div>`;
+      }
+      document.getElementById("monthlyBarChart").innerHTML = chartHtml;
 
       const chMap = {}; rows.forEach(r => chMap[r.channel] = (chMap[r.channel] || 0) + 1);
       const maxCh = Math.max(1, ...Object.values(chMap));
@@ -1108,35 +1209,43 @@
         : `<div class="empty" style="padding:10px;">ยังไม่มีข้อมูลสแกนวันนี้</div>`;
 
       document.getElementById("ovRecentBody").innerHTML = rows.length
-        ? rows.slice(0, 8).map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
+        ? rows.slice(0, 8).map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
         : `<tr><td colspan="7" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
     }
 
     function renderToday() {
-      const rows = state.scans.filter(s => s.date === getTodayStr());
+      const rows = state.scans.filter(s => s.date === getTodayStr() && !s.canceled);
       document.getElementById("todayTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
+        ? rows.map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
         : `<tr><td colspan="8" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
     }
 
+    function renderCancel() {
+      const rows = state.scans.filter(s => s.canceled);
+      document.getElementById("cancelCountLabel").textContent = rows.length;
+      document.getElementById("cancelTableBody").innerHTML = rows.length
+        ? rows.map(r => `<tr><td class="tracking-red">${r.tracking}</td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td class="mono">${r.date} ${r.time}</td><td class="mono">${r.canceledAt||"-"}</td><td>${r.cancelReason||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
+        : `<tr><td colspan="6" class="empty">ยังไม่มีพัสดุที่ยกเลิก</td></tr>`;
+    }
+
     function renderPending() {
-      const f = document.getElementById("pendingChannelFilter"); const cur = f.value;
+      const f = document.getElementById("pendingChannelFilter"), cur = f.value;
       f.innerHTML = `<option value="">ทุกช่องทาง</option>` + state.channels.map(c => `<option value="${c}">${c}</option>`).join(""); f.value = cur;
-      const rows = state.scans.filter(s => (s.amount == null || !s.detail) && (!cur || s.channel === cur));
+      const rows = state.scans.filter(s => !s.canceled && (s.amount == null || !s.detail) && (!cur || s.channel === cur));
       document.getElementById("pendingTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td><input type="text" class="input" id="pd_${r.id}" value="${r.detail||""}" placeholder="รายละเอียดสินค้า"/></td><td><input type="number" class="input" id="pa_${r.id}" value="${r.amount??""}" placeholder="0"/></td><td><button class="btn btn-sm" onclick="savePendingRow('${r.id}')">บันทึก</button></td></tr>`).join("")
+        ? rows.map(r => `<tr><td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td><td class="tracking-red">${r.tracking}</td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td><input type="text" class="input" id="pd_${r.id}" value="${r.detail||""}" placeholder="รายละเอียดสินค้า"/></td><td><input type="number" class="input" id="pa_${r.id}" value="${r.amount??""}" placeholder="0"/></td><td><button class="btn btn-sm" onclick="savePendingRow('${r.id}')">บันทึก</button></td></tr>`).join("")
         : `<tr><td colspan="6" class="empty">ไม่มีรายการค้างกรอกข้อมูล</td></tr>`;
     }
 
     function renderOrderDb() {
       const keys = Object.keys(state.orderDb); document.getElementById("orderDbLabel").textContent = keys.length;
       document.getElementById("orderDbBody").innerHTML = keys.length
-        ? keys.slice(0, 50).map(k => { const o = state.orderDb[k]; return `<tr><td class="mono"><strong>${k}</strong></td><td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td><td>${o.detail||"-"}</td><td style="text-align:right;" class="mono">${o.amount!=null?Number(o.amount).toLocaleString()+" บาท":"-"}</td></tr>`; }).join("")
-        : `<tr><td colspan="4" class="empty">ยังไม่มีข้อมูลจับคู่</td></tr>`;
+        ? keys.slice(0, 60).map(k => { const o = state.orderDb[k]; return `<tr><td class="tracking-red">${k}</td><td class="mono">${o.orderDate||"-"}</td><td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td><td>${o.detail||"-"}</td><td style="text-align:right;" class="mono">${o.amount!=null?Number(o.amount).toLocaleString()+" บาท":"-"}</td></tr>`; }).join("")
+        : `<tr><td colspan="5" class="empty">ยังไม่มีข้อมูลจับคู่</td></tr>`;
     }
 
     function renderHistory() {
-      const sel = document.getElementById("histCourier"); const cur = sel.value;
+      const sel = document.getElementById("histCourier"), cur = sel.value;
       sel.innerHTML = `<option value="">ทุกขนส่ง</option>` + state.couriers.map(c => `<option value="${c}">${c}</option>`).join(""); sel.value = cur;
       const rows = getFilteredHistory();
       document.getElementById("historyTableBody").innerHTML = rows.length
@@ -1145,15 +1254,16 @@
             <td style="text-align:center;"><input type="checkbox" class="row-chk" ${selectedIds.has(r.id) ? "checked" : ""} onchange="toggleRowSelect('${r.id}', this.checked)" /></td>
             <td class="mono">${r.seq}</td>
             <td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td>
-            <td class="mono"><strong>${r.tracking}</strong></td>
+            <td class="mono">${r.orderDate||"-"}</td>
+            <td class="tracking-red">${r.tracking}</td>
             <td><span class="tag">${r.channel}</span></td>
             <td><span class="tag">${r.courier}</span></td>
-            <td><span class="tag tag-dark">${r.status}</span></td>
+            <td><span class="tag ${r.canceled ? "tag-cancel" : "tag-dark"}">${r.status}</span></td>
             <td>${r.detail||"-"}</td>
             <td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td>
             <td style="text-align:center;"><button class="btn btn-sm btn-danger-outline" onclick="deleteSingleScan('${r.id}')">ลบ</button></td>
           </tr>`).join("")
-        : `<tr><td colspan="10" class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</td></tr>`;
+        : `<tr><td colspan="11" class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</td></tr>`;
     }
 
     function renderSettings() {
@@ -1166,7 +1276,7 @@
       document.getElementById("defaultStatusInput").value = state.defaultStatus;
     }
 
-    function renderAll() { renderCompanyHeader(); renderPills(); renderOverview(); renderToday(); renderPending(); renderOrderDb(); renderHistory(); renderSettings(); }
+    function renderAll() { renderCompanyHeader(); renderPills(); renderOverview(); renderToday(); renderCancel(); renderPending(); renderOrderDb(); renderHistory(); renderSettings(); }
     renderAll();
   </script>
 </body>
