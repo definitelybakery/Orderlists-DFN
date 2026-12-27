@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" id="metaStatusBar" content="default" />
   <meta name="apple-mobile-web-app-title" content="Order Lists" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" id="metaThemeColor" content="#ffffff" />
   <title>Order Lists by DFN’s</title>
 
   <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1i5lyz0-poECzwC54boXMKtTLGliERvY_&sz=w512" />
@@ -42,6 +42,7 @@
     }
 
     /* iOS-style Dark Mode */
+    html:has(body.dark-mode),
     body.dark-mode {
       --bg: #000000;
       --card: #1c1c1e;
@@ -52,6 +53,7 @@
       --soft: #2c2c2e;
       --ok-bg: rgba(22, 163, 74, 0.18);
       --danger-bg: rgba(220, 38, 38, 0.18);
+      background: #000000;
     }
     body.dark-mode .nav-item.active,
     body.dark-mode .btn:not(.btn-outline):not(.btn-blue):not(.btn-danger):not(.btn-danger-outline) {
@@ -1030,6 +1032,12 @@
     function applyDisplayMode() {
       const useDark = state.displayMode === "dark" || (state.displayMode === "auto" && darkMedia.matches);
       document.body.classList.toggle("dark-mode", useDark);
+
+      const metaTheme = document.getElementById("metaThemeColor");
+      const metaBar = document.getElementById("metaStatusBar");
+      if (metaTheme) metaTheme.setAttribute("content", useDark ? "#000000" : "#ffffff");
+      if (metaBar) metaBar.setAttribute("content", useDark ? "black" : "default");
+
       const ml = document.getElementById("btnModeLight");
       const md = document.getElementById("btnModeDark");
       const ma = document.getElementById("btnModeAuto");
