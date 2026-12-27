@@ -35,11 +35,40 @@
       --order-green: #15803d;
       --ok: #16a34a;
       --ok-bg: #f0fdf4;
-      --header-h: 92px;
+      --header-h: 64px;
       --sidebar-w: 244px;
       --custom-bg-portrait: none;
       --custom-bg-landscape: none;
     }
+
+    /* iOS-style Dark Mode */
+    body.dark-mode {
+      --bg: #000000;
+      --card: #1c1c1e;
+      --card-head: #242426;
+      --fg: #ffffff;
+      --muted: #98989f;
+      --border: #38383a;
+      --soft: #2c2c2e;
+      --ok-bg: rgba(22, 163, 74, 0.18);
+      --danger-bg: rgba(220, 38, 38, 0.18);
+    }
+    body.dark-mode .nav-item.active,
+    body.dark-mode .btn:not(.btn-outline):not(.btn-blue):not(.btn-danger):not(.btn-danger-outline) {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+    body.dark-mode .nav-item.active svg { stroke: #000000; }
+    body.dark-mode .nav-item.active .badge { background: #000000; color: #ffffff; }
+    body.dark-mode .tag-dark { background: #ffffff; color: #000000; }
+    body.dark-mode .pdf-clean-card { background: var(--card); border-color: var(--border); }
+    body.dark-mode .pill { background: #2c2c2e; border-color: #38383a; color: #ffffff; }
+    body.dark-mode .input,
+    body.dark-mode .scan-input { background: #2c2c2e; color: #ffffff; border-color: #38383a; }
+    body.dark-mode .file-btn-black { background: #ffffff; color: #000000; }
+    body.dark-mode .topbar { background: rgba(28, 28, 30, 0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    body.dark-mode .bottom-nav { background: rgba(28, 28, 30, 0.92); }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
@@ -75,54 +104,52 @@
       }
     }
 
-    /* Fixed Top Header */
+    /* Fixed Top Header (Clean & Compact) */
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       background: var(--card); border-bottom: 1px solid var(--border);
-      padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 12px;
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: calc(env(safe-area-inset-top, 0px) + 6px) 14px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       color: var(--fg);
     }
-    .company-bar { display: flex; align-items: flex-start; gap: 11px; min-width: 0; flex: 1; }
+    .company-bar { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .hamburger-btn {
-      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
       background: var(--card); color: var(--fg); display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0; margin-top: 8px;
+      cursor: pointer; flex-shrink: 0;
     }
-    .hamburger-btn svg { width: 18px; height: 18px; stroke: var(--fg); fill: none; stroke-width: 2.2; }
-    .company-logo { width: 52px; height: 52px; border-radius: 13px; border: 1px solid #e5e5ea; object-fit: cover; background: #fff !important; flex-shrink: 0; margin-top: 2px; display: none; }
+    .hamburger-btn svg { width: 17px; height: 17px; stroke: var(--fg); fill: none; stroke-width: 2.2; }
+    .company-logo { width: 42px; height: 42px; border-radius: 50%; border: none; object-fit: cover; background: #fff !important; flex-shrink: 0; display: none; }
     .company-logo.show { display: block; }
     .company-logo-ph {
-      width: 52px; height: 52px; border-radius: 13px; border: 1.5px dashed #c7c7cc; background: #fff !important;
-      color: #8e8e93; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+      width: 42px; height: 42px; border-radius: 50%; border: 1.5px dashed #c7c7cc; background: #fff !important;
+      color: #8e8e93; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .company-logo-ph.hide { display: none; }
     .company-meta { min-width: 0; flex: 1; }
-    .app-brand { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; color: var(--fg); line-height: 1.25; }
-    .company-name { font-size: 14.5px; font-weight: 700; color: var(--fg); line-height: 1.3; margin-top: 2px; }
-    .company-tax { font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .company-addr { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 2px; word-break: break-word; }
+    .app-brand { font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--fg); line-height: 1.2; }
+    .company-name { font-size: 13.5px; font-weight: 600; color: var(--muted); line-height: 1.25; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .topbar-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .topbar-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
     .topbar-actions { display: flex; align-items: center; gap: 6px; }
     .sync-pill {
-      font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
       background: var(--ok-bg); color: #15803d; border: 1px solid #bbf7d0; display: inline-flex; align-items: center; gap: 4px;
     }
     .sync-pill.offline { background: #fff9e6; color: #b25e09; border-color: #ffe299; }
     .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .clock { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .clock { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .icon-btn {
-      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--card); color: var(--fg); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .icon-btn svg { width: 16px; height: 16px; stroke: var(--fg); fill: none; stroke-width: 2; }
+    .icon-btn svg { width: 15px; height: 15px; stroke: var(--fg); fill: none; stroke-width: 2; }
 
     /* Left Sidebar (Desktop - Seamless up to top + Collapsible) */
     .sidebar {
       position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
       background: var(--card); border-right: 1px solid var(--border);
-      padding: calc(env(safe-area-inset-top, 0px) + 112px) 12px 16px;
+      padding: calc(env(safe-area-inset-top, 0px) + 76px) 12px 16px;
       display: flex; flex-direction: column; gap: 4px; z-index: 80;
       transition: transform 0.22s ease;
     }
@@ -143,9 +170,9 @@
 
     /* Main Content */
     .main-content {
-      margin-top: calc(env(safe-area-inset-top, 0px) + 114px);
+      margin-top: calc(env(safe-area-inset-top, 0px) + 74px);
       margin-left: var(--sidebar-w);
-      padding: 14px 20px 30px;
+      padding: 12px 20px 30px;
       min-height: calc(100vh - var(--header-h));
       transition: margin-left 0.22s ease;
     }
@@ -154,7 +181,7 @@
 
     @media (min-width: 1025px) {
       .container { max-width: 100%; width: 100%; margin: 0; }
-      .main-content { padding: 18px 24px 36px; }
+      .main-content { padding: 16px 24px 36px; }
     }
 
     /* Floating Bottom Nav (Mobile) */
@@ -205,19 +232,8 @@
       padding: 16px;
       color: var(--fg);
     }
-    .pdf-clean-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .pdf-clean-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .pdf-clean-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .pdf-clean-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .btn-blue { background: var(--brand-blue) !important; color: #fff !important; border-color: var(--brand-blue) !important; }
 
     /* Borderless Clean Inputs for History Filters */
@@ -419,7 +435,7 @@
     .cam-bottom { padding: 10px 14px max(18px, env(safe-area-inset-bottom)); background: #000; text-align: center; z-index: 2; }
     .cam-status { font-size: 12.5px; color: #e5e5ea; margin-bottom: 8px; }
 
-    /* B&W Formal A4 PDF Preview Modal (Proper A4 Scale on Mobile) */
+    /* B&W Formal A4 PDF Preview Modal */
     .pdf-modal { display: none; position: fixed; inset: 0; z-index: 280; background: #2c2c2e; flex-direction: column; }
     .pdf-modal.open { display: flex; }
     .pdf-modal-bar {
@@ -427,72 +443,36 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-shrink: 0;
     }
     .pdf-modal-scroll {
-      flex: 1;
-      overflow: auto;
-      padding: 16px 10px 30px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      -webkit-overflow-scrolling: touch;
+      flex: 1; overflow: auto; padding: 16px 10px 30px;
+      display: flex; flex-direction: column; align-items: center; gap: 16px; -webkit-overflow-scrolling: touch;
     }
-    .pdf-scale-box {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
+    .pdf-scale-box { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .pdf-page-a4 {
-      background: #fff;
-      color: #000;
-      width: 210mm;
-      height: 297mm;
-      padding: 14mm 14mm 12mm;
+      background: #fff; color: #000; width: 210mm; height: 297mm; padding: 14mm 14mm 12mm;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transform-origin: top center;
-      flex-shrink: 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform-origin: top center; flex-shrink: 0;
     }
     .pdf-head-bw { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #000; padding-bottom: 10px; margin-bottom: 12px; gap: 12px; }
-    .pdf-logo-bw {
-      width: 54px;
-      height: 54px;
-      object-fit: cover;
-      border: none;
-      border-radius: 50%;
-      flex-shrink: 0;
-      background: #fff;
-    }
+    .pdf-logo-bw { width: 54px; height: 54px; object-fit: cover; border: none; border-radius: 50%; flex-shrink: 0; background: #fff; }
     .pdf-kpi-bw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .pdf-box-bw { border: 1px solid #000; padding: 8px 10px; text-align: center; }
     .pdf-table-bw { width: 100%; border-collapse: collapse; font-size: 10px; color: #000; table-layout: fixed; }
     .pdf-table-bw th { background: #fff; color: #000; border: 1px solid #000; padding: 5px 4px; font-weight: 700; text-align: left; }
     .pdf-table-bw td { border: 1px solid #444; padding: 4.5px 4px; color: #000; vertical-align: top; word-break: break-word; }
-    .pdf-footer-bw {
-      margin-top: 10px;
-      padding-top: 6px;
-      border-top: 1px solid #ccc;
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      color: #444;
-    }
+    .pdf-footer-bw { margin-top: 10px; padding-top: 6px; border-top: 1px solid #ccc; display: flex; justify-content: space-between; font-size: 10px; color: #444; }
 
     @media (max-width: 1024px) { .mobile-cam-actions { display: grid; } }
     @media (max-width: 860px) {
       .sidebar, .hamburger-btn { display: none; }
       .bottom-nav { display: flex; }
-      .main-content { margin-left: 0; margin-top: calc(env(safe-area-inset-top, 0px) + 114px); padding: 12px 12px 94px; }
+      .main-content { margin-left: 0; margin-top: calc(env(safe-area-inset-top, 0px) + 74px); padding: 10px 12px 94px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .overview-grid, .settings-menu-grid, .filter-clean-grid { grid-template-columns: 1fr; }
       .pdf-clean-row { flex-direction: column; align-items: stretch; }
       .pdf-clean-controls { flex-direction: column; align-items: stretch; }
       .pdf-clean-controls .input-clean,
       .pdf-clean-controls .btn { width: 100% !important; }
-      .clock { display: none; }
       .scan-row { flex-direction: row; }
       .scan-row .btn { padding: 10px 12px; }
     }
@@ -504,14 +484,7 @@
       .pdf-modal { position: static !important; display: block !important; background: #fff !important; }
       .pdf-modal-scroll { padding: 0 !important; overflow: visible !important; display: block !important; }
       .pdf-scale-box { gap: 0 !important; display: block !important; transform: none !important; }
-      .pdf-page-a4 {
-        box-shadow: none !important;
-        margin: 0 !important;
-        width: 210mm !important;
-        height: 297mm !important;
-        page-break-after: always;
-        transform: none !important;
-      }
+      .pdf-page-a4 { box-shadow: none !important; margin: 0 !important; width: 210mm !important; height: 297mm !important; page-break-after: always; transform: none !important; }
       .pdf-page-a4:last-child { page-break-after: auto; }
     }
   </style>
@@ -527,7 +500,7 @@
     </div>
   </div>
 
-  <!-- Fixed Header -->
+  <!-- Fixed Header (Clean & Compact) -->
   <header class="topbar">
     <div class="company-bar">
       <button type="button" class="hamburger-btn" id="btnToggleSidebar" title="เปิด/ปิดแถบเมนู" aria-label="Toggle Menu">
@@ -538,8 +511,6 @@
       <div class="company-meta">
         <div class="app-brand">Order Lists by DFN’s</div>
         <div class="company-name" id="headerCompanyName">ตั้งค่าชื่อบริษัทได้ในตั้งค่า</div>
-        <div class="company-tax" id="headerCompanyTax">เลขประจำตัวผู้เสียภาษี: -</div>
-        <div class="company-addr" id="headerCompanyAddr">ที่อยู่: -</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -549,7 +520,7 @@
           <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
         </button>
       </div>
-      <div class="clock" id="liveClock">--/--/---- | --:--:--</div>
+      <div class="clock" id="liveClock">--/--/---- • --:--:--</div>
     </div>
   </header>
 
@@ -815,27 +786,28 @@
         <div class="page-header"><div class="page-title">ตั้งค่าระบบ</div></div>
         <div id="settings-hub" class="settings-subpage active">
           <div class="settings-menu-grid">
-            <button class="settings-tile" onclick="openSettingSub('company')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg></div><div><div class="tile-title">แก้ไขข้อมูลบริษัท &amp; โลโก้</div><div class="tile-desc">ชื่อบริษัท เลขผู้เสียภาษี ที่อยู่ และรูปโลโก้</div></div></button>
+            <button class="settings-tile" onclick="openSettingSub('company')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg></div><div><div class="tile-title">แก้ไขข้อมูลบริษัท &amp; โลโก้</div><div class="tile-desc">ชื่อบริษัท เลขผู้เสียภาษี ที่อยู่ และรูปโลโก้ (ใช้ใน PDF)</div></div></button>
             <button class="settings-tile" onclick="openSettingSub('channels')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div><div class="tile-title">ช่องทางขาย &amp; โลโก้</div><div class="tile-desc">อัปโหลดโลโก้ TikTok, Shopee, LINE, FB, IG</div></div></button>
             <button class="settings-tile" onclick="openSettingSub('couriers')"><div class="tile-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="tile-title">ขนส่ง &amp; โลโก้</div><div class="tile-desc">อัปโหลดโลโก้ J&amp;T, Flash, SPX Express</div></div></button>
             <button class="settings-tile" onclick="openSettingSub('scan')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/></svg></div><div><div class="tile-title">ตั้งค่าสแกน &amp; สถานะเริ่มต้น</div><div class="tile-desc">เสียงแจ้งเตือนสแกนผ่าน/ซ้ำ และสถานะย่อ</div></div></button>
             <button class="settings-tile" onclick="openSettingSub('theme')"><div class="tile-icon">🎨</div><div><div class="tile-title">ธีม &amp; พื้นหลังเทศกาล</div><div class="tile-desc">เลือกสีกรอบ สีตัวอักษร วอลล์เปเปอร์แนวตั้ง/แนวนอน</div></div></button>
+            <button class="settings-tile" onclick="openSettingSub('appearance')"><div class="tile-icon">🌙</div><div><div class="tile-title" data-i18n="tile_lang_mode">ภาษา &amp; โหมดการแสดงผล</div><div class="tile-desc" data-i18n="tile_lang_mode_desc">ไทย / English และโหมดสว่าง / โหมดมืดสไตล์ iPhone</div></div></button>
           </div>
         </div>
 
         <div id="settings-company" class="settings-subpage">
-          <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
+          <button class="back-btn" onclick="openSettingSub('hub')" data-i18n="back_settings">← กลับเมนูตั้งค่า</button>
           <div class="card"><div class="card-head">แก้ไขข้อมูลบริษัท &amp; โลโก้</div><div class="card-body">
             <div class="row-group"><span class="row-label">โลโก้บริษัท</span><div class="toolbar"><img id="settingsLogoPreview" class="logo-preview" alt="LOGO" style="display:none;" /><input type="file" id="logoFileInput" accept="image/*" class="input" style="max-width:250px;" /><button class="btn btn-outline btn-sm" id="btnRemoveLogo">ลบโลโก้</button></div></div>
             <div class="row-group"><span class="row-label">ชื่อบริษัท</span><input type="text" id="companyNameInput" class="input" /></div>
-            <div class="row-group"><span class="row-label">หมายเลขผู้เสียภาษี</span><input type="text" id="companyTaxInput" class="input" /></div>
-            <div class="row-group"><span class="row-label">ที่อยู่บริษัท</span><textarea id="companyAddressInput" class="input"></textarea></div>
+            <div class="row-group"><span class="row-label">หมายเลขผู้เสียภาษี (แสดงใน PDF)</span><input type="text" id="companyTaxInput" class="input" /></div>
+            <div class="row-group"><span class="row-label">ที่อยู่บริษัท (แสดงใน PDF)</span><textarea id="companyAddressInput" class="input"></textarea></div>
             <button class="btn" id="btnSaveCompany">บันทึกข้อมูลบริษัท</button><div class="alert" id="companyAlert"></div>
           </div></div>
         </div>
 
         <div id="settings-channels" class="settings-subpage">
-          <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
+          <button class="back-btn" onclick="openSettingSub('hub')" data-i18n="back_settings">← กลับเมนูตั้งค่า</button>
           <div class="card"><div class="card-head">จัดการช่องทางการขาย &amp; อัปโหลดโลโก้</div><div class="card-body">
             <div class="toolbar" style="margin-bottom:12px;"><input type="text" id="newChannelInput" class="input" placeholder="เพิ่มช่องทาง..." style="flex:1;" /><button class="btn" id="btnAddChannel">+ เพิ่ม</button></div>
             <div id="settingsChannelList"></div>
@@ -843,7 +815,7 @@
         </div>
 
         <div id="settings-couriers" class="settings-subpage">
-          <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
+          <button class="back-btn" onclick="openSettingSub('hub')" data-i18n="back_settings">← กลับเมนูตั้งค่า</button>
           <div class="card"><div class="card-head">จัดการขนส่ง &amp; อัปโหลดโลโก้</div><div class="card-body">
             <div class="toolbar" style="margin-bottom:12px;"><input type="text" id="newCourierInput" class="input" placeholder="เพิ่มขนส่ง..." style="flex:1;" /><button class="btn" id="btnAddCourier">+ เพิ่ม</button></div>
             <div id="settingsCourierList"></div>
@@ -851,7 +823,7 @@
         </div>
 
         <div id="settings-scan" class="settings-subpage">
-          <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
+          <button class="back-btn" onclick="openSettingSub('hub')" data-i18n="back_settings">← กลับเมนูตั้งค่า</button>
           <div class="card"><div class="card-head">ตั้งค่าสแกน &amp; สถานะเริ่มต้น</div><div class="card-body">
             <div class="row-group"><label style="font-size:13.5px; display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="chkSound" checked /> เปิดเสียงแจ้งเตือนสแกนผ่าน / สแกนซ้ำ</label></div>
             <div class="row-group" style="max-width:340px;"><span class="row-label">ข้อความสถานะย่อเมื่อสแกนเสร็จ</span><input type="text" id="defaultStatusInput" class="input" /></div>
@@ -860,7 +832,7 @@
         </div>
 
         <div id="settings-theme" class="settings-subpage">
-          <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
+          <button class="back-btn" onclick="openSettingSub('hub')" data-i18n="back_settings">← กลับเมนูตั้งค่า</button>
           <div class="card">
             <div class="card-head">ปรับสีกรอบ &amp; สีตัวอักษร (ทุกการ์ด + แถบบน/ล่าง ยกเว้นโลโก้)</div>
             <div class="card-body">
@@ -896,6 +868,30 @@
                 <input type="file" accept="image/*" class="input" style="padding:8px;" onchange="uploadCustomBg('landscape', this)" />
               </div>
               <button type="button" class="btn btn-outline btn-sm" onclick="applyWebTheme('default')">ลบวอลล์เปเปอร์ทั้งหมด (กลับค่าเริ่มต้น)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="settings-appearance" class="settings-subpage">
+          <button class="back-btn" onclick="openSettingSub('hub')" data-i18n="back_settings">← กลับเมนูตั้งค่า</button>
+          <div class="card">
+            <div class="card-head" data-i18n="lang_title">ภาษา / Language</div>
+            <div class="card-body">
+              <div class="pill-grid" style="grid-template-columns: 1fr 1fr;">
+                <button type="button" class="pill" id="btnLangTh" style="min-height:54px;" onclick="setAppLang('th')">ไทย (TH)</button>
+                <button type="button" class="pill" id="btnLangEn" style="min-height:54px;" onclick="setAppLang('en')">English (EN)</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head" data-i18n="mode_title">โหมดการแสดงผล (Appearance)</div>
+            <div class="card-body">
+              <div class="pill-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <button type="button" class="pill" id="btnModeLight" style="min-height:64px;" onclick="setDisplayMode('light')">☀️ <span data-i18n="mode_light">สว่าง</span></button>
+                <button type="button" class="pill" id="btnModeDark" style="min-height:64px;" onclick="setDisplayMode('dark')">🌙 <span data-i18n="mode_dark">มืด</span></button>
+                <button type="button" class="pill" id="btnModeAuto" style="min-height:64px;" onclick="setDisplayMode('auto')">⚙️ <span data-i18n="mode_auto">อัตโนมัติ</span></button>
+              </div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:10px;" data-i18n="mode_hint">โหมดอัตโนมัติจะสลับเป็นสีดำ/สีขาวตามการตั้งค่าของ iPhone, iPad หรือ Mac ของคุณ</div>
             </div>
           </div>
         </div>
@@ -943,7 +939,7 @@
     </div>
   </div>
 
-  <!-- Formal B&W A4 PDF Preview Modal (Multi-page A4 Scaled to Fit Mobile) -->
+  <!-- Formal B&W A4 PDF Preview Modal -->
   <div class="pdf-modal" id="pdfPreviewModal">
     <div class="pdf-modal-bar">
       <strong>ตัวอย่างรายงาน A4</strong>
@@ -1002,9 +998,98 @@
       customBgLandscape: "",
       cardBg: "#ffffff",
       cardText: "#1c1c1e",
+      lang: "th",
+      displayMode: "auto",
       scans: [],
       orderDb: {}
     };
+
+    // Language & Dark Mode Controller
+    const I18N = {
+      th: {
+        nav_overview: "ภาพรวม", nav_scan: "สแกนพัสดุ", nav_cancel: "ยกเลิกพัสดุ",
+        nav_pending: "รอกรอกข้อมูล", nav_import: "นำเข้าไฟล์ข้อมูล", nav_history: "ประวัติ & PDF", nav_settings: "ตั้งค่าระบบ",
+        bnav_overview: "ภาพรวม", bnav_scan: "สแกน", bnav_cancel: "ยกเลิก", bnav_pending: "รอกรอก", bnav_history: "ประวัติ", bnav_settings: "ตั้งค่า",
+        tile_lang_mode: "ภาษา & โหมดการแสดงผล", tile_lang_mode_desc: "ไทย / English และโหมดสว่าง / โหมดมืดสไตล์ iPhone",
+        back_settings: "← กลับเมนูตั้งค่า", lang_title: "ภาษา / Language", mode_title: "โหมดการแสดงผล (Appearance)",
+        mode_light: "สว่าง", mode_dark: "มืด", mode_auto: "อัตโนมัติ",
+        mode_hint: "โหมดอัตโนมัติจะสลับเป็นสีดำ/สีขาวตามการตั้งค่าของ iPhone, iPad หรือ Mac ของคุณ"
+      },
+      en: {
+        nav_overview: "Overview", nav_scan: "Scan Parcel", nav_cancel: "Cancel Parcel",
+        nav_pending: "Pending Info", nav_import: "Import Data", nav_history: "History & PDF", nav_settings: "Settings",
+        bnav_overview: "Home", bnav_scan: "Scan", bnav_cancel: "Cancel", bnav_pending: "Pending", bnav_history: "History", bnav_settings: "Settings",
+        tile_lang_mode: "Language & Appearance", tile_lang_mode_desc: "Thai / English & iOS-style Light / Dark Mode",
+        back_settings: "← Back to Settings", lang_title: "Language / ภาษา", mode_title: "Appearance",
+        mode_light: "Light", mode_dark: "Dark", mode_auto: "Auto",
+        mode_hint: "Auto mode follows your iPhone, iPad, or Mac system appearance."
+      }
+    };
+
+    const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+    function applyDisplayMode() {
+      const useDark = state.displayMode === "dark" || (state.displayMode === "auto" && darkMedia.matches);
+      document.body.classList.toggle("dark-mode", useDark);
+      const ml = document.getElementById("btnModeLight");
+      const md = document.getElementById("btnModeDark");
+      const ma = document.getElementById("btnModeAuto");
+      if (ml && md && ma) {
+        ml.classList.toggle("active", state.displayMode === "light");
+        md.classList.toggle("active", state.displayMode === "dark");
+        ma.classList.toggle("active", state.displayMode === "auto");
+      }
+    }
+    darkMedia.addEventListener("change", () => { if (state.displayMode === "auto") applyDisplayMode(); });
+
+    function applyLanguage() {
+      const dict = I18N[state.lang] || I18N.th;
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const navMap = {
+        overview: dict.nav_overview, scan: dict.nav_scan, cancel: dict.nav_cancel,
+        pending: dict.nav_pending, import: dict.nav_import, history: dict.nav_history, settings: dict.nav_settings
+      };
+      document.querySelectorAll(".sidebar .nav-item").forEach(btn => {
+        const span = btn.querySelector(".nav-item-left span");
+        if (span && navMap[btn.dataset.tab]) span.textContent = navMap[btn.dataset.tab];
+      });
+      const bnavMap = {
+        overview: dict.bnav_overview, scan: dict.bnav_scan, cancel: dict.bnav_cancel,
+        pending: dict.bnav_pending, history: dict.bnav_history, settings: dict.bnav_settings
+      };
+      document.querySelectorAll(".bottom-nav .bnav-item").forEach(btn => {
+        const span = btn.querySelector("span:not(.bnav-dot)");
+        if (span && bnavMap[btn.dataset.tab]) span.textContent = bnavMap[btn.dataset.tab];
+      });
+      const bt = document.getElementById("btnLangTh"), be = document.getElementById("btnLangEn");
+      if (bt && be) {
+        bt.classList.toggle("active", state.lang === "th");
+        be.classList.toggle("active", state.lang === "en");
+      }
+    }
+
+    window.setAppLang = async (lang) => {
+      state.lang = lang;
+      localStorage.setItem("dfn_lang", lang);
+      applyLanguage();
+      await setDoc(SETTINGS_DOC, { lang }, { merge: true });
+    };
+    window.setDisplayMode = async (mode) => {
+      state.displayMode = mode;
+      localStorage.setItem("dfn_display_mode", mode);
+      applyDisplayMode();
+      await setDoc(SETTINGS_DOC, { displayMode: mode }, { merge: true });
+    };
+
+    const savedLang = localStorage.getItem("dfn_lang");
+    const savedMode = localStorage.getItem("dfn_display_mode");
+    if (savedLang) state.lang = savedLang;
+    if (savedMode) state.displayMode = savedMode;
+    applyDisplayMode();
+    applyLanguage();
 
     document.getElementById("btnToggleSidebar").addEventListener("click", () => {
       document.body.classList.toggle("sidebar-closed");
@@ -1084,12 +1169,14 @@
       const dark = isDarkHex(bg);
       const fg = state.cardText || (dark ? "#ffffff" : "#1c1c1e");
 
-      root.style.setProperty("--card", bg);
-      root.style.setProperty("--card-head", dark ? "rgba(255,255,255,0.06)" : "#fcfcfd");
-      root.style.setProperty("--fg", fg);
-      root.style.setProperty("--muted", dark ? "rgba(255,255,255,0.72)" : "#6e6e73");
-      root.style.setProperty("--border", dark ? "rgba(255,255,255,0.18)" : "#e5e5ea");
-      root.style.setProperty("--soft", dark ? "rgba(255,255,255,0.12)" : "#f2f2f7");
+      if (!document.body.classList.contains("dark-mode") || bg !== "#ffffff") {
+        root.style.setProperty("--card", bg);
+        root.style.setProperty("--card-head", dark ? "rgba(255,255,255,0.06)" : "#fcfcfd");
+        root.style.setProperty("--fg", fg);
+        root.style.setProperty("--muted", dark ? "rgba(255,255,255,0.72)" : "#6e6e73");
+        root.style.setProperty("--border", dark ? "rgba(255,255,255,0.18)" : "#e5e5ea");
+        root.style.setProperty("--soft", dark ? "rgba(255,255,255,0.12)" : "#f2f2f7");
+      }
 
       const pEl = document.getElementById("cardColorPicker");
       const tEl = document.getElementById("textColorPicker");
@@ -1182,6 +1269,8 @@
         if (typeof d.customBgLandscape === "string") state.customBgLandscape = d.customBgLandscape;
         if (d.cardBg) state.cardBg = d.cardBg;
         if (d.cardText) state.cardText = d.cardText;
+        if (d.lang) { state.lang = d.lang; applyLanguage(); }
+        if (d.displayMode) { state.displayMode = d.displayMode; applyDisplayMode(); }
       }
       syncThemeToDOM();
       setSynced(true, "ออนไลน์"); renderAll();
@@ -1208,7 +1297,9 @@
         customBgPortrait: state.customBgPortrait,
         customBgLandscape: state.customBgLandscape,
         cardBg: state.cardBg,
-        cardText: state.cardText
+        cardText: state.cardText,
+        lang: state.lang,
+        displayMode: state.displayMode
       }, { merge: true });
     }
 
@@ -1278,8 +1369,6 @@
       if (c.logo) { logoEl.src = c.logo; logoEl.classList.add("show"); phEl.classList.add("hide"); prevEl.src = c.logo; prevEl.style.display = "block"; }
       else { logoEl.classList.remove("show"); phEl.classList.remove("hide"); prevEl.style.display = "none"; }
       document.getElementById("headerCompanyName").textContent = c.name || "ตั้งค่าชื่อบริษัทได้ในตั้งค่า";
-      document.getElementById("headerCompanyTax").textContent = `เลขประจำตัวผู้เสียภาษี: ${c.taxId || "-"}`;
-      document.getElementById("headerCompanyAddr").textContent = c.address || "ที่อยู่: -";
     }
 
     document.getElementById("logoFileInput").addEventListener("change", e => {
@@ -1633,12 +1722,12 @@
       const pages = box.querySelectorAll(".pdf-page-a4");
       if (!pages.length) return;
       const availW = Math.max(280, window.innerWidth - 28);
-      const a4PxW = 794; // ~210mm at 96dpi
+      const a4PxW = 794;
       const scale = availW < a4PxW ? (availW / a4PxW) : 1;
       pages.forEach(p => {
         p.style.transform = scale < 1 ? `scale(${scale})` : "none";
         if (scale < 1) {
-          const shrinkH = (1123 * (1 - scale)); // 297mm ≈ 1123px
+          const shrinkH = (1123 * (1 - scale));
           p.style.marginBottom = `-${shrinkH}px`;
         } else {
           p.style.marginBottom = "0px";
@@ -1649,7 +1738,7 @@
       if (document.getElementById("pdfPreviewModal").classList.contains("open")) scalePdfPagesToFit();
     });
 
-    // Formal B&W A4 PDF Preview Modal (Multi-page + Page Numbers + Round Borderless Logo)
+    // Formal B&W A4 PDF Preview Modal
     document.getElementById("btnPrintMonthlyPdf").addEventListener("click", () => {
       const m = pdfMonthEl.value || getMonthStr();
       const rows = state.scans.filter(s => (s.date || "").startsWith(m) && !s.canceled);
