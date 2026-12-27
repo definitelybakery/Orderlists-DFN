@@ -9,23 +9,29 @@
   <meta name="theme-color" content="#ffffff" />
   <title>SCAN PARCEL</title>
 
-  <!-- Home Screen Icon / Cover from Google Drive -->
+  <!-- รูปปกหน้าจอโฮม / Favicon (แยกจากโลโก้บริษัท) -->
   <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1i5lyz0-poECzwC54boXMKtTLGliERvY_&sz=w512" />
   <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1i5lyz0-poECzwC54boXMKtTLGliERvY_&sz=w192" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f4f5f7;
       --card: #ffffff;
-      --fg: #111111;
-      --muted: #666666;
-      --border: #e5e7eb;
-      --border-strong: #111111;
-      --soft: #f1f2f4;
-      --danger: #b91c1c;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --soft: #f1f5f9;
+      --accent: #111111;
+      --danger: #dc2626;
       --danger-bg: #fef2f2;
-      --header-h: 64px;
-      --sidebar-w: 240px;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --header-h: 66px;
+      --sidebar-w: 244px;
     }
 
     * {
@@ -36,16 +42,17 @@
     }
 
     html, body {
-      font-family: Arial, sans-serif;
+      font-family: "Inter", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--fg);
       font-size: 14px;
+      line-height: 1.5;
       height: 100%;
       overflow-x: hidden;
       touch-action: pan-x pan-y;
     }
 
-    /* Fixed Top Header (Never moves) */
+    /* Fixed Top Header */
     .topbar {
       position: fixed;
       top: 0;
@@ -53,7 +60,9 @@
       right: 0;
       height: var(--header-h);
       z-index: 100;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 0 18px;
       display: flex;
@@ -65,34 +74,51 @@
     .company-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
     }
     .company-logo {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       border: 1px solid var(--border);
       object-fit: cover;
       background: #fff;
       flex-shrink: 0;
+      display: none;
     }
+    .company-logo.show { display: block; }
+    .company-logo-ph {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px dashed #cbd5e1;
+      background: #f8fafc;
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .company-logo-ph.hide { display: none; }
+
     .company-meta { min-width: 0; }
     .company-name {
       font-size: 15px;
       font-weight: 700;
-      color: #111;
+      color: var(--fg);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .company-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 2px;
     }
 
     .topbar-right {
@@ -101,30 +127,54 @@
       gap: 8px;
       flex-shrink: 0;
     }
+    .sync-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #bbf7d0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .sync-pill.offline {
+      background: #fefce8;
+      color: #a16207;
+      border-color: #fde68a;
+    }
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
     .clock {
       font-size: 12px;
-      color: #333;
+      color: var(--fg);
       background: var(--soft);
       padding: 6px 10px;
       border-radius: 8px;
       font-variant-numeric: tabular-nums;
+      font-weight: 500;
     }
     .icon-btn {
       width: 36px;
       height: 36px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: #fff;
-      color: #111;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
     .icon-btn:hover { background: var(--soft); border-color: #111; }
-    .icon-btn svg { width: 18px; height: 18px; stroke: #111; fill: none; stroke-width: 2; }
+    .icon-btn svg { width: 17px; height: 17px; stroke: #111; fill: none; stroke-width: 2; }
 
-    /* Left Sidebar (Desktop / MacBook / iPad Landscape) */
+    /* Left Sidebar (Desktop) */
     .sidebar {
       position: fixed;
       top: var(--header-h);
@@ -133,54 +183,39 @@
       width: var(--sidebar-w);
       background: #ffffff;
       border-right: 1px solid var(--border);
-      padding: 14px 10px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
       z-index: 80;
-      overflow-y: auto;
     }
     .nav-item {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       padding: 10px 12px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: none;
       background: transparent;
-      color: #222;
+      color: #334155;
       font-size: 13.5px;
-      font-family: Arial, sans-serif;
+      font-weight: 500;
+      font-family: inherit;
       cursor: pointer;
       text-align: left;
+      transition: all 0.15s ease;
     }
-    .nav-item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .nav-item svg {
-      width: 18px;
-      height: 18px;
-      stroke: #111;
-      fill: none;
-      stroke-width: 2;
-      flex-shrink: 0;
-    }
-    .nav-item:hover { background: var(--soft); }
-    .nav-item.active {
-      background: #111;
-      color: #fff;
-      font-weight: 700;
-    }
+    .nav-item-left { display: flex; align-items: center; gap: 10px; }
+    .nav-item svg { width: 18px; height: 18px; stroke: #334155; fill: none; stroke-width: 2; flex-shrink: 0; }
+    .nav-item:hover { background: var(--soft); color: #111; }
+    .nav-item.active { background: #111; color: #fff; font-weight: 600; }
     .nav-item.active svg { stroke: #fff; }
     .badge {
       background: #111;
       color: #fff;
       border-radius: 999px;
-      padding: 2px 7px;
+      padding: 1px 7px;
       font-size: 11px;
       font-weight: 700;
       min-width: 22px;
@@ -188,29 +223,29 @@
     }
     .nav-item.active .badge { background: #fff; color: #111; }
 
-    /* Main Content Area */
+    /* Main Content */
     .main-content {
       margin-top: var(--header-h);
       margin-left: var(--sidebar-w);
-      padding: 20px;
+      padding: 22px;
       min-height: calc(100vh - var(--header-h));
     }
     .container { max-width: 1140px; margin: 0 auto; }
 
-    /* Floating Bottom Nav (Mobile Only) */
+    /* Floating Bottom Nav (Mobile) */
     .bottom-nav {
       display: none;
       position: fixed;
       left: 12px;
       right: 12px;
       bottom: max(12px, env(safe-area-inset-bottom));
-      height: 62px;
+      height: 64px;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid #d1d5db;
-      border-radius: 18px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #cbd5e1;
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
       z-index: 120;
       align-items: center;
       justify-content: space-around;
@@ -227,76 +262,104 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-family: Arial, sans-serif;
-      font-size: 10px;
-      color: #555;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #64748b;
       cursor: pointer;
     }
-    .bnav-item svg {
-      width: 20px;
-      height: 20px;
-      stroke: #444;
-      fill: none;
-      stroke-width: 2;
-    }
+    .bnav-item svg { width: 20px; height: 20px; stroke: #64748b; fill: none; stroke-width: 2; }
     .bnav-item.active { color: #111; font-weight: 700; }
     .bnav-item.active svg { stroke: #111; stroke-width: 2.3; }
     .bnav-dot {
       position: absolute;
       top: 7px;
-      right: calc(50% - 16px);
+      right: calc(50% - 17px);
       background: #111;
       color: #fff;
       font-size: 9px;
       font-weight: 700;
       border-radius: 999px;
-      padding: 1px 4px;
-      min-width: 15px;
+      padding: 1px 5px;
+      min-width: 16px;
       text-align: center;
       display: none;
     }
     .bnav-dot.show { display: inline-block; }
 
-    /* Panels & Cards */
+    /* Panels & Typography */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-    .page-title {
-      font-size: 19px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: #111;
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
+    .page-title { font-size: 20px; font-weight: 700; color: var(--fg); letter-spacing: -0.02em; }
+    .page-sub { font-size: 12.5px; color: var(--muted); }
 
+    /* Modern KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 16px;
     }
     .kpi-card {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
-    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .kpi-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kpi-icon svg { width: 15px; height: 15px; stroke: #111; fill: none; stroke-width: 2; }
     .kpi-val {
       font-size: 26px;
       font-weight: 700;
-      margin-top: 4px;
+      color: var(--fg);
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
     }
-    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .kpi-unit {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 
+    /* Cards & Grids */
     .card {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 16px;
       overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
     .card-head {
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
       background: #fcfcfd;
       font-weight: 700;
@@ -319,15 +382,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid #f0f0f0;
+      padding: 9px 0;
+      border-bottom: 1px solid #f1f5f9;
       font-size: 13px;
     }
     .stat-row:last-child { border-bottom: none; }
     .stat-bar-bg {
       flex: 1;
-      height: 6px;
-      background: #eceef1;
+      height: 8px;
+      background: #f1f5f9;
       border-radius: 999px;
       margin: 0 12px;
       overflow: hidden;
@@ -336,121 +399,106 @@
 
     /* Pills & Inputs */
     .row-group { margin-bottom: 14px; }
-    .row-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #444;
-      margin-bottom: 7px;
-      display: block;
-    }
+    .row-label { font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 7px; display: block; }
     .pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill {
       background: #fff;
       color: #111;
-      border: 1px solid #cfcfcf;
-      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
       padding: 8px 14px;
       font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
-      font-family: Arial, sans-serif;
+      font-family: inherit;
     }
-    .pill.active {
-      background: #111;
-      color: #fff;
-      border-color: #111;
-      font-weight: 700;
-    }
-    .pill-add { border-style: dashed; color: #555; }
+    .pill.active { background: #111; color: #fff; border-color: #111; font-weight: 600; }
 
     .scan-row { display: flex; gap: 10px; }
     .scan-input {
       flex: 1;
-      border: 1.5px solid #111;
-      border-radius: 8px;
-      padding: 11px 14px;
+      border: 2px solid #111;
+      border-radius: 10px;
+      padding: 12px 14px;
       font-size: 16px;
       font-weight: 700;
-      font-family: Arial, sans-serif;
+      font-family: inherit;
       outline: none;
     }
     .input {
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 13px;
-      font-family: Arial, sans-serif;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
       width: 100%;
       background: #fff;
-      color: #111;
+      color: var(--fg);
     }
     .input:focus { outline: none; border-color: #111; }
-    textarea.input { resize: vertical; min-height: 76px; }
+    textarea.input { resize: vertical; min-height: 80px; }
 
     .btn {
       background: #111;
       color: #fff;
       border: 1px solid #111;
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 9px 16px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      font-family: Arial, sans-serif;
+      font-family: inherit;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .btn-outline {
-      background: #fff;
-      color: #111;
-      border: 1px solid #d1d5db;
-      font-weight: 400;
-    }
-    .btn-sm { padding: 6px 11px; font-size: 12px; }
+    .btn:hover { background: #27272a; }
+    .btn-outline { background: #fff; color: #111; border: 1px solid #cbd5e1; }
+    .btn-outline:hover { background: var(--soft); border-color: #111; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
 
     .alert {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 13px;
       display: none;
       border: 1px solid var(--border);
     }
     .alert.show { display: block; }
-    .alert.ok { background: #f3f4f6; color: #111; }
-    .alert.dup { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; font-weight: 700; }
+    .alert.ok { background: var(--ok-bg); color: var(--ok); border-color: #bbf7d0; }
+    .alert.dup { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; font-weight: 600; }
 
-    /* Tables */
+    /* Table */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
-      background: #f4f5f7;
-      color: #111;
+      background: #f8fafc;
+      color: #334155;
       text-align: left;
       padding: 10px 12px;
       font-weight: 700;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
-    td {
-      border-bottom: 1px solid #f0f0f0;
-      padding: 10px 12px;
-      vertical-align: middle;
-    }
+    td { border-bottom: 1px solid #f1f5f9; padding: 10px 12px; vertical-align: middle; }
     .tag {
       display: inline-block;
       background: var(--soft);
       color: #111;
-      border-radius: 5px;
-      padding: 2px 7px;
+      border-radius: 6px;
+      padding: 2px 8px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
     }
     .tag-dark { background: #111; color: #fff; }
     .mono { font-variant-numeric: tabular-nums; }
     .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .empty { text-align: center; color: var(--muted); padding: 26px 10px; font-size: 13px; }
+    .empty { text-align: center; color: var(--muted); padding: 28px 10px; font-size: 13px; }
 
-    /* Settings Sub-Menu Hub */
+    /* Settings Hub */
     .settings-menu-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -459,20 +507,20 @@
     .settings-tile {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
       display: flex;
       align-items: center;
       gap: 14px;
       cursor: pointer;
       text-align: left;
-      font-family: Arial, sans-serif;
+      font-family: inherit;
     }
-    .settings-tile:hover { border-color: #111; background: #fafafa; }
+    .settings-tile:hover { border-color: #111; }
     .tile-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: var(--soft);
       display: flex;
       align-items: center;
@@ -480,9 +528,8 @@
       flex-shrink: 0;
     }
     .tile-icon svg { width: 20px; height: 20px; stroke: #111; fill: none; stroke-width: 2; }
-    .tile-title { font-size: 14px; font-weight: 700; color: #111; }
+    .tile-title { font-size: 14.5px; font-weight: 700; color: var(--fg); }
     .tile-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
     .settings-subpage { display: none; }
     .settings-subpage.active { display: block; }
     .back-btn {
@@ -491,47 +538,77 @@
       gap: 6px;
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 7px 12px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       margin-bottom: 12px;
-      font-family: Arial, sans-serif;
+      font-family: inherit;
     }
-    .back-btn:hover { border-color: #111; }
-
     .list-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 9px 12px;
-      margin-bottom: 6px;
-      font-size: 13px;
+      margin-bottom: 7px;
+      font-size: 13.5px;
     }
     .logo-preview {
-      width: 68px;
-      height: 68px;
-      border-radius: 10px;
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       object-fit: cover;
-      background: #fafafa;
+      background: #f8fafc;
     }
 
     /* Responsive Mobile */
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       .sidebar { display: none; }
       .bottom-nav { display: flex; }
-      .main-content {
-        margin-left: 0;
-        padding: 14px 12px 92px;
-      }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-content { margin-left: 0; padding: 14px 12px 96px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-card { padding: 13px; }
+      .kpi-val { font-size: 22px; }
       .overview-grid, .settings-menu-grid { grid-template-columns: 1fr; }
       .clock { display: none; }
       .scan-row { flex-direction: column; }
+      .sync-pill span.label { display: none; }
+    }
+
+    /* Print A4 Monthly PDF */
+    @media print {
+      body { background: #fff !important; }
+      .topbar, .sidebar, .bottom-nav, .no-print { display: none !important; }
+      .main-content { margin: 0 !important; padding: 0 !important; }
+      #printReportArea { display: block !important; }
+    }
+    #printReportArea {
+      display: none;
+      padding: 16px;
+      color: #111;
+    }
+    .pdf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #111;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .pdf-kpi {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pdf-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
     }
   </style>
 </head>
@@ -540,13 +617,18 @@
   <!-- Fixed Top Header -->
   <header class="topbar">
     <div class="company-bar">
-      <img id="headerLogo" class="company-logo" src="https://drive.google.com/thumbnail?id=1i5lyz0-poECzwC54boXMKtTLGliERvY_&sz=w256" alt="LOGO" />
+      <img id="headerLogo" class="company-logo" alt="LOGO" />
+      <div id="headerLogoPh" class="company-logo-ph">LOGO</div>
       <div class="company-meta">
         <div class="company-name" id="headerCompanyName">ระบบบันทึกสแกนพัสดุ</div>
         <div class="company-sub" id="headerCompanySub">ตั้งค่าข้อมูลบริษัทได้ที่เมนู ตั้งค่าระบบ</div>
       </div>
     </div>
     <div class="topbar-right">
+      <div class="sync-pill offline" id="syncPill">
+        <span class="sync-dot"></span>
+        <span class="label" id="syncText">กำลังเชื่อมต่อ...</span>
+      </div>
       <div class="clock" id="liveClock">--/--/---- | --:--:--</div>
       <button class="icon-btn" onclick="location.reload()" title="รีเฟรชหน้าเว็บ" aria-label="Refresh">
         <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
@@ -584,7 +666,7 @@
     <button class="nav-item" data-tab="history">
       <span class="nav-item-left">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <span>ประวัติ &amp; ค้นหา</span>
+        <span>ประวัติ &amp; PDF</span>
       </span>
     </button>
     <button class="nav-item" data-tab="settings">
@@ -596,33 +678,54 @@
   </aside>
 
   <!-- Main Content -->
-  <main class="main-content">
+  <main class="main-content no-print">
     <div class="container">
 
-      <!-- TAB: OVERVIEW -->
+      <!-- OVERVIEW -->
       <section class="tab-panel active" id="tab-overview">
-        <div class="page-title">ภาพรวมทั้งหมด</div>
+        <div class="page-header">
+          <div>
+            <div class="page-title">ภาพรวมทั้งหมด</div>
+            <div class="page-sub">อัปเดตข้อมูลเรียลไทม์จาก Firebase ทุกเครื่อง</div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-sm" onclick="switchTab('scan')">+ สแกนพัสดุ</button>
+            <button class="btn btn-sm btn-outline" onclick="switchTab('history')">สรุป PDF ประจำเดือน</button>
+          </div>
+        </div>
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">สแกนแล้ววันนี้</div>
-            <div class="kpi-val" id="ovTodayCount">0</div>
+            <div class="kpi-top">
+              <span class="kpi-label">สแกนแล้ววันนี้</span>
+              <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+            </div>
+            <div class="kpi-val"><span id="ovTodayCount">0</span><span class="kpi-unit">กล่อง</span></div>
             <div class="kpi-sub">ลำดับต่อเนื่องประจำวัน</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">ยอดรวมวันนี้</div>
-            <div class="kpi-val" id="ovTodaySales">฿0</div>
+            <div class="kpi-top">
+              <span class="kpi-label">ยอดรวมวันนี้</span>
+              <div class="kpi-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            </div>
+            <div class="kpi-val"><span id="ovTodaySales">0</span><span class="kpi-unit">บาท</span></div>
             <div class="kpi-sub">เฉพาะใบที่จับคู่/กรอกยอดแล้ว</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">รอกรอกข้อมูล</div>
-            <div class="kpi-val" id="ovPendingCount">0</div>
-            <div class="kpi-sub">ออเดอร์ที่ยังไม่มีรายละเอียด</div>
+            <div class="kpi-top">
+              <span class="kpi-label">ยอดส่งเดือนนี้</span>
+              <div class="kpi-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            </div>
+            <div class="kpi-val"><span id="ovMonthCount">0</span><span class="kpi-unit">ออเดอร์</span></div>
+            <div class="kpi-sub" id="ovMonthSalesSub">ยอดรวม 0 บาท</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">ฐานข้อมูลไฟล์ออเดอร์</div>
-            <div class="kpi-val" id="ovOrderDbCount">0</div>
-            <div class="kpi-sub">รายการพร้อมจับคู่เลขพัสดุ</div>
+            <div class="kpi-top">
+              <span class="kpi-label">รอกรอกข้อมูล</span>
+              <div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            </div>
+            <div class="kpi-val"><span id="ovPendingCount">0</span><span class="kpi-unit">รายการ</span></div>
+            <div class="kpi-sub">ออเดอร์ที่ยังไม่มีรายละเอียด</div>
           </div>
         </div>
 
@@ -640,17 +743,14 @@
         <div class="card" style="margin-top:16px;">
           <div class="card-head">
             <span>รายการสแกนล่าสุดวันนี้</span>
-            <div class="toolbar">
-              <button class="btn btn-sm" onclick="switchTab('scan')">ไปหน้าสแกนพัสดุ</button>
-              <button class="btn btn-sm btn-outline" onclick="switchTab('pending')">รอกรอกข้อมูล</button>
-            </div>
+            <button class="btn btn-sm btn-outline" onclick="switchTab('pending')">ไปหน้ารอกรอกข้อมูล</button>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th style="width:60px; text-align:center;">ลำดับ</th>
-                  <th style="width:90px;">เวลา</th>
+                  <th style="width:85px;">เวลา</th>
                   <th>เลขพัสดุ</th>
                   <th>ช่องทาง</th>
                   <th>ขนส่ง</th>
@@ -664,14 +764,15 @@
         </div>
       </section>
 
-      <!-- TAB: SCAN -->
+      <!-- SCAN -->
       <section class="tab-panel" id="tab-scan">
-        <div class="page-title">สแกนพัสดุ</div>
-
+        <div class="page-header">
+          <div class="page-title">สแกนพัสดุ</div>
+        </div>
         <div class="card">
           <div class="card-head">
             <span>แผงควบคุมการสแกน</span>
-            <span style="font-size:12px; font-weight:400; color:#666;">JTTH สลับเป็น J&amp;T อัตโนมัติ • TH ยึดตามปุ่มขนส่ง</span>
+            <span style="font-size:12px; font-weight:400; color:#64748b;">JTTH สลับเป็น J&amp;T อัตโนมัติ • TH ยึดตามปุ่มขนส่ง</span>
           </div>
           <div class="card-body">
             <div class="row-group">
@@ -702,7 +803,7 @@
             <table>
               <thead>
                 <tr>
-                  <th style="width:65px; text-align:center;">ลำดับ</th>
+                  <th style="width:60px; text-align:center;">ลำดับ</th>
                   <th style="width:85px;">เวลา</th>
                   <th>เลขพัสดุ</th>
                   <th>ช่องทาง</th>
@@ -718,14 +819,13 @@
         </div>
       </section>
 
-      <!-- TAB: PENDING -->
+      <!-- PENDING -->
       <section class="tab-panel" id="tab-pending">
-        <div class="page-title">รอกรอกข้อมูล</div>
+        <div class="page-header">
+          <div class="page-title">รอกรอกข้อมูล</div>
+          <select id="pendingChannelFilter" class="input" style="width:auto;"></select>
+        </div>
         <div class="card">
-          <div class="card-head">
-            <span>รายการที่ยังไม่ระบุยอดขายหรือรายละเอียด</span>
-            <select id="pendingChannelFilter" class="input" style="width:auto;"></select>
-          </div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -744,20 +844,21 @@
         </div>
       </section>
 
-      <!-- TAB: IMPORT -->
+      <!-- IMPORT -->
       <section class="tab-panel" id="tab-import">
-        <div class="page-title">นำเข้าไฟล์ออเดอร์</div>
+        <div class="page-header">
+          <div class="page-title">นำเข้าไฟล์ออเดอร์</div>
+        </div>
         <div class="card">
           <div class="card-head">อัปโหลดไฟล์ CSV เพื่อจับคู่ยอดขายอัตโนมัติ</div>
           <div class="card-body">
-            <p style="font-size:13px; color:#555; margin-bottom:12px; line-height:1.6;">
-              รูปแบบคอลัมน์ที่รองรับ: <strong>tracking_no, amount, detail, channel</strong><br />
+            <p style="font-size:13px; color:#64748b; margin-bottom:12px;">
+              รูปแบบคอลัมน์: <strong>tracking_no, amount, detail, channel</strong><br />
               ตัวอย่าง: <code>JTTH211550183563,250,คุกกี้บราวนี่ออริจินอล 5 ชิ้น x1,TikTok</code>
             </p>
             <div class="toolbar" style="margin-bottom:10px;">
               <input type="file" id="csvFileInput" accept=".csv,.txt" class="input" style="max-width:300px;" />
               <button class="btn" id="btnRematch">จับคู่ข้อมูลซ้ำ (Re-match)</button>
-              <button class="btn btn-outline" id="btnLoadDemoCsv">โหลดข้อมูลตัวอย่าง</button>
             </div>
             <div class="alert" id="importAlert"></div>
           </div>
@@ -784,9 +885,19 @@
         </div>
       </section>
 
-      <!-- TAB: HISTORY -->
+      <!-- HISTORY & MONTHLY PDF -->
       <section class="tab-panel" id="tab-history">
-        <div class="page-title">ประวัติ &amp; ค้นหาพัสดุ</div>
+        <div class="page-header">
+          <div>
+            <div class="page-title">ประวัติ &amp; สรุป PDF ประจำเดือน</div>
+            <div class="page-sub">เลือกเดือนเพื่อบันทึกเป็นรายงาน PDF สรุปจำนวนบ้านและออเดอร์</div>
+          </div>
+          <div class="toolbar">
+            <input type="month" id="pdfMonthInput" class="input" style="width:165px;" />
+            <button class="btn" id="btnPrintMonthlyPdf">บันทึก PDF ประจำเดือน</button>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-head">
             <span>ค้นหาและส่งออกหลักฐานการสแกน</span>
@@ -820,47 +931,37 @@
         </div>
       </section>
 
-      <!-- TAB: SETTINGS (HUB + SUBPAGES) -->
+      <!-- SETTINGS HUB -->
       <section class="tab-panel" id="tab-settings">
-        <div class="page-title">ตั้งค่าระบบ</div>
+        <div class="page-header">
+          <div class="page-title">ตั้งค่าระบบ</div>
+        </div>
 
-        <!-- Settings Hub Menu -->
         <div id="settings-hub" class="settings-subpage active">
           <div class="settings-menu-grid">
             <button class="settings-tile" onclick="openSettingSub('company')">
-              <div class="tile-icon">
-                <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
-              </div>
+              <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg></div>
               <div>
                 <div class="tile-title">แก้ไขข้อมูลบริษัท &amp; โลโก้</div>
-                <div class="tile-desc">ชื่อบริษัท เลขผู้เสียภาษี ที่อยู่ และรูปโลโก้</div>
+                <div class="tile-desc">ชื่อบริษัท เลขผู้เสียภาษี ที่อยู่ และรูปโลโก้ (ซิงก์ทุกเครื่อง)</div>
               </div>
             </button>
-
             <button class="settings-tile" onclick="openSettingSub('channels')">
-              <div class="tile-icon">
-                <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-              </div>
+              <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
               <div>
                 <div class="tile-title">จัดการช่องทางการขาย</div>
                 <div class="tile-desc">เพิ่ม หรือลบช่องทาง เช่น TikTok, Shopee, LineOA</div>
               </div>
             </button>
-
             <button class="settings-tile" onclick="openSettingSub('couriers')">
-              <div class="tile-icon">
-                <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-              </div>
+              <div class="tile-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
               <div>
                 <div class="tile-title">จัดการขนส่ง</div>
                 <div class="tile-desc">เพิ่ม หรือลบรายชื่อขนส่ง J&amp;T, Flash, SPX</div>
               </div>
             </button>
-
             <button class="settings-tile" onclick="openSettingSub('scan')">
-              <div class="tile-icon">
-                <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
-              </div>
+              <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/></svg></div>
               <div>
                 <div class="tile-title">ตั้งค่าสแกน &amp; สถานะเริ่มต้น</div>
                 <div class="tile-desc">เสียงแจ้งเตือนสแกนผ่าน/ซ้ำ และข้อความสถานะย่อ</div>
@@ -869,18 +970,17 @@
           </div>
         </div>
 
-        <!-- Subpage: Company -->
         <div id="settings-company" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
           <div class="card">
             <div class="card-head">แก้ไขข้อมูลบริษัท &amp; โลโก้</div>
             <div class="card-body">
               <div class="row-group">
-                <span class="row-label">โลโก้บริษัท (แสดงด้านบนทุกหน้า)</span>
+                <span class="row-label">โลโก้บริษัท (แยกจากรูปปกหน้าจอโฮม)</span>
                 <div class="toolbar">
-                  <img id="settingsLogoPreview" class="logo-preview" src="https://drive.google.com/thumbnail?id=1i5lyz0-poECzwC54boXMKtTLGliERvY_&sz=w256" alt="LOGO" />
+                  <img id="settingsLogoPreview" class="logo-preview" alt="LOGO" style="display:none;" />
                   <input type="file" id="logoFileInput" accept="image/*" class="input" style="max-width:250px;" />
-                  <button class="btn btn-outline btn-sm" id="btnResetLogo">ใช้รูปปกเดิม</button>
+                  <button class="btn btn-outline btn-sm" id="btnRemoveLogo">ลบโลโก้</button>
                 </div>
               </div>
               <div class="row-group">
@@ -901,7 +1001,6 @@
           </div>
         </div>
 
-        <!-- Subpage: Channels -->
         <div id="settings-channels" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
           <div class="card">
@@ -916,7 +1015,6 @@
           </div>
         </div>
 
-        <!-- Subpage: Couriers -->
         <div id="settings-couriers" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
           <div class="card">
@@ -931,7 +1029,6 @@
           </div>
         </div>
 
-        <!-- Subpage: Scan Settings -->
         <div id="settings-scan" class="settings-subpage">
           <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
           <div class="card">
@@ -955,6 +1052,9 @@
 
     </div>
   </main>
+
+  <!-- Printable A4 Report Area -->
+  <div id="printReportArea"></div>
 
   <!-- Floating Bottom Nav (Mobile) -->
   <nav class="bottom-nav">
@@ -981,12 +1081,32 @@
     </button>
   </nav>
 
-  <script>
-    const DEFAULT_COVER_URL = "https://drive.google.com/thumbnail?id=1i5lyz0-poECzwC54boXMKtTLGliERvY_&sz=w256";
-    const STORAGE_KEY = "dfns_parcel_scan_v3";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore, doc, setDoc, onSnapshot,
+      collection, updateDoc, deleteDoc, getDocs
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const DEFAULT_STATE = {
-      company: { name: "", taxId: "", address: "", logo: DEFAULT_COVER_URL },
+    const firebaseConfig = {
+      apiKey: "AIzaSyB0NUArDH1QwYUsTc0omDAtZ77Z1LGKP0o",
+      authDomain: "definitely-parcel.firebaseapp.com",
+      projectId: "definitely-parcel",
+      storageBucket: "definitely-parcel.firebasestorage.app",
+      messagingSenderId: "954489804574",
+      appId: "1:954489804574:web:674e210312d663b0b1db0f",
+      measurementId: "G-B7ELLR76B8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const SETTINGS_DOC = doc(db, "config", "main");
+    const ORDERDB_DOC = doc(db, "config", "orderDb");
+    const SCANS_COL = collection(db, "scans");
+
+    let state = {
+      company: { name: "", taxId: "", address: "", logo: "" },
       channels: ["TikTok", "Shopee", "LineOA", "Facebook", "IG", "ใบเคลม"],
       couriers: ["J&T Express", "Flash Express", "SPX (Shopee)"],
       selectedChannel: "TikTok",
@@ -997,37 +1117,66 @@
       orderDb: {}
     };
 
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(DEFAULT_STATE),
-          ...parsed,
-          company: { ...DEFAULT_STATE.company, ...(parsed.company || {}) }
-        };
-      } catch {
-        return structuredClone(DEFAULT_STATE);
-      }
+    const syncPill = document.getElementById("syncPill");
+    const syncText = document.getElementById("syncText");
+    function setSynced(ok, label) {
+      syncPill.classList.toggle("offline", !ok);
+      syncText.textContent = label;
     }
 
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    // Real-time Listeners
+    onSnapshot(SETTINGS_DOC, snap => {
+      if (snap.exists()) {
+        const d = snap.data();
+        state.company = { name: "", taxId: "", address: "", logo: "", ...(d.company || {}) };
+        if (Array.isArray(d.channels) && d.channels.length) state.channels = d.channels;
+        if (Array.isArray(d.couriers) && d.couriers.length) state.couriers = d.couriers;
+        if (d.defaultStatus) state.defaultStatus = d.defaultStatus;
+        if (typeof d.soundEnabled === "boolean") state.soundEnabled = d.soundEnabled;
+      }
+      setSynced(true, "ซิงก์ออนไลน์แล้ว");
+      renderAll();
+    }, () => setSynced(false, "เชื่อมต่อไม่ได้"));
+
+    onSnapshot(ORDERDB_DOC, snap => {
+      state.orderDb = snap.exists() ? (snap.data().map || {}) : {};
+      renderOrderDb();
+    });
+
+    onSnapshot(SCANS_COL, snap => {
+      const list = [];
+      snap.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
+      list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      state.scans = list;
+      setSynced(true, "ซิงก์ออนไลน์แล้ว");
+      renderAll();
+    }, () => setSynced(false, "เชื่อมต่อไม่ได้"));
+
+    async function saveConfig() {
+      await setDoc(SETTINGS_DOC, {
+        company: state.company,
+        channels: state.channels,
+        couriers: state.couriers,
+        defaultStatus: state.defaultStatus,
+        soundEnabled: state.soundEnabled
+      }, { merge: true });
+    }
+
     function getTodayStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
+    function getMonthStr() { return getTodayStr().slice(0, 7); }
     function getTimeStr() { return new Date().toLocaleTimeString("th-TH", { hour12: false }); }
+
+    document.getElementById("pdfMonthInput").value = getMonthStr();
 
     function updateClock() {
       const d = new Date();
       document.getElementById("liveClock").textContent =
         `${d.toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "numeric" })} | ${d.toLocaleTimeString("th-TH", { hour12: false })}`;
     }
-    setInterval(updateClock, 1000);
-    updateClock();
+    setInterval(updateClock, 1000); updateClock();
 
     function playBeep(type = "ok") {
       if (!state.soundEnabled) return;
@@ -1053,36 +1202,37 @@
     }
 
     // Navigation
-    function switchTab(target) {
-      document.querySelectorAll(".nav-item, .bnav-item").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === target);
-      });
-      document.querySelectorAll(".tab-panel").forEach(p => {
-        p.classList.toggle("active", p.id === `tab-${target}`);
-      });
-      if (target === "settings") openSettingSub("hub");
+    window.switchTab = target => {
+      document.querySelectorAll(".nav-item, .bnav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${target}`));
+      if (target === "settings") window.openSettingSub("hub");
       if (target === "scan") setTimeout(() => document.getElementById("barcodeInput").focus(), 60);
       window.scrollTo({ top: 0, behavior: "instant" });
       renderAll();
-    }
-    window.switchTab = switchTab;
+    };
+    document.querySelectorAll(".nav-item, .bnav-item").forEach(btn => btn.addEventListener("click", () => window.switchTab(btn.dataset.tab)));
 
-    document.querySelectorAll(".nav-item, .bnav-item").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    function openSettingSub(sub) {
+    window.openSettingSub = sub => {
       document.querySelectorAll(".settings-subpage").forEach(el => el.classList.remove("active"));
       document.getElementById(`settings-${sub}`).classList.add("active");
-    }
-    window.openSettingSub = openSettingSub;
+    };
 
-    // Company Header & Logo
+    // Company Header (Separated strictly from Home Screen cover)
     function renderCompanyHeader() {
       const c = state.company;
-      const logoSrc = c.logo || DEFAULT_COVER_URL;
-      document.getElementById("headerLogo").src = logoSrc;
-      document.getElementById("settingsLogoPreview").src = logoSrc;
+      const logoEl = document.getElementById("headerLogo");
+      const phEl = document.getElementById("headerLogoPh");
+      const prevEl = document.getElementById("settingsLogoPreview");
+
+      if (c.logo) {
+        logoEl.src = c.logo; logoEl.classList.add("show");
+        phEl.classList.add("hide");
+        prevEl.src = c.logo; prevEl.style.display = "block";
+      } else {
+        logoEl.classList.remove("show");
+        phEl.classList.remove("hide");
+        prevEl.style.display = "none";
+      }
       document.getElementById("headerCompanyName").textContent = c.name || "ระบบบันทึกสแกนพัสดุ";
       document.getElementById("headerCompanySub").textContent =
         (c.taxId || c.address)
@@ -1090,51 +1240,46 @@
           : "ตั้งค่าข้อมูลบริษัทได้ที่เมนู ตั้งค่าระบบ";
     }
 
+    // Compress uploaded logo so it fits nicely in Firestore
     document.getElementById("logoFileInput").addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => { state.company.logo = ev.target.result; saveState(); renderCompanyHeader(); };
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement("canvas");
+          const max = 240;
+          let w = img.width, h = img.height;
+          if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
+          else if (h > max) { w = Math.round(w * max / h); h = max; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          state.company.logo = canvas.toDataURL("image/jpeg", 0.85);
+          renderCompanyHeader();
+          await saveConfig();
+        };
+        img.src = ev.target.result;
+      };
       reader.readAsDataURL(file);
     });
-    document.getElementById("btnResetLogo").addEventListener("click", () => {
-      state.company.logo = DEFAULT_COVER_URL;
+
+    document.getElementById("btnRemoveLogo").addEventListener("click", async () => {
+      state.company.logo = "";
       document.getElementById("logoFileInput").value = "";
-      saveState(); renderCompanyHeader();
+      renderCompanyHeader();
+      await saveConfig();
     });
-    document.getElementById("btnSaveCompany").addEventListener("click", () => {
+
+    document.getElementById("btnSaveCompany").addEventListener("click", async () => {
       state.company.name = document.getElementById("companyNameInput").value.trim();
       state.company.taxId = document.getElementById("companyTaxInput").value.trim();
       state.company.address = document.getElementById("companyAddressInput").value.trim();
-      saveState(); renderCompanyHeader();
-      showAlert("companyAlert", "บันทึกข้อมูลบริษัทเรียบร้อยแล้วครับ", "ok");
+      await saveConfig();
+      showAlert("companyAlert", "บันทึกข้อมูลบริษัทลงฐานข้อมูลกลางแล้ว ซิงก์ทุกเครื่องทันทีครับ", "ok");
     });
 
-    // Pills
-    function renderPills() {
-      const chWrap = document.getElementById("channelPills");
-      chWrap.innerHTML = "";
-      state.channels.forEach(ch => {
-        const b = document.createElement("button");
-        b.className = "pill" + (state.selectedChannel === ch ? " active" : "");
-        b.textContent = ch;
-        b.onclick = () => { state.selectedChannel = ch; saveState(); renderPills(); document.getElementById("barcodeInput").focus(); };
-        chWrap.appendChild(b);
-      });
-
-      const coWrap = document.getElementById("courierPills");
-      coWrap.innerHTML = "";
-      state.couriers.forEach(co => {
-        const b = document.createElement("button");
-        b.className = "pill" + (state.selectedCourier === co ? " active" : "");
-        b.textContent = co;
-        b.onclick = () => { state.selectedCourier = co; saveState(); renderPills(); document.getElementById("barcodeInput").focus(); };
-        coWrap.appendChild(b);
-      });
-    }
-
-    // Scan
-    function handleScan() {
+    // Scan Logic
+    async function handleScan() {
       const input = document.getElementById("barcodeInput");
       const raw = input.value.trim().toUpperCase();
       input.value = ""; input.focus();
@@ -1158,7 +1303,6 @@
       const matched = state.orderDb[raw];
 
       const record = {
-        id: Date.now() + Math.random().toString(16).slice(2),
         seq: todayCount + 1,
         date: today,
         time: getTimeStr(),
@@ -1167,79 +1311,135 @@
         courier,
         status: state.defaultStatus,
         detail: matched?.detail || "",
-        amount: matched?.amount != null ? Number(matched.amount) : null
+        amount: matched?.amount != null ? Number(matched.amount) : null,
+        createdAt: Date.now()
       };
 
-      state.scans.unshift(record);
-      saveState(); playBeep("ok");
+      await setDoc(doc(SCANS_COL, raw), record);
+      playBeep("ok");
       showAlert("scanAlert", matched
-        ? `บันทึกลำดับที่ ${record.seq}: ${raw} — พบยอด ฿${record.amount}`
+        ? `บันทึกลำดับที่ ${record.seq}: ${raw} — พบยอด ${Number(record.amount).toLocaleString()} บาท`
         : `บันทึกลำดับที่ ${record.seq}: ${raw} — ส่งเข้า "รอกรอกข้อมูล"`, "ok");
-      renderAll();
     }
     document.getElementById("btnManualScan").addEventListener("click", handleScan);
     document.getElementById("barcodeInput").addEventListener("keydown", e => {
       if (e.key === "Enter") { e.preventDefault(); handleScan(); }
     });
 
-    window.savePendingRow = id => {
-      const item = state.scans.find(s => s.id === id);
-      if (!item) return;
-      item.detail = document.getElementById(`pd_${id}`).value.trim();
+    window.savePendingRow = async id => {
+      const detail = document.getElementById(`pd_${id}`).value.trim();
       const val = document.getElementById(`pa_${id}`).value;
-      item.amount = val === "" ? null : Number(val);
-      saveState(); renderAll();
+      const amount = val === "" ? null : Number(val);
+      await updateDoc(doc(SCANS_COL, id), { detail, amount });
     };
 
-    // CSV Import / Export
+    // CSV Import
     document.getElementById("csvFileInput").addEventListener("change", e => {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
+      reader.onload = async ev => {
+        const nextMap = { ...state.orderDb };
         let added = 0;
         ev.target.result.split(/\r?\n/).filter(l => l.trim()).forEach(line => {
           const cols = line.split(",").map(c => c.trim().replace(/^"|"$/g, ""));
           const tracking = (cols[0] || "").toUpperCase();
           if (!tracking || tracking === "TRACKING_NO" || tracking === "เลขพัสดุ") return;
-          state.orderDb[tracking] = {
+          nextMap[tracking] = {
             amount: cols[1] !== undefined && !isNaN(Number(cols[1])) ? Number(cols[1]) : null,
             detail: cols[2] || "",
             channel: cols[3] || ""
           };
           added++;
         });
-        saveState(); showAlert("importAlert", `นำเข้าไฟล์สำเร็จ ${added} รายการ`, "ok"); renderAll();
+        await setDoc(ORDERDB_DOC, { map: nextMap });
+        showAlert("importAlert", `นำเข้าไฟล์และซิงก์ทุกเครื่องสำเร็จ ${added} รายการ`, "ok");
       };
       reader.readAsText(file, "utf-8");
     });
 
-    document.getElementById("btnLoadDemoCsv").addEventListener("click", () => {
-      Object.assign(state.orderDb, {
-        "JTTH211550183563": { amount: 250, detail: "คุกกี้บราวนี่ออริจินอล 5 ชิ้น (x1)", channel: "TikTok" },
-        "TH240987654321": { amount: 320, detail: "บราวนี่คัพ (x2)", channel: "Shopee" }
-      });
-      saveState(); showAlert("importAlert", "โหลดข้อมูลตัวอย่างแล้ว", "ok"); renderAll();
-    });
-
-    document.getElementById("btnRematch").addEventListener("click", () => {
+    document.getElementById("btnRematch").addEventListener("click", async () => {
       let updated = 0;
-      state.scans.forEach(s => {
+      for (const s of state.scans) {
         const m = state.orderDb[s.tracking];
         if (m && (s.amount === null || !s.detail)) {
-          if (s.amount === null && m.amount !== null) s.amount = Number(m.amount);
-          if (!s.detail && m.detail) s.detail = m.detail;
-          if (m.channel) s.channel = m.channel;
+          await updateDoc(doc(SCANS_COL, s.id), {
+            amount: s.amount === null && m.amount !== null ? Number(m.amount) : s.amount,
+            detail: !s.detail && m.detail ? m.detail : s.detail,
+            channel: m.channel || s.channel
+          });
           updated++;
         }
-      });
-      saveState(); showAlert("importAlert", `จับคู่เติมยอดให้ ${updated} รายการ`, "ok"); renderAll();
+      }
+      showAlert("importAlert", `จับคู่เติมยอดให้ ${updated} รายการแล้ว`, "ok");
     });
 
-    document.getElementById("btnClearOrderDb").addEventListener("click", () => {
+    document.getElementById("btnClearOrderDb").addEventListener("click", async () => {
       if (!confirm("ยืนยันล้างฐานข้อมูลจับคู่?")) return;
-      state.orderDb = {}; saveState(); renderAll();
+      await setDoc(ORDERDB_DOC, { map: {} });
     });
 
+    // Monthly PDF Report
+    document.getElementById("btnPrintMonthlyPdf").addEventListener("click", () => {
+      const m = document.getElementById("pdfMonthInput").value || getMonthStr();
+      const rows = state.scans.filter(s => (s.date || "").startsWith(m));
+      const totalOrders = rows.length;
+      const totalSales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      const uniqueHouses = new Set(rows.map(r => (r.detail || r.tracking))).size;
+
+      const byCh = {}; rows.forEach(r => byCh[r.channel] = (byCh[r.channel] || 0) + 1);
+      const byCo = {}; rows.forEach(r => byCo[r.courier] = (byCo[r.courier] || 0) + 1);
+
+      const c = state.company;
+      document.getElementById("printReportArea").innerHTML = `
+        <div class="pdf-head">
+          <div>
+            <h2 style="margin-bottom:4px;">${c.name || "รายงานสรุปการส่งพัสดุประจำเดือน"}</h2>
+            <div style="font-size:12px; color:#555;">เลขประจำตัวผู้เสียภาษี: ${c.taxId || "-"} | ${c.address || "-"}</div>
+          </div>
+          <div style="text-align:right; font-size:12px;">
+            <strong>ประจำเดือน: ${m}</strong><br />
+            พิมพ์เมื่อ: ${new Date().toLocaleDateString("th-TH")}
+          </div>
+        </div>
+        <div class="pdf-kpi">
+          <div class="pdf-box"><div style="font-size:11px;color:#555;">จำนวนออเดอร์ทั้งหมด</div><div style="font-size:20px;font-weight:700;">${totalOrders.toLocaleString()} กล่อง</div></div>
+          <div class="pdf-box"><div style="font-size:11px;color:#555;">จำนวนบ้าน/รายการที่จัดส่ง</div><div style="font-size:20px;font-weight:700;">${uniqueHouses.toLocaleString()} บ้าน</div></div>
+          <div class="pdf-box"><div style="font-size:11px;color:#555;">ยอดขายรวม</div><div style="font-size:20px;font-weight:700;">${totalSales.toLocaleString()} บาท</div></div>
+        </div>
+        <div style="font-size:12px; margin-bottom:12px;">
+          <strong>แยกตามช่องทาง:</strong> ${Object.entries(byCh).map(([k,v]) => `${k} (${v})`).join(", ") || "-"} &nbsp;&nbsp;|&nbsp;&nbsp;
+          <strong>แยกตามขนส่ง:</strong> ${Object.entries(byCo).map(([k,v]) => `${k} (${v})`).join(", ") || "-"}
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:11px;">
+          <thead>
+            <tr>
+              <th style="border:1px solid #cbd5e1; padding:6px;">วันที่</th>
+              <th style="border:1px solid #cbd5e1; padding:6px;">เวลา</th>
+              <th style="border:1px solid #cbd5e1; padding:6px;">เลขพัสดุ</th>
+              <th style="border:1px solid #cbd5e1; padding:6px;">ช่องทาง</th>
+              <th style="border:1px solid #cbd5e1; padding:6px;">ขนส่ง</th>
+              <th style="border:1px solid #cbd5e1; padding:6px;">รายละเอียด</th>
+              <th style="border:1px solid #cbd5e1; padding:6px; text-align:right;">ยอดขาย</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:5px;">${r.date}</td>
+                <td style="border:1px solid #e2e8f0; padding:5px;">${r.time}</td>
+                <td style="border:1px solid #e2e8f0; padding:5px;">${r.tracking}</td>
+                <td style="border:1px solid #e2e8f0; padding:5px;">${r.channel}</td>
+                <td style="border:1px solid #e2e8f0; padding:5px;">${r.courier}</td>
+                <td style="border:1px solid #e2e8f0; padding:5px;">${r.detail || "-"}</td>
+                <td style="border:1px solid #e2e8f0; padding:5px; text-align:right;">${r.amount != null ? Number(r.amount).toLocaleString() : "-"}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+      window.print();
+    });
+
+    // CSV Export
     function exportCsv(rows, filename) {
       const lines = [["ลำดับ","วันที่","เวลา","เลขพัสดุ","ช่องทาง","ขนส่ง","สถานะ","รายละเอียด","ยอดขาย"].join(",")];
       rows.forEach(r => lines.push([r.seq,r.date,r.time,r.tracking,r.channel,r.courier,r.status,`"${(r.detail||"").replace(/"/g,'""')}"`,r.amount??""].join(",")));
@@ -1264,43 +1464,67 @@
     });
 
     // Settings Add/Remove
-    document.getElementById("btnAddChannel").addEventListener("click", () => {
+    document.getElementById("btnAddChannel").addEventListener("click", async () => {
       const v = document.getElementById("newChannelInput").value.trim();
-      if (v && !state.channels.includes(v)) { state.channels.push(v); document.getElementById("newChannelInput").value = ""; saveState(); renderAll(); }
+      if (v && !state.channels.includes(v)) { state.channels.push(v); document.getElementById("newChannelInput").value = ""; await saveConfig(); }
     });
-    document.getElementById("btnAddCourier").addEventListener("click", () => {
+    document.getElementById("btnAddCourier").addEventListener("click", async () => {
       const v = document.getElementById("newCourierInput").value.trim();
-      if (v && !state.couriers.includes(v)) { state.couriers.push(v); document.getElementById("newCourierInput").value = ""; saveState(); renderAll(); }
+      if (v && !state.couriers.includes(v)) { state.couriers.push(v); document.getElementById("newCourierInput").value = ""; await saveConfig(); }
     });
-    document.getElementById("btnSaveSettings").addEventListener("click", () => {
+    document.getElementById("btnSaveSettings").addEventListener("click", async () => {
       state.soundEnabled = document.getElementById("chkSound").checked;
       state.defaultStatus = document.getElementById("defaultStatusInput").value.trim() || "พร้อมส่ง (หน้าร้าน)";
-      saveState(); showAlert("scanSettingAlert", "บันทึกการตั้งค่าแล้วครับ", "ok");
+      await saveConfig();
+      showAlert("scanSettingAlert", "บันทึกการตั้งค่าแล้วครับ", "ok");
     });
-    window.removeChannel = ch => {
+    window.removeChannel = async ch => {
       if (state.channels.length <= 1) return;
       state.channels = state.channels.filter(x => x !== ch);
       if (state.selectedChannel === ch) state.selectedChannel = state.channels[0];
-      saveState(); renderAll();
+      await saveConfig();
     };
-    window.removeCourier = co => {
+    window.removeCourier = async co => {
       if (state.couriers.length <= 1) return;
       state.couriers = state.couriers.filter(x => x !== co);
       if (state.selectedCourier === co) state.selectedCourier = state.couriers[0];
-      saveState(); renderAll();
+      await saveConfig();
     };
 
     // Renderers
+    function renderPills() {
+      const chWrap = document.getElementById("channelPills"); chWrap.innerHTML = "";
+      state.channels.forEach(ch => {
+        const b = document.createElement("button");
+        b.className = "pill" + (state.selectedChannel === ch ? " active" : "");
+        b.textContent = ch;
+        b.onclick = () => { state.selectedChannel = ch; renderPills(); document.getElementById("barcodeInput").focus(); };
+        chWrap.appendChild(b);
+      });
+      const coWrap = document.getElementById("courierPills"); coWrap.innerHTML = "";
+      state.couriers.forEach(co => {
+        const b = document.createElement("button");
+        b.className = "pill" + (state.selectedCourier === co ? " active" : "");
+        b.textContent = co;
+        b.onclick = () => { state.selectedCourier = co; renderPills(); document.getElementById("barcodeInput").focus(); };
+        coWrap.appendChild(b);
+      });
+    }
+
     function renderOverview() {
       const today = getTodayStr();
+      const month = getMonthStr();
       const rows = state.scans.filter(s => s.date === today);
-      const sales = rows.reduce((sum, r) => sum + (r.amount || 0), 0);
+      const mRows = state.scans.filter(s => (s.date || "").startsWith(month));
+      const sales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      const mSales = mRows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
       const pending = state.scans.filter(s => s.amount === null || !s.detail).length;
 
-      document.getElementById("ovTodayCount").textContent = rows.length;
-      document.getElementById("ovTodaySales").textContent = "฿" + sales.toLocaleString();
-      document.getElementById("ovPendingCount").textContent = pending;
-      document.getElementById("ovOrderDbCount").textContent = Object.keys(state.orderDb).length;
+      document.getElementById("ovTodayCount").textContent = rows.length.toLocaleString();
+      document.getElementById("ovTodaySales").textContent = sales.toLocaleString();
+      document.getElementById("ovMonthCount").textContent = mRows.length.toLocaleString();
+      document.getElementById("ovMonthSalesSub").textContent = `ยอดรวม ${mSales.toLocaleString()} บาท`;
+      document.getElementById("ovPendingCount").textContent = pending.toLocaleString();
       document.getElementById("navPendingBadge").textContent = pending;
       const bdot = document.getElementById("bnavPendingBadge");
       bdot.textContent = pending; bdot.classList.toggle("show", pending > 0);
@@ -1318,7 +1542,7 @@
         : `<div class="empty" style="padding:12px;">ยังไม่มีข้อมูลสแกนวันนี้</div>`;
 
       document.getElementById("ovRecentBody").innerHTML = rows.length
-        ? rows.slice(0, 8).map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td style="text-align:right;" class="mono">${r.amount!==null?"฿"+r.amount.toLocaleString():"-"}</td></tr>`).join("")
+        ? rows.slice(0, 8).map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
         : `<tr><td colspan="7" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
     }
 
@@ -1326,16 +1550,16 @@
       const today = getTodayStr();
       const rows = state.scans.filter(s => s.date === today);
       document.getElementById("todayTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||'<span style="color:#888;">(รอกรอกข้อมูล)</span>'}</td><td style="text-align:right;" class="mono">${r.amount!==null?"฿"+r.amount.toLocaleString():"-"}</td></tr>`).join("")
+        ? rows.map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||'<span style="color:#94a3b8;">(รอกรอกข้อมูล)</span>'}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
         : `<tr><td colspan="8" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
     }
 
     function renderPending() {
       const f = document.getElementById("pendingChannelFilter"); const cur = f.value;
       f.innerHTML = `<option value="">ทุกช่องทาง</option>` + state.channels.map(c => `<option value="${c}">${c}</option>`).join(""); f.value = cur;
-      const rows = state.scans.filter(s => (s.amount === null || !s.detail) && (!cur || s.channel === cur));
+      const rows = state.scans.filter(s => (s.amount == null || !s.detail) && (!cur || s.channel === cur));
       document.getElementById("pendingTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td class="mono">${r.date}<br/><span style="color:#666;font-size:11px;">${r.time}</span></td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td><input type="text" class="input" id="pd_${r.id}" value="${r.detail||""}" placeholder="รายละเอียดสินค้า"/></td><td><input type="number" class="input" id="pa_${r.id}" value="${r.amount??""}" placeholder="0"/></td><td><button class="btn btn-sm" onclick="savePendingRow('${r.id}')">บันทึก</button></td></tr>`).join("")
+        ? rows.map(r => `<tr><td class="mono">${r.date}<br/><span style="color:#64748b;font-size:11px;">${r.time}</span></td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td><input type="text" class="input" id="pd_${r.id}" value="${r.detail||""}" placeholder="รายละเอียดสินค้า"/></td><td><input type="number" class="input" id="pa_${r.id}" value="${r.amount??""}" placeholder="0"/></td><td><button class="btn btn-sm" onclick="savePendingRow('${r.id}')">บันทึก</button></td></tr>`).join("")
         : `<tr><td colspan="6" class="empty">ไม่มีรายการค้างกรอกข้อมูล</td></tr>`;
     }
 
@@ -1345,7 +1569,7 @@
       document.getElementById("orderDbBody").innerHTML = keys.length
         ? keys.slice(0, 50).map(k => {
             const o = state.orderDb[k];
-            return `<tr><td class="mono"><strong>${k}</strong></td><td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td><td>${o.detail||"-"}</td><td style="text-align:right;" class="mono">${o.amount!==null?"฿"+Number(o.amount).toLocaleString():"-"}</td></tr>`;
+            return `<tr><td class="mono"><strong>${k}</strong></td><td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td><td>${o.detail||"-"}</td><td style="text-align:right;" class="mono">${o.amount!=null?Number(o.amount).toLocaleString()+" บาท":"-"}</td></tr>`;
           }).join("")
         : `<tr><td colspan="4" class="empty">ยังไม่มีข้อมูลไฟล์ออเดอร์ที่นำเข้า</td></tr>`;
     }
@@ -1355,7 +1579,7 @@
       sel.innerHTML = `<option value="">ทุกขนส่ง</option>` + state.couriers.map(c => `<option value="${c}">${c}</option>`).join(""); sel.value = cur;
       const rows = getFilteredHistory();
       document.getElementById("historyTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td class="mono">${r.seq}</td><td class="mono">${r.date} ${r.time}</td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!==null?"฿"+r.amount.toLocaleString():"-"}</td></tr>`).join("")
+        ? rows.map(r => `<tr><td class="mono">${r.seq}</td><td class="mono">${r.date} ${r.time}</td><td class="mono"><strong>${r.tracking}</strong></td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
         : `<tr><td colspan="8" class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</td></tr>`;
     }
 
