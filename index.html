@@ -222,6 +222,7 @@
       display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 16px rgba(0,0,0,0.14);
     }
     .cam-btn.ai { background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 100%); }
+    .cam-btn.cancel-cam { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
     .cam-btn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
 
     /* Inputs & Buttons */
@@ -229,7 +230,7 @@
     .scan-input { flex: 1; border: 2px solid #000; border-radius: 12px; padding: 12px 14px; font-size: 16px; font-weight: 700; font-family: inherit; outline: none; }
     .input {
       border: 1px solid #d1d1d6; border-radius: 10px; padding: 9px 12px; font-size: 13.5px;
-      font-family: inherit; width: 100%; max-width: 100%; background: #fff; color: var(--fg); min-width: 0; height: 40px;
+      font-family: inherit; width: 100%; max-width: 100%; background: #fff; color: var(--fg); min-width: 0; height: 42px;
     }
     textarea.input { height: auto; min-height: 78px; resize: vertical; }
     .input:focus { outline: none; border-color: #000; }
@@ -249,14 +250,49 @@
     .alert.ok { background: var(--ok-bg); color: #166534; border-color: #bbf7d0; }
     .alert.dup { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
 
-    /* Balanced Filter Grid */
+    /* Balanced Filter Grid (แก้เพี้ยนบน iPhone) */
     .filter-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      align-items: center;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: end;
     }
     .filter-grid .full { grid-column: 1 / -1; }
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .filter-field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .filter-field .input,
+    .filter-grid .input {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 42px;
+      width: 100%;
+      min-width: 0;
+      padding: 0 12px;
+      border: 1px solid #d1d1d6;
+      border-radius: 10px;
+      background-color: #fff;
+      font-size: 13.5px;
+      line-height: 42px;
+      color: var(--fg);
+      margin: 0;
+      box-sizing: border-box;
+    }
+    .filter-field select.input {
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 14px;
+      padding-right: 30px;
+    }
 
     /* Red Tracking Number */
     .tracking-red { color: var(--danger); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -466,6 +502,12 @@
         <div class="page-header">
           <div><div class="page-title">ยกเลิกพัสดุ</div><div class="page-sub">สแกนพัสดุที่ลูกค้ายกเลิกหรือตีกลับ เพื่อตัดออกจากยอดส่งจริง</div></div>
         </div>
+        <div class="mobile-cam-actions" style="grid-template-columns: 1fr;">
+          <button class="cam-btn cancel-cam" id="btnOpenCancelCam">
+            <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+            เปิดกล้องสแกนเพื่อยกเลิก
+          </button>
+        </div>
         <div class="card">
           <div class="card-head">สแกนพัสดุเพื่อยกเลิก</div>
           <div class="card-body">
@@ -562,10 +604,19 @@
           </div>
           <div class="card-body" style="border-bottom:1px solid var(--border);">
             <div class="filter-grid">
-              <input type="text" id="histSearch" class="input full" placeholder="ค้นหาเลขพัสดุ / รายละเอียด..." />
-              <input type="date" id="histDate" class="input" />
-              <select id="histCourier" class="input"></select>
-              <button class="btn btn-outline full" id="btnResetHistFilter">ล้างตัวกรอง</button>
+              <div class="filter-field full">
+                <label>ค้นหา</label>
+                <input type="text" id="histSearch" class="input" placeholder="ค้นหาเลขพัสดุ / รายละเอียด..." />
+              </div>
+              <div class="filter-field">
+                <label>วันที่สแกน</label>
+                <input type="date" id="histDate" class="input" />
+              </div>
+              <div class="filter-field">
+                <label>ขนส่ง</label>
+                <select id="histCourier" class="input"></select>
+              </div>
+              <button class="btn btn-outline full" id="btnResetHistFilter" style="height:40px;">ล้างตัวกรอง</button>
             </div>
           </div>
 
@@ -924,11 +975,13 @@
       const target = state.scans.find(s => s.tracking === raw);
       if (!target) {
         playBeep("dup");
+        showScanToast(false, raw, "ไม่พบในระบบ");
         showAlert("cancelAlert", `ไม่พบเลขพัสดุ ${raw} ในระบบที่สแกนไว้`, "dup");
         return;
       }
       if (target.canceled) {
         playBeep("dup");
+        showScanToast(false, raw, "ยกเลิกไปแล้ว");
         showAlert("cancelAlert", `พัสดุ ${raw} ถูกยกเลิกไปแล้วเมื่อ ${target.canceledAt}`, "dup");
         return;
       }
@@ -947,8 +1000,10 @@
     document.getElementById("btnConfirmCancel").addEventListener("click", handleCancelParcel);
     document.getElementById("cancelBarcodeInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); handleCancelParcel(); } });
 
-    // HD Camera Scanner (Filters strictly for CLM-, JTTH, SPXTH, TH codes)
+    // HD Camera Scanner (Supports both "scan" and "cancel" modes)
     let camStream = null, codeReader = null, lastCamCode = "", lastCamTime = 0;
+    let camPurpose = "scan";
+
     async function openCamera(mode) {
       unlockAudio();
       const modal = document.getElementById("camModal"), video = document.getElementById("camVideo");
@@ -956,7 +1011,7 @@
       const btnOcr = document.getElementById("btnCaptureOcr"), status = document.getElementById("camStatus");
       modal.classList.add("open");
       if (mode === "barcode") {
-        document.getElementById("camTitle").textContent = "สแกนบาร์โค้ดความเร็วสูง";
+        document.getElementById("camTitle").textContent = camPurpose === "cancel" ? "สแกนบาร์โค้ดเพื่อยกเลิก" : "สแกนบาร์โค้ดความเร็วสูง";
         frame.classList.remove("ocr-mode"); laser.style.display = "block"; btnOcr.style.display = "none";
         status.textContent = "เล็งบาร์โค้ด CLM / JTTH / TH / SPXTH";
       } else {
@@ -972,12 +1027,17 @@
           codeReader.decodeFromStream(camStream, video, (result) => {
             if (result) {
               const txt = result.getText().trim().toUpperCase();
-              if (!isValidTrackingCode(txt)) return; // Ignore stray numbers!
+              if (!isValidTrackingCode(txt)) return;
               const now = Date.now();
               if (txt === lastCamCode && now - lastCamTime < 1500) return;
               lastCamCode = txt; lastCamTime = now;
               status.textContent = `พบ: ${txt}`;
-              processScanCode(txt);
+              if (camPurpose === "cancel") {
+                document.getElementById("cancelBarcodeInput").value = txt;
+                handleCancelParcel();
+              } else {
+                processScanCode(txt);
+              }
             }
           });
         }
@@ -988,8 +1048,9 @@
       if (codeReader) { try { codeReader.reset(); } catch {} codeReader = null; }
       if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
     }
-    document.getElementById("btnOpenBarcodeCam").addEventListener("click", () => openCamera("barcode"));
-    document.getElementById("btnOpenOcrCam").addEventListener("click", () => openCamera("ocr"));
+    document.getElementById("btnOpenBarcodeCam").addEventListener("click", () => { camPurpose = "scan"; openCamera("barcode"); });
+    document.getElementById("btnOpenCancelCam").addEventListener("click", () => { camPurpose = "cancel"; openCamera("barcode"); });
+    document.getElementById("btnOpenOcrCam").addEventListener("click", () => { camPurpose = "scan"; openCamera("ocr"); });
     document.getElementById("btnCloseCam").addEventListener("click", closeCamera);
 
     document.getElementById("btnCaptureOcr").addEventListener("click", async () => {
@@ -1033,7 +1094,6 @@
             const orderDate = getCol(["Created Time", "Order Date", "Paid Time", "วันที่สั่งซื้อ"]);
             const prod = getCol(["Product Name", "Seller SKU", "detail", "ชื่อสินค้า"]);
             const qty = getCol(["Quantity", "Qty", "จำนวน"]) || "1";
-            // Use TikTok customer-facing Order Amount (NOT net payout after fees)
             const rawAmt = getCol(["Order Amount", "Total", "Subtotal After Discount", "amount", "ยอดขาย"]);
             const amount = rawAmt ? Number(rawAmt.replace(/[^0-9.-]/g, "")) : null;
 
