@@ -51,6 +51,21 @@
       touch-action: pan-x pan-y;
     }
 
+    /* Festival Themes */
+    body.theme-christmas {
+      background: linear-gradient(160deg, #fff1f2 0%, #fef2f2 45%, #f0fdf4 100%) !important;
+      background-attachment: fixed !important;
+    }
+    body.theme-newyear {
+      background: linear-gradient(160deg, #fefce8 0%, #fffbeb 50%, #f1f5f9 100%) !important;
+      background-attachment: fixed !important;
+    }
+    body.theme-custom {
+      background-size: cover !important;
+      background-position: center !important;
+      background-attachment: fixed !important;
+    }
+
     /* Fixed Top Header */
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -187,17 +202,17 @@
     .stat-bar-bg { flex: 1; height: 8px; background: #f2f2f7; border-radius: 999px; margin: 0 12px; overflow: hidden; }
     .stat-bar-fill { height: 100%; background: #000; border-radius: 999px; }
 
-    /* Compact Channel & Courier Colored Grid Pills with Logo Support */
+    /* Square Large Channel & Courier Cards */
     .row-group { margin-bottom: 11px; }
     .row-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: block; text-transform: uppercase; letter-spacing: 0.02em; }
-    .pill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .pill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
     .pill {
-      background: #fff; color: #1c1c1e; border: 1.5px solid #e5e5ea; border-radius: 11px;
-      padding: 7px 6px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
-      display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px;
-      transition: all 0.12s ease;
+      background: #fff; color: #1c1c1e; border: 1.5px solid #e5e5ea; border-radius: 14px;
+      padding: 10px 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 76px;
+      transition: all 0.14s ease;
     }
-    .pill-logo { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; flex-shrink: 0; background: #fff; }
+    .pill-logo { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; flex-shrink: 0; background: #fff; }
     .pill.active { background: #000; color: #fff; border-color: transparent; font-weight: 700; box-shadow: 0 3px 10px rgba(0,0,0,0.14); }
     .pill.active[data-color="tiktok"] { background: #000000; color: #fff; }
     .pill.active[data-color="shopee"] { background: #ee4d2d; color: #fff; }
@@ -291,7 +306,7 @@
     /* Settings Hub */
     .settings-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .settings-tile { background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 15px; display: flex; align-items: center; gap: 13px; cursor: pointer; text-align: left; font-family: inherit; }
-    .tile-icon { width: 42px; height: 42px; border-radius: 11px; background: var(--soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tile-icon { width: 42px; height: 42px; border-radius: 11px; background: var(--soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
     .tile-icon svg { width: 20px; height: 20px; stroke: #000; fill: none; stroke-width: 2; }
     .tile-title { font-size: 14px; font-weight: 700; }
     .tile-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -313,7 +328,7 @@
     .toast-text { font-size: 18px; font-weight: 700; }
     .toast-sub { font-size: 12.5px; color: #d1d1d6; font-variant-numeric: tabular-nums; }
 
-    /* Fixed Full-Screen Camera Modal with Quick Selector Bar */
+    /* Fixed Full-Screen Camera Modal with Icon-Only Quick Selector Bar */
     .cam-modal { display: none; position: fixed; inset: 0; z-index: 200; background: #000; color: #fff; flex-direction: column; }
     .cam-modal.open { display: flex; }
     .cam-top { padding: max(12px, env(safe-area-inset-top)) 14px 10px; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.8); z-index: 2; }
@@ -325,28 +340,44 @@
     @keyframes laserMove { from { top: 12%; } to { top: 88%; } }
 
     .cam-quick-selectors {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      padding: 10px 10px 6px;
-      background: linear-gradient(transparent, rgba(0,0,0,0.82));
-      display: flex; flex-direction: column; gap: 6px; z-index: 3;
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 8px 8px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.84));
+      display: flex; flex-direction: column; gap: 7px; z-index: 3;
     }
     .cam-chip-row {
-      display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px;
-      scrollbar-width: none;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 2px 6px;
     }
-    .cam-chip-row::-webkit-scrollbar { display: none; }
     .cam-chip {
-      background: rgba(255,255,255,0.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      color: #fff; border: 1.5px solid rgba(255,255,255,0.3); border-radius: 999px;
-      padding: 5px 10px; font-size: 11px; font-weight: 600; font-family: inherit;
-      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0; cursor: pointer;
+      width: 38px; height: 38px; padding: 0; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.45);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; overflow: hidden; font-size: 9px; font-weight: 700; color: #fff;
     }
-    .cam-chip img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; background: #fff; }
-    .cam-chip.active { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
+    .cam-chip img { width: 100%; height: 100%; object-fit: cover; background: #fff; }
+    .cam-chip.active { border-color: #30d158; box-shadow: 0 0 0 2px rgba(48, 209, 88, 0.6); transform: scale(1.1); }
 
     .cam-bottom { padding: 10px 14px max(18px, env(safe-area-inset-bottom)); background: #000; text-align: center; z-index: 2; }
     .cam-status { font-size: 12.5px; color: #e5e5ea; margin-bottom: 8px; }
+
+    /* B&W Formal A4 PDF Preview Modal */
+    .pdf-modal { display: none; position: fixed; inset: 0; z-index: 280; background: rgba(0, 0, 0, 0.72); flex-direction: column; }
+    .pdf-modal.open { display: flex; }
+    .pdf-modal-bar {
+      background: #111; color: #fff; padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .pdf-modal-scroll { flex: 1; overflow: auto; padding: 14px; display: flex; justify-content: center; -webkit-overflow-scrolling: touch; }
+    .pdf-sheet {
+      background: #fff; color: #000; width: 210mm; max-width: 100%; min-height: 297mm; padding: 14mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    }
+    .pdf-head-bw { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px; gap: 12px; }
+    .pdf-logo-bw { width: 52px; height: 52px; object-fit: cover; border: 1px solid #000; border-radius: 6px; flex-shrink: 0; }
+    .pdf-kpi-bw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .pdf-box-bw { border: 1px solid #000; padding: 8px 10px; text-align: center; }
+    .pdf-table-bw { width: 100%; border-collapse: collapse; font-size: 10.5px; color: #000; }
+    .pdf-table-bw th { background: #fff; color: #000; border: 1px solid #000; padding: 6px 5px; font-weight: 700; text-align: left; }
+    .pdf-table-bw td { border: 1px solid #444; padding: 5px; color: #000; vertical-align: top; }
 
     @media (max-width: 1024px) { .mobile-cam-actions { display: grid; } }
     @media (max-width: 860px) {
@@ -363,22 +394,11 @@
     @media print {
       @page { size: A4 portrait; margin: 12mm; }
       body { background: #fff !important; }
-      .topbar, .sidebar, .bottom-nav, .no-print, .cam-modal, .scan-toast, .modal-backdrop { display: none !important; }
-      .main-content { margin: 0 !important; padding: 0 !important; }
-      #printReportArea { display: block !important; }
+      .topbar, .sidebar, .bottom-nav, .no-print, .cam-modal, .scan-toast, .modal-backdrop, .pdf-modal-bar { display: none !important; }
+      .pdf-modal { position: static !important; display: block !important; background: #fff !important; }
+      .pdf-modal-scroll { padding: 0 !important; overflow: visible !important; }
+      .pdf-sheet { box-shadow: none !important; padding: 4mm !important; width: 100% !important; min-height: auto !important; }
     }
-    #printReportArea { display: none; padding: 4px; color: #0f172a; }
-    .pdf-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #1d4ed8; padding-bottom: 12px; margin-bottom: 16px; }
-    .pdf-brand-wrap { display: flex; align-items: center; gap: 12px; }
-    .pdf-logo { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 1px solid #cbd5e1; }
-    .pdf-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-    .pdf-box { border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 10px; padding: 10px 12px; }
-    .pdf-box-label { font-size: 11px; color: #1e40af; font-weight: 600; margin-bottom: 2px; }
-    .pdf-box-val { font-size: 18px; font-weight: 700; color: #0f172a; }
-    .pdf-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-    .pdf-table th { background: #1d4ed8; color: #fff; padding: 7px 6px; border: 1px solid #1d4ed8; text-align: left; }
-    .pdf-table td { padding: 6px; border: 1px solid #cbd5e1; vertical-align: top; }
-    .pdf-table tbody tr:nth-child(even) { background: #f8fafc; }
   </style>
 </head>
 <body>
@@ -466,7 +486,7 @@
         <div class="card" style="margin-top:14px;"><div class="card-head"><span>รายการสแกนล่าสุดวันนี้</span></div><div class="table-wrap"><table><thead><tr><th style="width:50px; text-align:center;">ลำดับ</th><th>เวลา</th><th>เลขพัสดุ</th><th>หมายเลขคำสั่งซื้อ</th><th>ช่องทาง</th><th>ขนส่ง</th><th>สถานะ</th><th style="text-align:right;">ยอดขาย</th></tr></thead><tbody id="ovRecentBody"></tbody></table></div></div>
       </section>
 
-      <!-- SCAN (Redesigned Compact & Clean) -->
+      <!-- SCAN -->
       <section class="tab-panel" id="tab-scan">
         <div class="page-header">
           <div class="page-title">สแกนพัสดุ</div>
@@ -580,7 +600,7 @@
       <!-- HISTORY & EDIT & DELETE & HIGHLIGHT PDF -->
       <section class="tab-panel" id="tab-history">
         <div class="page-header">
-          <div><div class="page-title">ประวัติ &amp; PDF</div><div class="page-sub">ค้นหา แก้ไข ลบข้อมูล หรือบันทึก PDF สรุปรายเดือน</div></div>
+          <div><div class="page-title">ประวัติ &amp; PDF</div><div class="page-sub">ค้นหา แก้ไข ลบข้อมูล หรือดู/บันทึก PDF สรุปรายเดือน (ขาว-ดำ A4)</div></div>
         </div>
 
         <div class="pdf-highlight-card">
@@ -591,7 +611,7 @@
           <div class="card-body">
             <div class="toolbar">
               <input type="month" id="pdfMonthInput" class="input" style="flex:1; min-width:160px; font-weight:700;" />
-              <button type="button" class="btn btn-blue" id="btnPrintMonthlyPdf">บันทึก PDF ประจำเดือน</button>
+              <button type="button" class="btn btn-blue" id="btnPrintMonthlyPdf">ดู / บันทึก PDF ประจำเดือน</button>
             </div>
           </div>
         </div>
@@ -657,6 +677,7 @@
             <button class="settings-tile" onclick="openSettingSub('channels')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div><div class="tile-title">ช่องทางขาย &amp; โลโก้</div><div class="tile-desc">อัปโหลดโลโก้ TikTok, Shopee, LINE, FB, IG</div></div></button>
             <button class="settings-tile" onclick="openSettingSub('couriers')"><div class="tile-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="tile-title">ขนส่ง &amp; โลโก้</div><div class="tile-desc">อัปโหลดโลโก้ J&amp;T, Flash, SPX Express</div></div></button>
             <button class="settings-tile" onclick="openSettingSub('scan')"><div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/></svg></div><div><div class="tile-title">ตั้งค่าสแกน &amp; สถานะเริ่มต้น</div><div class="tile-desc">เสียงแจ้งเตือนสแกนผ่าน/ซ้ำ และสถานะย่อ</div></div></button>
+            <button class="settings-tile" onclick="openSettingSub('theme')"><div class="tile-icon">🎨</div><div><div class="tile-title">ธีม &amp; พื้นหลังเทศกาล</div><div class="tile-desc">เลือกธีมคริสต์มาส ปีใหม่ หรืออัปโหลดรูปพื้นหลังเอง</div></div></button>
           </div>
         </div>
 
@@ -695,6 +716,25 @@
             <button class="btn" id="btnSaveSettings">บันทึกการตั้งค่า</button><div class="alert" id="scanSettingAlert"></div>
           </div></div>
         </div>
+
+        <div id="settings-theme" class="settings-subpage">
+          <button class="back-btn" onclick="openSettingSub('hub')">← กลับเมนูตั้งค่า</button>
+          <div class="card">
+            <div class="card-head">เลือกธีมพื้นหลังเว็บ</div>
+            <div class="card-body">
+              <div class="pill-grid" style="margin-bottom:14px;">
+                <button type="button" class="pill" style="min-height:52px;" onclick="applyWebTheme('default')">ปกติ (คลีน)</button>
+                <button type="button" class="pill" style="min-height:52px;" onclick="applyWebTheme('christmas')">คริสต์มาส</button>
+                <button type="button" class="pill" style="min-height:52px;" onclick="applyWebTheme('newyear')">ปีใหม่</button>
+              </div>
+              <div class="row-group">
+                <span class="row-label">หรืออัปโหลดรูปพื้นหลังเอง</span>
+                <input type="file" accept="image/*" class="input" style="padding:8px;" onchange="uploadCustomBg(this)" />
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="applyWebTheme('default')">ลบพื้นหลัง (กลับค่าเริ่มต้น)</button>
+            </div>
+          </div>
+        </div>
       </section>
 
     </div>
@@ -719,7 +759,7 @@
     </div>
   </div>
 
-  <!-- Full-Screen Camera Modal with Live Channel & Courier Quick Picker -->
+  <!-- Full-Screen Camera Modal with Icon-Only Quick Picker -->
   <div class="cam-modal" id="camModal">
     <div class="cam-top">
       <strong id="camTitle">สแกนบาร์โค้ด</strong>
@@ -728,7 +768,6 @@
     <div class="cam-stage">
       <video id="camVideo" class="cam-video" playsinline autoplay muted></video>
       <div id="camFrame" class="cam-frame"><div class="scan-laser" id="camLaser"></div></div>
-      <!-- Quick Selector Bar inside Camera -->
       <div class="cam-quick-selectors" id="camQuickBar">
         <div class="cam-chip-row" id="camChannelChips"></div>
         <div class="cam-chip-row" id="camCourierChips"></div>
@@ -740,7 +779,19 @@
     </div>
   </div>
 
-  <div id="printReportArea"></div>
+  <!-- Formal B&W A4 PDF Preview Modal -->
+  <div class="pdf-modal" id="pdfPreviewModal">
+    <div class="pdf-modal-bar">
+      <strong>ตัวอย่างรายงาน A4 (ขาว-ดำ)</strong>
+      <div class="toolbar">
+        <button type="button" class="btn btn-sm btn-outline" style="background:#fff;color:#000;" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="document.getElementById('pdfPreviewModal').classList.remove('open')">ปิด</button>
+      </div>
+    </div>
+    <div class="pdf-modal-scroll">
+      <div class="pdf-sheet" id="pdfSheetContent"></div>
+    </div>
+  </div>
 
   <!-- Floating Bottom Nav (Mobile) -->
   <nav class="bottom-nav">
@@ -782,6 +833,8 @@
       selectedCourier: "J&T Express",
       defaultStatus: "พร้อมส่ง (หน้าร้าน)",
       soundEnabled: true,
+      theme: "default",
+      customBg: "",
       scans: [],
       orderDb: {}
     };
@@ -847,6 +900,49 @@
       document.getElementById("syncText").textContent = label;
     }
 
+    function syncThemeToDOM() {
+      document.body.classList.remove("theme-christmas", "theme-newyear", "theme-custom");
+      document.body.style.backgroundImage = "";
+      if (state.theme === "christmas") {
+        document.body.classList.add("theme-christmas");
+      } else if (state.theme === "newyear") {
+        document.body.classList.add("theme-newyear");
+      } else if (state.theme === "custom" && state.customBg) {
+        document.body.classList.add("theme-custom");
+        document.body.style.backgroundImage = `url('${state.customBg}')`;
+      }
+    }
+
+    window.applyWebTheme = async (theme) => {
+      state.theme = theme;
+      state.customBg = "";
+      syncThemeToDOM();
+      await saveConfig();
+    };
+
+    window.uploadCustomBg = (inputEl) => {
+      const file = inputEl.files && inputEl.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement("canvas");
+          const max = 900;
+          let w = img.width, h = img.height;
+          if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
+          else if (h > max) { w = Math.round(w * max / h); h = max; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          state.theme = "custom";
+          state.customBg = canvas.toDataURL("image/jpeg", 0.72);
+          syncThemeToDOM();
+          await saveConfig();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
     onSnapshot(SETTINGS_DOC, snap => {
       if (snap.exists()) {
         const d = snap.data();
@@ -857,7 +953,10 @@
         if (d.courierLogos) state.courierLogos = d.courierLogos;
         if (d.defaultStatus) state.defaultStatus = d.defaultStatus;
         if (typeof d.soundEnabled === "boolean") state.soundEnabled = d.soundEnabled;
+        if (d.theme) state.theme = d.theme;
+        if (typeof d.customBg === "string") state.customBg = d.customBg;
       }
+      syncThemeToDOM();
       setSynced(true, "ออนไลน์"); renderAll();
     }, () => setSynced(false, "ออฟไลน์"));
 
@@ -877,11 +976,12 @@
         channelLogos: state.channelLogos,
         courierLogos: state.courierLogos,
         defaultStatus: state.defaultStatus,
-        soundEnabled: state.soundEnabled
+        soundEnabled: state.soundEnabled,
+        theme: state.theme,
+        customBg: state.customBg
       }, { merge: true });
     }
 
-    // Upload Logo helper (for Channels & Couriers)
     window.uploadBrandLogo = (kind, name, inputEl) => {
       const file = inputEl.files && inputEl.files[0];
       if (!file) return;
@@ -1069,26 +1169,26 @@
     document.getElementById("btnConfirmCancel").addEventListener("click", handleCancelParcel);
     document.getElementById("cancelBarcodeInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); handleCancelParcel(); } });
 
-    // Render Camera Quick Chips
+    // Camera Quick Chips: Icon-only circles (No overflow!)
     function renderCamQuickChips() {
       const chRow = document.getElementById("camChannelChips");
       const coRow = document.getElementById("camCourierChips");
       if (!chRow || !coRow) return;
       chRow.innerHTML = state.channels.map(ch => {
         const logo = state.channelLogos[ch];
-        const imgHtml = logo ? `<img src="${logo}" alt="" />` : "";
-        return `<button type="button" class="cam-chip ${state.selectedChannel === ch ? "active" : ""}" onclick="selectCamChannel('${ch}')">${imgHtml}<span>${ch}</span></button>`;
+        const inner = logo ? `<img src="${logo}" alt="${ch}" />` : ch.slice(0, 2);
+        return `<button type="button" class="cam-chip ${state.selectedChannel === ch ? "active" : ""}" title="${ch}" onclick="selectCamChannel('${ch}')">${inner}</button>`;
       }).join("");
       coRow.innerHTML = state.couriers.map(co => {
         const logo = state.courierLogos[co];
-        const imgHtml = logo ? `<img src="${logo}" alt="" />` : "";
-        return `<button type="button" class="cam-chip ${state.selectedCourier === co ? "active" : ""}" onclick="selectCamCourier('${co}')">${imgHtml}<span>${co}</span></button>`;
+        const inner = logo ? `<img src="${logo}" alt="${co}" />` : co.slice(0, 2);
+        return `<button type="button" class="cam-chip ${state.selectedCourier === co ? "active" : ""}" title="${co}" onclick="selectCamCourier('${co}')">${inner}</button>`;
       }).join("");
     }
     window.selectCamChannel = ch => { state.selectedChannel = ch; renderPills(); renderCamQuickChips(); };
     window.selectCamCourier = co => { state.selectedCourier = co; renderPills(); renderCamQuickChips(); };
 
-    // Full-Screen Camera Scanner (Fixed aspect ratio on iPhone)
+    // Full-Screen Camera Scanner
     let camStream = null, codeReader = null, lastCamCode = "", lastCamTime = 0;
     let camPurpose = "scan";
 
@@ -1299,46 +1399,47 @@
       await updateDoc(doc(SCANS_COL, id), { detail, amount: val === "" ? null : Number(val) });
     };
 
-    // PDF Monthly Print
+    // Formal B&W A4 PDF Preview Modal (Works on iPhone, iPad, Mac)
     document.getElementById("btnPrintMonthlyPdf").addEventListener("click", () => {
       const m = pdfMonthEl.value || getMonthStr();
       const rows = state.scans.filter(s => (s.date || "").startsWith(m) && !s.canceled);
       const totalSales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
       const uniqueHouses = new Set(rows.map(r => (r.detail || r.tracking))).size;
       const c = state.company;
-      const logoHtml = c.logo ? `<img src="${c.logo}" class="pdf-logo" />` : "";
-      document.getElementById("printReportArea").innerHTML = `
-        <div class="pdf-head">
-          <div class="pdf-brand-wrap">
+      const logoHtml = c.logo ? `<img src="${c.logo}" class="pdf-logo-bw" />` : "";
+      document.getElementById("pdfSheetContent").innerHTML = `
+        <div class="pdf-head-bw">
+          <div style="display:flex;align-items:flex-start;gap:12px;">
             ${logoHtml}
             <div>
-              <div style="font-size:11px;font-weight:700;color:#1d4ed8;">Order Lists by DFN’s</div>
-              <h2 style="font-size:18px;margin:2px 0;">${c.name || "รายงานสรุปประจำเดือน"}</h2>
-              <div style="font-size:11px;color:#475569;">เลขผู้เสียภาษี: ${c.taxId || "-"} | ${c.address || "-"}</div>
+              <div style="font-size:11px;font-weight:700;">Order Lists by DFN’s</div>
+              <h2 style="font-size:17px;margin:2px 0;color:#000;">${c.name || "บริษัท เดฟินิลี่ จำกัด"}</h2>
+              <div style="font-size:10.5px;color:#000;">เลขประจำตัวผู้เสียภาษี: ${c.taxId || "-"}</div>
+              <div style="font-size:10.5px;color:#000;">ที่อยู่: ${c.address || "-"}</div>
             </div>
           </div>
-          <div style="text-align:right;font-size:12px;">
-            <div style="font-size:11px;color:#64748b;">ประจำเดือน</div>
-            <strong style="font-size:14px;color:#1d4ed8;">${document.getElementById("pdfMonthDisplay").textContent}</strong>
+          <div style="text-align:right;font-size:11px;color:#000;">
+            <div style="font-weight:700;">รายงานสรุปการส่งพัสดุประจำเดือน</div>
+            <div style="font-size:14px;font-weight:700;margin-top:2px;">${document.getElementById("pdfMonthDisplay").textContent}</div>
           </div>
         </div>
-        <div class="pdf-kpi">
-          <div class="pdf-box"><div class="pdf-box-label">ออเดอร์ที่จัดส่งทั้งหมด</div><div class="pdf-box-val">${rows.length.toLocaleString()} กล่อง</div></div>
-          <div class="pdf-box"><div class="pdf-box-label">จำนวนบ้าน / รายการ</div><div class="pdf-box-val">${uniqueHouses.toLocaleString()} บ้าน</div></div>
-          <div class="pdf-box"><div class="pdf-box-label">ยอดขายรวม</div><div class="pdf-box-val">${totalSales.toLocaleString()} บาท</div></div>
+        <div class="pdf-kpi-bw">
+          <div class="pdf-box-bw"><div style="font-size:10.5px;">ออเดอร์ที่จัดส่งทั้งหมด</div><strong style="font-size:16px;">${rows.length.toLocaleString()} กล่อง</strong></div>
+          <div class="pdf-box-bw"><div style="font-size:10.5px;">จำนวนบ้าน / รายการ</div><strong style="font-size:16px;">${uniqueHouses.toLocaleString()} บ้าน</strong></div>
+          <div class="pdf-box-bw"><div style="font-size:10.5px;">ยอดขายรวม</div><strong style="font-size:16px;">${totalSales.toLocaleString()} บาท</strong></div>
         </div>
-        <table class="pdf-table">
+        <table class="pdf-table-bw">
           <thead>
             <tr>
-              <th style="width:36px;text-align:center;">ลำดับ</th>
-              <th style="width:68px;">วันที่</th>
+              <th style="width:34px;text-align:center;">ลำดับ</th>
+              <th style="width:66px;">วันที่</th>
               <th style="width:52px;">เวลา</th>
-              <th style="width:110px;">เลขพัสดุ</th>
-              <th style="width:115px;">หมายเลขคำสั่งซื้อ</th>
-              <th style="width:58px;">ช่องทาง</th>
-              <th style="width:72px;">ขนส่ง</th>
+              <th style="width:105px;">เลขพัสดุ</th>
+              <th style="width:108px;">หมายเลขคำสั่งซื้อ</th>
+              <th style="width:56px;">ช่องทาง</th>
+              <th style="width:68px;">ขนส่ง</th>
               <th>รายละเอียดออเดอร์</th>
-              <th style="width:68px;text-align:right;">ยอดขาย</th>
+              <th style="width:64px;text-align:right;">ยอดขาย</th>
             </tr>
           </thead>
           <tbody>
@@ -1347,16 +1448,16 @@
                 <td style="text-align:center;">${i + 1}</td>
                 <td>${r.date}</td>
                 <td>${r.time}</td>
-                <td style="color:#dc2626;font-weight:700;">${r.tracking}</td>
-                <td style="color:#15803d;font-weight:700;">${r.orderId || "-"}</td>
+                <td style="font-weight:700;">${r.tracking}</td>
+                <td>${r.orderId || "-"}</td>
                 <td>${r.channel}</td>
                 <td>${r.courier}</td>
                 <td>${r.detail || "-"}</td>
-                <td style="text-align:right;font-weight:600;">${r.amount != null ? Number(r.amount).toLocaleString() : "-"}</td>
-              </tr>`).join("") : `<tr><td colspan="9" style="text-align:center;padding:18px;color:#64748b;">ไม่มีรายการในเดือนนี้</td></tr>`}
+                <td style="text-align:right;">${r.amount != null ? Number(r.amount).toLocaleString() : "-"}</td>
+              </tr>`).join("") : `<tr><td colspan="9" style="text-align:center;padding:18px;">ไม่มีรายการในเดือนนี้</td></tr>`}
           </tbody>
         </table>`;
-      window.print();
+      document.getElementById("pdfPreviewModal").classList.add("open");
     });
 
     function exportCsv(rows, filename) {
