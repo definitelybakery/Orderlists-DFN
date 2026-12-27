@@ -118,25 +118,15 @@
     }
     .icon-btn svg { width: 16px; height: 16px; stroke: var(--fg); fill: none; stroke-width: 2; }
 
-    /* Left Sidebar (Seamless up to top header + Collapsible) */
+    /* Left Sidebar (Desktop - Seamless up to top + Collapsible) */
     .sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: var(--sidebar-w);
-      background: var(--card);
-      border-right: 1px solid var(--border);
+      position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
+      background: var(--card); border-right: 1px solid var(--border);
       padding: calc(env(safe-area-inset-top, 0px) + 112px) 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      z-index: 80;
+      display: flex; flex-direction: column; gap: 4px; z-index: 80;
       transition: transform 0.22s ease;
     }
-    body.sidebar-closed .sidebar {
-      transform: translateX(-100%);
-    }
+    body.sidebar-closed .sidebar { transform: translateX(-100%); }
     .nav-item {
       width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
       border-radius: 10px; border: none; background: transparent; color: var(--fg); font-size: 13.5px; font-weight: 500;
@@ -159,9 +149,7 @@
       min-height: calc(100vh - var(--header-h));
       transition: margin-left 0.22s ease;
     }
-    body.sidebar-closed .main-content {
-      margin-left: 0;
-    }
+    body.sidebar-closed .main-content { margin-left: 0; }
     .container { max-width: 1140px; margin: 0 auto; }
 
     @media (min-width: 1025px) {
@@ -208,7 +196,7 @@
     .kpi-unit { font-size: 12px; font-weight: 600; color: var(--muted); }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* Clean White Monthly PDF Card (No Blue Fill) */
+    /* Clean White Monthly PDF Card */
     .pdf-clean-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -216,6 +204,19 @@
       margin-bottom: 14px;
       padding: 16px;
       color: var(--fg);
+    }
+    .pdf-clean-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pdf-clean-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .btn-blue { background: var(--brand-blue) !important; color: #fff !important; border-color: var(--brand-blue) !important; }
 
@@ -226,17 +227,8 @@
       gap: 14px;
       align-items: end;
     }
-    .filter-clean-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-    .filter-clean-field label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .filter-clean-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .filter-clean-field label { font-size: 11px; font-weight: 600; color: var(--muted); }
     .input-clean {
       border: none;
       border-bottom: 1.5px solid var(--border);
@@ -249,10 +241,7 @@
       color: var(--fg);
       height: 38px;
     }
-    .input-clean:focus {
-      outline: none;
-      border-bottom-color: var(--fg);
-    }
+    .input-clean:focus { outline: none; border-bottom-color: var(--fg); }
 
     /* Monthly Bar Chart */
     .chart-scroll { overflow-x: auto; padding-bottom: 4px; }
@@ -278,32 +267,12 @@
     .stat-bar-fill { height: 100%; background: var(--fg); border-radius: 999px; }
 
     /* Import Page Redesign */
-    .import-action-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
+    .import-action-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
     .import-action-row:last-child { border-bottom: none; padding-bottom: 0; }
     .import-action-desc { flex: 1; min-width: 220px; }
     .import-action-title { font-weight: 700; font-size: 13.5px; color: var(--fg); }
     .import-action-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .file-btn-black {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #000000;
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 11px 20px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .file-btn-black { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #000000; color: #ffffff; border-radius: 10px; padding: 11px 20px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
 
     /* Square Large Channel & Courier Cards */
     .row-group { margin-bottom: 11px; }
@@ -384,7 +353,7 @@
     .empty { text-align: center; color: var(--muted); padding: 24px 10px; font-size: 13px; }
     input[type="checkbox"].row-chk { width: 17px; height: 17px; accent-color: #000; cursor: pointer; }
 
-    /* Color Picker Row in Theme Settings */
+    /* Color Picker Row */
     .color-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; background: var(--card); }
     .color-picker-wrap { display: flex; align-items: center; gap: 8px; }
     input[type="color"].swatch { width: 42px; height: 34px; border: 1px solid var(--border); border-radius: 8px; background: transparent; cursor: pointer; padding: 2px; }
@@ -422,7 +391,7 @@
     .toast-text { font-size: 18px; font-weight: 700; }
     .toast-sub { font-size: 12.5px; color: #d1d1d6; font-variant-numeric: tabular-nums; }
 
-    /* Fixed Full-Screen Camera Modal with Icon-Only Quick Selector Bar */
+    /* Fixed Full-Screen Camera Modal */
     .cam-modal { display: none; position: fixed; inset: 0; z-index: 200; background: #000; color: #fff; flex-direction: column; }
     .cam-modal.open { display: flex; }
     .cam-top { padding: max(12px, env(safe-area-inset-top)) 14px 10px; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.8); z-index: 2; }
@@ -447,29 +416,70 @@
     }
     .cam-chip img { width: 100%; height: 100%; object-fit: cover; background: #fff; }
     .cam-chip.active { border-color: #30d158; box-shadow: 0 0 0 2px rgba(48, 209, 88, 0.6); transform: scale(1.1); }
-
     .cam-bottom { padding: 10px 14px max(18px, env(safe-area-inset-bottom)); background: #000; text-align: center; z-index: 2; }
     .cam-status { font-size: 12.5px; color: #e5e5ea; margin-bottom: 8px; }
 
-    /* B&W Formal A4 PDF Preview Modal */
-    .pdf-modal { display: none; position: fixed; inset: 0; z-index: 280; background: rgba(0, 0, 0, 0.72); flex-direction: column; }
+    /* B&W Formal A4 PDF Preview Modal (Proper A4 Scale on Mobile) */
+    .pdf-modal { display: none; position: fixed; inset: 0; z-index: 280; background: #2c2c2e; flex-direction: column; }
     .pdf-modal.open { display: flex; }
     .pdf-modal-bar {
       background: #111; color: #fff; padding: max(12px, env(safe-area-inset-top)) 14px 10px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-shrink: 0;
     }
-    .pdf-modal-scroll { flex: 1; overflow: auto; padding: 14px; display: flex; justify-content: center; -webkit-overflow-scrolling: touch; }
-    .pdf-sheet {
-      background: #fff; color: #000; width: 210mm; max-width: 100%; min-height: 297mm; padding: 14mm;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    .pdf-modal-scroll {
+      flex: 1;
+      overflow: auto;
+      padding: 16px 10px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      -webkit-overflow-scrolling: touch;
     }
-    .pdf-head-bw { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px; gap: 12px; }
-    .pdf-logo-bw { width: 52px; height: 52px; object-fit: cover; border: 1px solid #000; border-radius: 6px; flex-shrink: 0; }
-    .pdf-kpi-bw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .pdf-scale-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .pdf-page-a4 {
+      background: #fff;
+      color: #000;
+      width: 210mm;
+      height: 297mm;
+      padding: 14mm 14mm 12mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-origin: top center;
+      flex-shrink: 0;
+    }
+    .pdf-head-bw { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #000; padding-bottom: 10px; margin-bottom: 12px; gap: 12px; }
+    .pdf-logo-bw {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border: none;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .pdf-kpi-bw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .pdf-box-bw { border: 1px solid #000; padding: 8px 10px; text-align: center; }
-    .pdf-table-bw { width: 100%; border-collapse: collapse; font-size: 10.5px; color: #000; }
-    .pdf-table-bw th { background: #fff; color: #000; border: 1px solid #000; padding: 6px 5px; font-weight: 700; text-align: left; }
-    .pdf-table-bw td { border: 1px solid #444; padding: 5px; color: #000; vertical-align: top; }
+    .pdf-table-bw { width: 100%; border-collapse: collapse; font-size: 10px; color: #000; table-layout: fixed; }
+    .pdf-table-bw th { background: #fff; color: #000; border: 1px solid #000; padding: 5px 4px; font-weight: 700; text-align: left; }
+    .pdf-table-bw td { border: 1px solid #444; padding: 4.5px 4px; color: #000; vertical-align: top; word-break: break-word; }
+    .pdf-footer-bw {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #ccc;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #444;
+    }
 
     @media (max-width: 1024px) { .mobile-cam-actions { display: grid; } }
     @media (max-width: 860px) {
@@ -478,18 +488,31 @@
       .main-content { margin-left: 0; margin-top: calc(env(safe-area-inset-top, 0px) + 114px); padding: 12px 12px 94px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .overview-grid, .settings-menu-grid, .filter-clean-grid { grid-template-columns: 1fr; }
+      .pdf-clean-row { flex-direction: column; align-items: stretch; }
+      .pdf-clean-controls { flex-direction: column; align-items: stretch; }
+      .pdf-clean-controls .input-clean,
+      .pdf-clean-controls .btn { width: 100% !important; }
       .clock { display: none; }
       .scan-row { flex-direction: row; }
       .scan-row .btn { padding: 10px 12px; }
     }
 
     @media print {
-      @page { size: A4 portrait; margin: 12mm; }
+      @page { size: A4 portrait; margin: 0; }
       body { background: #fff !important; }
       .topbar, .sidebar, .bottom-nav, .no-print, .cam-modal, .scan-toast, .modal-backdrop, .pdf-modal-bar { display: none !important; }
       .pdf-modal { position: static !important; display: block !important; background: #fff !important; }
-      .pdf-modal-scroll { padding: 0 !important; overflow: visible !important; }
-      .pdf-sheet { box-shadow: none !important; padding: 4mm !important; width: 100% !important; min-height: auto !important; }
+      .pdf-modal-scroll { padding: 0 !important; overflow: visible !important; display: block !important; }
+      .pdf-scale-box { gap: 0 !important; display: block !important; transform: none !important; }
+      .pdf-page-a4 {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        page-break-after: always;
+        transform: none !important;
+      }
+      .pdf-page-a4:last-child { page-break-after: auto; }
     }
   </style>
 </head>
@@ -530,7 +553,7 @@
     </div>
   </header>
 
-  <!-- Left Sidebar (Desktop - Seamless to Top & Collapsible) -->
+  <!-- Left Sidebar (Desktop) -->
   <aside class="sidebar">
     <button class="nav-item active" data-tab="overview"><span class="nav-item-left"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>ภาพรวม</span></span></button>
     <button class="nav-item" data-tab="scan"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg><span>สแกนพัสดุ</span></span></button>
@@ -662,7 +685,7 @@
         <div class="card"><div class="table-wrap"><table><thead><tr><th>วันที่ / เวลา</th><th>เลขพัสดุ</th><th>หมายเลขคำสั่งซื้อ</th><th>ช่องทาง / ขนส่ง</th><th style="width:240px;">รายละเอียดออเดอร์</th><th style="width:120px;">ยอดขาย (บาท)</th><th style="width:80px;">บันทึก</th></tr></thead><tbody id="pendingTableBody"></tbody></table></div></div>
       </section>
 
-      <!-- IMPORT DATA EXCEL/CSV (REDESIGNED CLEAR & SEPARATE) -->
+      <!-- IMPORT DATA EXCEL/CSV -->
       <section class="tab-panel" id="tab-import">
         <div class="page-header">
           <div>
@@ -716,19 +739,19 @@
         </div>
       </section>
 
-      <!-- HISTORY & EDIT & DELETE & CLEAN WHITE PDF -->
+      <!-- HISTORY & PDF -->
       <section class="tab-panel" id="tab-history">
         <div class="page-header">
           <div><div class="page-title">ประวัติ &amp; PDF</div><div class="page-sub">ค้นหา แก้ไข ลบข้อมูล หรือดู/บันทึก PDF สรุปรายเดือน (ขาว-ดำ A4)</div></div>
         </div>
 
         <div class="pdf-clean-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div class="pdf-clean-row">
             <div>
               <div style="font-weight:700; font-size:15px;">สรุปรายงานประจำเดือน (PDF)</div>
               <div style="font-size:12px; color:var(--muted);">เลือกเดือนที่ต้องการสรุป: <strong id="pdfMonthDisplay" style="color:var(--fg);">ธันวาคม 2569</strong></div>
             </div>
-            <div class="toolbar">
+            <div class="pdf-clean-controls">
               <input type="month" id="pdfMonthInput" class="input-clean" style="width:170px; font-weight:700;" />
               <button type="button" class="btn" id="btnPrintMonthlyPdf">ดู / บันทึก PDF</button>
             </div>
@@ -843,15 +866,11 @@
             <div class="card-body">
               <div class="color-row">
                 <div><strong>สีพื้นหลังกรอบ/การ์ด</strong><div style="font-size:11px;color:var(--muted);">เปลี่ยนทุกกรอบสีขาว (ระบบสลับสีตัวหนังสือให้เองอัตโนมัติ)</div></div>
-                <div class="color-picker-wrap">
-                  <input type="color" id="cardColorPicker" class="swatch" value="#ffffff" />
-                </div>
+                <div class="color-picker-wrap"><input type="color" id="cardColorPicker" class="swatch" value="#ffffff" /></div>
               </div>
               <div class="color-row">
                 <div><strong>สีตัวหนังสือ (ปรับเองได้)</strong><div style="font-size:11px;color:var(--muted);">เลือกสีตัวอักษรที่ต้องการบนกรอบ</div></div>
-                <div class="color-picker-wrap">
-                  <input type="color" id="textColorPicker" class="swatch" value="#1c1c1e" />
-                </div>
+                <div class="color-picker-wrap"><input type="color" id="textColorPicker" class="swatch" value="#1c1c1e" /></div>
               </div>
               <div class="toolbar" style="margin-top:6px;">
                 <button type="button" class="btn btn-sm" onclick="saveCustomColors()">บันทึกสีกรอบ &amp; ตัวหนังสือ</button>
@@ -904,7 +923,7 @@
     </div>
   </div>
 
-  <!-- Full-Screen Camera Modal with Icon-Only Quick Picker -->
+  <!-- Full-Screen Camera Modal -->
   <div class="cam-modal" id="camModal">
     <div class="cam-top">
       <strong id="camTitle">สแกนบาร์โค้ด</strong>
@@ -924,17 +943,17 @@
     </div>
   </div>
 
-  <!-- Formal B&W A4 PDF Preview Modal -->
+  <!-- Formal B&W A4 PDF Preview Modal (Multi-page A4 Scaled to Fit Mobile) -->
   <div class="pdf-modal" id="pdfPreviewModal">
     <div class="pdf-modal-bar">
-      <strong>ตัวอย่างรายงาน A4 (ขาว-ดำ)</strong>
+      <strong>ตัวอย่างรายงาน A4</strong>
       <div class="toolbar">
         <button type="button" class="btn btn-sm btn-outline" style="background:#fff;color:#000;" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
         <button type="button" class="btn btn-sm btn-danger" onclick="document.getElementById('pdfPreviewModal').classList.remove('open')">ปิด</button>
       </div>
     </div>
     <div class="pdf-modal-scroll">
-      <div class="pdf-sheet" id="pdfSheetContent"></div>
+      <div class="pdf-scale-box" id="pdfScaleBox"></div>
     </div>
   </div>
 
@@ -987,7 +1006,6 @@
       orderDb: {}
     };
 
-    // Toggle Sidebar (Desktop)
     document.getElementById("btnToggleSidebar").addEventListener("click", () => {
       document.body.classList.toggle("sidebar-closed");
     });
@@ -1119,10 +1137,7 @@
 
     window.applyWebTheme = async (theme) => {
       state.theme = theme;
-      if (theme === "default") {
-        state.customBgPortrait = "";
-        state.customBgLandscape = "";
-      }
+      if (theme === "default") { state.customBgPortrait = ""; state.customBgLandscape = ""; }
       syncThemeToDOM();
       await saveConfig();
     };
@@ -1198,8 +1213,7 @@
     }
 
     window.uploadBrandLogo = (kind, name, inputEl) => {
-      const file = inputEl.files && inputEl.files[0];
-      if (!file) return;
+      const file = inputEl.files && inputEl.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
         const img = new Image();
@@ -1384,7 +1398,7 @@
     document.getElementById("btnConfirmCancel").addEventListener("click", handleCancelParcel);
     document.getElementById("cancelBarcodeInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); handleCancelParcel(); } });
 
-    // Camera Quick Chips: Icon-only circles
+    // Camera Quick Chips
     function renderCamQuickChips() {
       const chRow = document.getElementById("camChannelChips");
       const coRow = document.getElementById("camCourierChips");
@@ -1474,7 +1488,6 @@
       } catch { status.textContent = "ประมวลผลไม่สำเร็จ"; }
     });
 
-    // Helper: Auto-backfill previously scanned parcels from orderDb map
     async function autoMatchExistingScans(sourceMap) {
       let updated = 0;
       for (const s of state.scans) {
@@ -1498,7 +1511,6 @@
       return updated;
     }
 
-    // Multi-file Excel (.xlsx) & CSV Importer with Auto-Backfill
     document.getElementById("tiktokFileInput").addEventListener("change", async e => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
@@ -1615,7 +1627,29 @@
       await updateDoc(doc(SCANS_COL, id), { detail, amount: val === "" ? null : Number(val) });
     };
 
-    // Formal B&W A4 PDF Preview Modal
+    // Scale A4 pages smoothly to fit mobile screen width
+    function scalePdfPagesToFit() {
+      const box = document.getElementById("pdfScaleBox");
+      const pages = box.querySelectorAll(".pdf-page-a4");
+      if (!pages.length) return;
+      const availW = Math.max(280, window.innerWidth - 28);
+      const a4PxW = 794; // ~210mm at 96dpi
+      const scale = availW < a4PxW ? (availW / a4PxW) : 1;
+      pages.forEach(p => {
+        p.style.transform = scale < 1 ? `scale(${scale})` : "none";
+        if (scale < 1) {
+          const shrinkH = (1123 * (1 - scale)); // 297mm ≈ 1123px
+          p.style.marginBottom = `-${shrinkH}px`;
+        } else {
+          p.style.marginBottom = "0px";
+        }
+      });
+    }
+    window.addEventListener("resize", () => {
+      if (document.getElementById("pdfPreviewModal").classList.contains("open")) scalePdfPagesToFit();
+    });
+
+    // Formal B&W A4 PDF Preview Modal (Multi-page + Page Numbers + Round Borderless Logo)
     document.getElementById("btnPrintMonthlyPdf").addEventListener("click", () => {
       const m = pdfMonthEl.value || getMonthStr();
       const rows = state.scans.filter(s => (s.date || "").startsWith(m) && !s.canceled);
@@ -1623,57 +1657,86 @@
       const uniqueHouses = new Set(rows.map(r => (r.detail || r.tracking))).size;
       const c = state.company;
       const logoHtml = c.logo ? `<img src="${c.logo}" class="pdf-logo-bw" />` : "";
-      document.getElementById("pdfSheetContent").innerHTML = `
-        <div class="pdf-head-bw">
-          <div style="display:flex;align-items:flex-start;gap:12px;">
-            ${logoHtml}
+      const monthTitle = document.getElementById("pdfMonthDisplay").textContent;
+
+      const perPage = 22;
+      const chunks = [];
+      if (rows.length === 0) chunks.push([]);
+      else {
+        for (let i = 0; i < rows.length; i += perPage) chunks.push(rows.slice(i, i + perPage));
+      }
+      const totalPages = chunks.length;
+
+      const pagesHtml = chunks.map((chunk, pIdx) => {
+        const pageNum = pIdx + 1;
+        const startIdx = pIdx * perPage;
+        const kpiHtml = pageNum === 1 ? `
+          <div class="pdf-kpi-bw">
+            <div class="pdf-box-bw"><div style="font-size:10px;">ออเดอร์ที่จัดส่งทั้งหมด</div><strong style="font-size:15px;">${rows.length.toLocaleString()} กล่อง</strong></div>
+            <div class="pdf-box-bw"><div style="font-size:10px;">จำนวนบ้าน / รายการ</div><strong style="font-size:15px;">${uniqueHouses.toLocaleString()} บ้าน</strong></div>
+            <div class="pdf-box-bw"><div style="font-size:10px;">ยอดขายรวม</div><strong style="font-size:15px;">${totalSales.toLocaleString()} บาท</strong></div>
+          </div>` : "";
+
+        const bodyRows = chunk.length ? chunk.map((r, i) => `
+          <tr>
+            <td style="text-align:center;">${startIdx + i + 1}</td>
+            <td>${r.date}</td>
+            <td>${r.time}</td>
+            <td style="font-weight:700;">${r.tracking}</td>
+            <td>${r.orderId || "-"}</td>
+            <td>${r.channel}</td>
+            <td>${r.courier}</td>
+            <td>${r.detail || "-"}</td>
+            <td style="text-align:right;">${r.amount != null ? Number(r.amount).toLocaleString() : "-"}</td>
+          </tr>`).join("") : `<tr><td colspan="9" style="text-align:center;padding:24px;">ไม่มีรายการในเดือนนี้</td></tr>`;
+
+        return `
+          <div class="pdf-page-a4">
             <div>
-              <div style="font-size:11px;font-weight:700;">Order Lists by DFN’s</div>
-              <h2 style="font-size:17px;margin:2px 0;color:#000;">${c.name || "บริษัท เดฟินิลี่ จำกัด"}</h2>
-              <div style="font-size:10.5px;color:#000;">เลขประจำตัวผู้เสียภาษี: ${c.taxId || "-"}</div>
-              <div style="font-size:10.5px;color:#000;">ที่อยู่: ${c.address || "-"}</div>
+              <div class="pdf-head-bw">
+                <div style="display:flex;align-items:flex-start;gap:12px;">
+                  ${logoHtml}
+                  <div>
+                    <div style="font-size:10.5px;font-weight:700;">Order Lists by DFN’s</div>
+                    <h2 style="font-size:16.5px;margin:2px 0;color:#000;">${c.name || "บริษัท เดฟินิลี่ จำกัด"}</h2>
+                    <div style="font-size:10px;color:#000;">เลขประจำตัวผู้เสียภาษี: ${c.taxId || "-"}</div>
+                    <div style="font-size:10px;color:#000;">ที่อยู่: ${c.address || "-"}</div>
+                  </div>
+                </div>
+                <div style="text-align:right;font-size:10.5px;color:#000;">
+                  <div style="font-weight:700;">รายงานสรุปการส่งพัสดุประจำเดือน</div>
+                  <div style="font-size:13.5px;font-weight:700;margin-top:2px;">${monthTitle}</div>
+                  <div style="margin-top:4px;font-weight:600;">หน้า ${pageNum} / ${totalPages}</div>
+                </div>
+              </div>
+              ${kpiHtml}
+              <table class="pdf-table-bw">
+                <thead>
+                  <tr>
+                    <th style="width:6%;text-align:center;">ลำดับ</th>
+                    <th style="width:10%;">วันที่</th>
+                    <th style="width:8%;">เวลา</th>
+                    <th style="width:16%;">เลขพัสดุ</th>
+                    <th style="width:16%;">หมายเลขคำสั่งซื้อ</th>
+                    <th style="width:9%;">ช่องทาง</th>
+                    <th style="width:10%;">ขนส่ง</th>
+                    <th style="width:16%;">รายละเอียด</th>
+                    <th style="width:9%;text-align:right;">ยอดขาย</th>
+                  </tr>
+                </thead>
+                <tbody>${bodyRows}</tbody>
+              </table>
             </div>
-          </div>
-          <div style="text-align:right;font-size:11px;color:#000;">
-            <div style="font-weight:700;">รายงานสรุปการส่งพัสดุประจำเดือน</div>
-            <div style="font-size:14px;font-weight:700;margin-top:2px;">${document.getElementById("pdfMonthDisplay").textContent}</div>
-          </div>
-        </div>
-        <div class="pdf-kpi-bw">
-          <div class="pdf-box-bw"><div style="font-size:10.5px;">ออเดอร์ที่จัดส่งทั้งหมด</div><strong style="font-size:16px;">${rows.length.toLocaleString()} กล่อง</strong></div>
-          <div class="pdf-box-bw"><div style="font-size:10.5px;">จำนวนบ้าน / รายการ</div><strong style="font-size:16px;">${uniqueHouses.toLocaleString()} บ้าน</strong></div>
-          <div class="pdf-box-bw"><div style="font-size:10.5px;">ยอดขายรวม</div><strong style="font-size:16px;">${totalSales.toLocaleString()} บาท</strong></div>
-        </div>
-        <table class="pdf-table-bw">
-          <thead>
-            <tr>
-              <th style="width:34px;text-align:center;">ลำดับ</th>
-              <th style="width:66px;">วันที่</th>
-              <th style="width:52px;">เวลา</th>
-              <th style="width:105px;">เลขพัสดุ</th>
-              <th style="width:108px;">หมายเลขคำสั่งซื้อ</th>
-              <th style="width:56px;">ช่องทาง</th>
-              <th style="width:68px;">ขนส่ง</th>
-              <th>รายละเอียดออเดอร์</th>
-              <th style="width:64px;text-align:right;">ยอดขาย</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.length ? rows.map((r, i) => `
-              <tr>
-                <td style="text-align:center;">${i + 1}</td>
-                <td>${r.date}</td>
-                <td>${r.time}</td>
-                <td style="font-weight:700;">${r.tracking}</td>
-                <td>${r.orderId || "-"}</td>
-                <td>${r.channel}</td>
-                <td>${r.courier}</td>
-                <td>${r.detail || "-"}</td>
-                <td style="text-align:right;">${r.amount != null ? Number(r.amount).toLocaleString() : "-"}</td>
-              </tr>`).join("") : `<tr><td colspan="9" style="text-align:center;padding:18px;">ไม่มีรายการในเดือนนี้</td></tr>`}
-          </tbody>
-        </table>`;
+            <div class="pdf-footer-bw">
+              <span>${c.name || "Order Lists by DFN’s"} • สรุปประจำเดือน ${monthTitle}</span>
+              <strong>หน้า ${pageNum} จาก ${totalPages}</strong>
+            </div>
+          </div>`;
+      }).join("");
+
+      document.getElementById("pdfScaleBox").innerHTML = pagesHtml;
       document.getElementById("pdfPreviewModal").classList.add("open");
+      setTimeout(scalePdfPagesToFit, 20);
     });
 
     function exportCsv(rows, filename) {
