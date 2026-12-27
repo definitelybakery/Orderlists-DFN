@@ -84,10 +84,16 @@
       color: var(--fg);
     }
     .company-bar { display: flex; align-items: flex-start; gap: 11px; min-width: 0; flex: 1; }
-    .company-logo { width: 52px; height: 52px; border-radius: 13px; border: 1px solid #e5e5ea; object-fit: cover; background: #ffffff !important; flex-shrink: 0; margin-top: 2px; display: none; }
+    .hamburger-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; margin-top: 8px;
+    }
+    .hamburger-btn svg { width: 18px; height: 18px; stroke: var(--fg); fill: none; stroke-width: 2.2; }
+    .company-logo { width: 52px; height: 52px; border-radius: 13px; border: 1px solid #e5e5ea; object-fit: cover; background: #fff !important; flex-shrink: 0; margin-top: 2px; display: none; }
     .company-logo.show { display: block; }
     .company-logo-ph {
-      width: 52px; height: 52px; border-radius: 13px; border: 1.5px dashed #c7c7cc; background: #ffffff !important;
+      width: 52px; height: 52px; border-radius: 13px; border: 1.5px dashed #c7c7cc; background: #fff !important;
       color: #8e8e93; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
     }
     .company-logo-ph.hide { display: none; }
@@ -112,10 +118,24 @@
     }
     .icon-btn svg { width: 16px; height: 16px; stroke: var(--fg); fill: none; stroke-width: 2; }
 
-    /* Left Sidebar (Desktop) */
+    /* Left Sidebar (Seamless up to top header + Collapsible) */
     .sidebar {
-      position: fixed; top: calc(env(safe-area-inset-top, 0px) + 104px); left: 0; bottom: 0; width: var(--sidebar-w);
-      background: var(--card); border-right: 1px solid var(--border); padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; z-index: 80;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: calc(env(safe-area-inset-top, 0px) + 112px) 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 80;
+      transition: transform 0.22s ease;
+    }
+    body.sidebar-closed .sidebar {
+      transform: translateX(-100%);
     }
     .nav-item {
       width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
@@ -133,10 +153,14 @@
 
     /* Main Content */
     .main-content {
-      margin-top: calc(env(safe-area-inset-top, 0px) + 116px);
+      margin-top: calc(env(safe-area-inset-top, 0px) + 114px);
       margin-left: var(--sidebar-w);
       padding: 14px 20px 30px;
       min-height: calc(100vh - var(--header-h));
+      transition: margin-left 0.22s ease;
+    }
+    body.sidebar-closed .main-content {
+      margin-left: 0;
     }
     .container { max-width: 1140px; margin: 0 auto; }
 
@@ -184,10 +208,51 @@
     .kpi-unit { font-size: 12px; font-weight: 600; color: var(--muted); }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* Highlight Monthly PDF Box */
-    .pdf-highlight-card { background: var(--brand-blue-bg); border: 1.5px solid var(--brand-blue-bd); border-radius: 16px; margin-bottom: 14px; overflow: hidden; }
-    .pdf-highlight-head { padding: 12px 16px; background: #dbeafe; color: var(--brand-blue); font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+    /* Clean White Monthly PDF Card (No Blue Fill) */
+    .pdf-clean-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      padding: 16px;
+      color: var(--fg);
+    }
     .btn-blue { background: var(--brand-blue) !important; color: #fff !important; border-color: var(--brand-blue) !important; }
+
+    /* Borderless Clean Inputs for History Filters */
+    .filter-clean-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+      gap: 14px;
+      align-items: end;
+    }
+    .filter-clean-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .filter-clean-field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .input-clean {
+      border: none;
+      border-bottom: 1.5px solid var(--border);
+      border-radius: 0;
+      padding: 8px 4px;
+      font-size: 14px;
+      font-family: inherit;
+      width: 100%;
+      background: transparent;
+      color: var(--fg);
+      height: 38px;
+    }
+    .input-clean:focus {
+      outline: none;
+      border-bottom-color: var(--fg);
+    }
 
     /* Monthly Bar Chart */
     .chart-scroll { overflow-x: auto; padding-bottom: 4px; }
@@ -202,15 +267,43 @@
     /* Cards */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 12px; overflow: hidden; color: var(--fg); }
     .card-head {
-      padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--card-head);
-      font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--fg);
+      padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--card-head);
+      font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--fg);
     }
-    .card-body { padding: 12px 14px; }
+    .card-body { padding: 14px 16px; }
     .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
     .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
     .stat-row:last-child { border-bottom: none; }
     .stat-bar-bg { flex: 1; height: 8px; background: var(--soft); border-radius: 999px; margin: 0 12px; overflow: hidden; }
     .stat-bar-fill { height: 100%; background: var(--fg); border-radius: 999px; }
+
+    /* Import Page Redesign */
+    .import-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .import-action-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .import-action-desc { flex: 1; min-width: 220px; }
+    .import-action-title { font-weight: 700; font-size: 13.5px; color: var(--fg); }
+    .import-action-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .file-btn-black {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #000000;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     /* Square Large Channel & Courier Cards */
     .row-group { margin-bottom: 11px; }
@@ -269,20 +362,6 @@
     .alert.show { display: block; }
     .alert.ok { background: var(--ok-bg); color: #166534; border-color: #bbf7d0; }
     .alert.dup { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
-
-    /* Balanced Filter Grid */
-    .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
-    .filter-grid .full { grid-column: 1 / -1; }
-    .filter-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .filter-field label { font-size: 11px; font-weight: 600; color: var(--muted); }
-    .filter-field .input, .filter-grid .input {
-      -webkit-appearance: none; appearance: none; height: 42px; width: 100%; min-width: 0; padding: 0 12px;
-      border: 1px solid var(--border); border-radius: 10px; background-color: var(--card); font-size: 13.5px; line-height: 42px; color: var(--fg); margin: 0; box-sizing: border-box;
-    }
-    .filter-field select.input {
-      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-      background-repeat: no-repeat; background-position: right 10px center; background-size: 14px; padding-right: 30px;
-    }
 
     /* Red Tracking & Dark Green Order Number */
     .tracking-red { color: var(--danger); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -394,11 +473,11 @@
 
     @media (max-width: 1024px) { .mobile-cam-actions { display: grid; } }
     @media (max-width: 860px) {
-      .sidebar { display: none; }
+      .sidebar, .hamburger-btn { display: none; }
       .bottom-nav { display: flex; }
       .main-content { margin-left: 0; margin-top: calc(env(safe-area-inset-top, 0px) + 114px); padding: 12px 12px 94px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .overview-grid, .settings-menu-grid { grid-template-columns: 1fr; }
+      .overview-grid, .settings-menu-grid, .filter-clean-grid { grid-template-columns: 1fr; }
       .clock { display: none; }
       .scan-row { flex-direction: row; }
       .scan-row .btn { padding: 10px 12px; }
@@ -428,6 +507,9 @@
   <!-- Fixed Header -->
   <header class="topbar">
     <div class="company-bar">
+      <button type="button" class="hamburger-btn" id="btnToggleSidebar" title="เปิด/ปิดแถบเมนู" aria-label="Toggle Menu">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
       <img id="headerLogo" class="company-logo" alt="LOGO" />
       <div id="headerLogoPh" class="company-logo-ph">LOGO</div>
       <div class="company-meta">
@@ -448,7 +530,7 @@
     </div>
   </header>
 
-  <!-- Left Sidebar (Desktop) -->
+  <!-- Left Sidebar (Desktop - Seamless to Top & Collapsible) -->
   <aside class="sidebar">
     <button class="nav-item active" data-tab="overview"><span class="nav-item-left"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>ภาพรวม</span></span></button>
     <button class="nav-item" data-tab="scan"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg><span>สแกนพัสดุ</span></span></button>
@@ -580,25 +662,49 @@
         <div class="card"><div class="table-wrap"><table><thead><tr><th>วันที่ / เวลา</th><th>เลขพัสดุ</th><th>หมายเลขคำสั่งซื้อ</th><th>ช่องทาง / ขนส่ง</th><th style="width:240px;">รายละเอียดออเดอร์</th><th style="width:120px;">ยอดขาย (บาท)</th><th style="width:80px;">บันทึก</th></tr></thead><tbody id="pendingTableBody"></tbody></table></div></div>
       </section>
 
-      <!-- IMPORT DATA EXCEL/CSV (MULTI-FILE) -->
+      <!-- IMPORT DATA EXCEL/CSV (REDESIGNED CLEAR & SEPARATE) -->
       <section class="tab-panel" id="tab-import">
         <div class="page-header">
-          <div><div class="page-title">นำเข้าไฟล์ข้อมูล (Excel / CSV)</div><div class="page-sub">อัปโหลดได้หลายไฟล์พร้อมกัน ดึง Tracking ID, Order ID, วันที่สั่ง, เมนู และยอดขาย อัปเดตใบที่สแกนไปแล้วอัตโนมัติ</div></div>
+          <div>
+            <div class="page-title">นำเข้าไฟล์ข้อมูล (Excel / CSV)</div>
+            <div class="page-sub">อัปโหลดไฟล์จาก TikTok Seller Center ได้หลายไฟล์พร้อมกัน ระบบจะบันทึกสะสมและเติมข้อมูลให้ใบที่สแกนไปแล้วอัตโนมัติ</div>
+          </div>
         </div>
+
         <div class="card">
-          <div class="card-head">อัปโหลดไฟล์ Excel (.xlsx / .xls) หรือ CSV</div>
+          <div class="card-head">ขั้นตอนที่ 1: เลือกและอัปโหลดไฟล์ออเดอร์</div>
           <div class="card-body">
-            <div class="row-group">
-              <span class="row-label">เลือกไฟล์ (กดเลือกได้มากกว่า 1 ไฟล์พร้อมกัน)</span>
-              <input type="file" id="tiktokFileInput" accept=".xlsx,.xls,.csv,.txt" multiple class="input" style="padding:8px;" />
-            </div>
             <div class="toolbar">
-              <button class="btn btn-blue" id="btnRematch">จับคู่ข้อมูลซ้ำ (Re-match)</button>
-              <button class="btn btn-outline" id="btnClearOrderDb">ล้างฐานข้อมูลจับคู่</button>
+              <label class="file-btn-black">
+                เลือกไฟล์ Excel / CSV
+                <input type="file" id="tiktokFileInput" accept=".xlsx,.xls,.csv,.txt" multiple style="display:none;" />
+              </label>
+              <span id="selectedFileHint" style="font-size:12.5px; color:var(--muted);">รองรับ .xlsx, .xls, .csv (เลือกได้มากกว่า 1 ไฟล์พร้อมกัน)</span>
             </div>
             <div class="alert" id="importAlert"></div>
           </div>
         </div>
+
+        <div class="card">
+          <div class="card-head">ขั้นตอนที่ 2: จัดการข้อมูลจับคู่</div>
+          <div class="card-body">
+            <div class="import-action-row">
+              <div class="import-action-desc">
+                <div class="import-action-title">จับคู่ข้อมูลซ้ำ (Re-match)</div>
+                <div class="import-action-sub">ใช้กดเมื่อสแกนพัสดุไปแล้วแต่ยังไม่มีรายละเอียดสินค้าหรือยอดขาย เพื่อให้ระบบดึงข้อมูลจากไฟล์ที่อัปโหลดไปเติมให้ใบเหล่านั้นทันที</div>
+              </div>
+              <button class="btn btn-blue" id="btnRematch">จับคู่ข้อมูลซ้ำ (Re-match)</button>
+            </div>
+            <div class="import-action-row">
+              <div class="import-action-desc">
+                <div class="import-action-title">ล้างฐานข้อมูลจับคู่</div>
+                <div class="import-action-sub">ใช้ลบเฉพาะรายการพักรอจับคู่ด้านล่าง (เช่น ตอนสิ้นเดือน) <strong>จะไม่ลบ</strong> ประวัติการสแกนและยอดขายที่บันทึกไปแล้วในหน้าภาพรวม/ประวัติ</div>
+              </div>
+              <button class="btn btn-danger-outline" id="btnClearOrderDb">ล้างฐานข้อมูลจับคู่</button>
+            </div>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-head"><span>ข้อมูลออเดอร์ที่พร้อมจับคู่ (<span id="orderDbLabel">0</span> ออเดอร์)</span></div>
           <div class="table-wrap">
@@ -610,21 +716,21 @@
         </div>
       </section>
 
-      <!-- HISTORY & EDIT & DELETE & HIGHLIGHT PDF -->
+      <!-- HISTORY & EDIT & DELETE & CLEAN WHITE PDF -->
       <section class="tab-panel" id="tab-history">
         <div class="page-header">
           <div><div class="page-title">ประวัติ &amp; PDF</div><div class="page-sub">ค้นหา แก้ไข ลบข้อมูล หรือดู/บันทึก PDF สรุปรายเดือน (ขาว-ดำ A4)</div></div>
         </div>
 
-        <div class="pdf-highlight-card">
-          <div class="pdf-highlight-head">
-            <span>สรุปรายงานประจำเดือน (PDF)</span>
-            <span id="pdfMonthDisplay" style="font-size:12px;">ธันวาคม 2569</span>
-          </div>
-          <div class="card-body">
+        <div class="pdf-clean-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:700; font-size:15px;">สรุปรายงานประจำเดือน (PDF)</div>
+              <div style="font-size:12px; color:var(--muted);">เลือกเดือนที่ต้องการสรุป: <strong id="pdfMonthDisplay" style="color:var(--fg);">ธันวาคม 2569</strong></div>
+            </div>
             <div class="toolbar">
-              <input type="month" id="pdfMonthInput" class="input" style="flex:1; min-width:160px; font-weight:700;" />
-              <button type="button" class="btn btn-blue" id="btnPrintMonthlyPdf">ดู / บันทึก PDF ประจำเดือน</button>
+              <input type="month" id="pdfMonthInput" class="input-clean" style="width:170px; font-weight:700;" />
+              <button type="button" class="btn" id="btnPrintMonthlyPdf">ดู / บันทึก PDF</button>
             </div>
           </div>
         </div>
@@ -635,20 +741,20 @@
             <button class="btn btn-sm btn-outline" id="btnExportAll">Export CSV</button>
           </div>
           <div class="card-body" style="border-bottom:1px solid var(--border);">
-            <div class="filter-grid">
-              <div class="filter-field full">
+            <div class="filter-clean-grid">
+              <div class="filter-clean-field">
                 <label>ค้นหา</label>
-                <input type="text" id="histSearch" class="input" placeholder="ค้นหาเลขพัสดุ / หมายเลขคำสั่งซื้อ / รายละเอียด..." />
+                <input type="text" id="histSearch" class="input-clean" placeholder="เลขพัสดุ / หมายเลขคำสั่งซื้อ / รายละเอียด..." />
               </div>
-              <div class="filter-field">
+              <div class="filter-clean-field">
                 <label>วันที่สแกน</label>
-                <input type="date" id="histDate" class="input" />
+                <input type="date" id="histDate" class="input-clean" />
               </div>
-              <div class="filter-field">
+              <div class="filter-clean-field">
                 <label>ขนส่ง</label>
-                <select id="histCourier" class="input"></select>
+                <select id="histCourier" class="input-clean"></select>
               </div>
-              <button class="btn btn-outline full" id="btnResetHistFilter" style="height:40px;">ล้างตัวกรอง</button>
+              <button class="btn btn-outline btn-sm" id="btnResetHistFilter" style="height:38px;">ล้างตัวกรอง</button>
             </div>
           </div>
 
@@ -881,6 +987,11 @@
       orderDb: {}
     };
 
+    // Toggle Sidebar (Desktop)
+    document.getElementById("btnToggleSidebar").addEventListener("click", () => {
+      document.body.classList.toggle("sidebar-closed");
+    });
+
     let selectedIds = new Set();
     let audioCtx = null;
     function unlockAudio() {
@@ -942,7 +1053,6 @@
       document.getElementById("syncText").textContent = label;
     }
 
-    // Auto-contrast helper for dark/light card backgrounds
     function isDarkHex(hex) {
       const c = (hex || "#ffffff").replace("#", "");
       if (c.length !== 6) return false;
@@ -1392,6 +1502,7 @@
     document.getElementById("tiktokFileInput").addEventListener("change", async e => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
+      document.getElementById("selectedFileHint").textContent = `เลือกแล้ว ${files.length} ไฟล์`;
       const nextMap = { ...state.orderDb };
       const orderItems = {};
       let fileCount = 0;
