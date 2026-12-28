@@ -207,12 +207,43 @@
     }
     .bnav-dot.show { display: inline-block; }
 
-    /* Panels & Typography */
+    /* Framed Page Header (All Tabs) */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .page-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--fg);
+    }
     .page-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
     .page-sub { font-size: 12.5px; color: var(--muted); }
+
+    /* Notes App Style */
+    .notes-layout { display: grid; grid-template-columns: 240px 1fr; gap: 12px; min-height: 520px; }
+    .notes-list-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px; max-height: 70vh; overflow-y: auto;
+    }
+    .note-item {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--soft); color: var(--fg); cursor: pointer; text-align: left; font-family: inherit;
+    }
+    .note-item.active { background: #000; color: #fff; border-color: transparent; }
+    body.dark-mode .note-item.active { background: #fff; color: #000; }
+    .note-item-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .note-item-date { font-size: 10.5px; opacity: 0.72; margin-top: 2px; }
+    .note-editor-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; }
+    .note-toolbar { padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--card-head); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .note-title-input { border: none; border-bottom: 1px solid var(--border); padding: 12px 16px; font-size: 17px; font-weight: 700; background: transparent; color: var(--fg); font-family: inherit; outline: none; }
+    .note-textarea { flex: 1; min-height: 360px; border: none; padding: 14px 16px; font-size: 14.5px; line-height: 1.6; background: transparent; color: var(--fg); font-family: inherit; resize: vertical; outline: none; }
 
     /* KPI Grid */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
@@ -226,39 +257,16 @@
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     /* Clean White Monthly PDF Card */
-    .pdf-clean-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 14px;
-      padding: 16px;
-      color: var(--fg);
-    }
+    .pdf-clean-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 14px; padding: 16px; color: var(--fg); }
     .pdf-clean-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .pdf-clean-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .btn-blue { background: var(--brand-blue) !important; color: #fff !important; border-color: var(--brand-blue) !important; }
 
     /* Borderless Clean Inputs for History Filters */
-    .filter-clean-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr auto;
-      gap: 14px;
-      align-items: end;
-    }
+    .filter-clean-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 14px; align-items: end; }
     .filter-clean-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .filter-clean-field label { font-size: 11px; font-weight: 600; color: var(--muted); }
-    .input-clean {
-      border: none;
-      border-bottom: 1.5px solid var(--border);
-      border-radius: 0;
-      padding: 8px 4px;
-      font-size: 14px;
-      font-family: inherit;
-      width: 100%;
-      background: transparent;
-      color: var(--fg);
-      height: 38px;
-    }
+    .input-clean { border: none; border-bottom: 1.5px solid var(--border); border-radius: 0; padding: 8px 4px; font-size: 14px; font-family: inherit; width: 100%; background: transparent; color: var(--fg); height: 38px; }
     .input-clean:focus { outline: none; border-bottom-color: var(--fg); }
 
     /* Monthly Bar Chart */
@@ -273,10 +281,7 @@
 
     /* Cards */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 12px; overflow: hidden; color: var(--fg); }
-    .card-head {
-      padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--card-head);
-      font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--fg);
-    }
+    .card-head { padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--card-head); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--fg); }
     .card-body { padding: 14px 16px; }
     .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
     .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
@@ -327,10 +332,7 @@
     /* Inputs & Buttons */
     .scan-row { display: flex; gap: 8px; }
     .scan-input { flex: 1; border: 2px solid var(--fg); border-radius: 11px; padding: 10px 12px; font-size: 15px; font-weight: 700; font-family: inherit; outline: none; background: var(--card); color: var(--fg); }
-    .input {
-      border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 13.5px;
-      font-family: inherit; width: 100%; max-width: 100%; background: var(--card); color: var(--fg); min-width: 0; height: 42px;
-    }
+    .input { border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 13.5px; font-family: inherit; width: 100%; max-width: 100%; background: var(--card); color: var(--fg); min-width: 0; height: 42px; }
     textarea.input { height: auto; min-height: 78px; resize: vertical; }
     .input:focus { outline: none; border-color: var(--fg); }
 
@@ -470,11 +472,10 @@
       .bottom-nav { display: flex; }
       .main-content { margin-left: 0; margin-top: calc(env(safe-area-inset-top, 0px) + 74px); padding: 10px 12px 94px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .overview-grid, .settings-menu-grid, .filter-clean-grid { grid-template-columns: 1fr; }
-      .pdf-clean-row { flex-direction: column; align-items: stretch; }
-      .pdf-clean-controls { flex-direction: column; align-items: stretch; }
-      .pdf-clean-controls .input-clean,
-      .pdf-clean-controls .btn { width: 100% !important; }
+      .overview-grid, .settings-menu-grid, .filter-clean-grid, .notes-layout { grid-template-columns: 1fr; }
+      .notes-list-card { max-height: 190px; }
+      .pdf-clean-row, .pdf-clean-controls { flex-direction: column; align-items: stretch; }
+      .pdf-clean-controls .input-clean, .pdf-clean-controls .btn { width: 100% !important; }
       .scan-row { flex-direction: row; }
       .scan-row .btn { padding: 10px 12px; }
     }
@@ -534,6 +535,8 @@
     <button class="nav-item" data-tab="pending"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>รอกรอกข้อมูล</span></span><span class="badge" id="navPendingBadge">0</span></button>
     <button class="nav-item" data-tab="import"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>นำเข้าไฟล์ข้อมูล</span></span></button>
     <button class="nav-item" data-tab="history"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>ประวัติ &amp; PDF</span></span></button>
+    <button class="nav-item" data-tab="notes"><span class="nav-item-left"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>จดโน้ต</span></span></button>
+    <button class="nav-item" data-tab="trash"><span class="nav-item-left"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>ถังขยะ</span></span><span class="badge badge-red" id="navTrashBadge">0</span></button>
     <button class="nav-item" data-tab="settings"><span class="nav-item-left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.08 1.24.49 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>ตั้งค่าระบบ</span></span></button>
   </aside>
 
@@ -756,7 +759,7 @@
 
           <div class="bulk-bar" id="bulkBar">
             <span id="bulkCountText">เลือกแล้ว 0 รายการ</span>
-            <button class="btn btn-sm btn-danger" id="btnBulkDelete">ลบที่เลือก</button>
+            <button class="btn btn-sm btn-danger" id="btnBulkDelete">ย้ายที่เลือกไปถังขยะ</button>
           </div>
 
           <div class="table-wrap">
@@ -778,6 +781,65 @@
                 </tr>
               </thead>
               <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTES TAB -->
+      <section class="tab-panel" id="tab-notes">
+        <div class="page-header">
+          <div>
+            <div class="page-title">จดโน้ต</div>
+            <div class="page-sub">บันทึกข้อความหรือรายการชั่วคราว (ซิงก์ทุกเครื่องอัตโนมัติ)</div>
+          </div>
+          <button class="btn btn-sm" id="btnNewNote">+ หน้ากระดาษใหม่</button>
+        </div>
+
+        <div class="notes-layout">
+          <div class="notes-list-card" id="notesListWrap"></div>
+          <div class="note-editor-card">
+            <div class="note-toolbar">
+              <div class="toolbar">
+                <button type="button" class="btn btn-sm btn-outline" id="btnNoteUndo" title="ย้อนกลับ">↶ ย้อนกลับ</button>
+                <button type="button" class="btn btn-sm btn-outline" id="btnNoteRedo" title="ไปข้างหน้า">↷ ไปข้างหน้า</button>
+              </div>
+              <div class="toolbar">
+                <span id="noteSaveStatus" style="font-size:11.5px; color:var(--muted);">พร้อมบันทึก</span>
+                <button type="button" class="btn btn-sm btn-danger-outline" id="btnDeleteNote">ลบหน้านี้</button>
+              </div>
+            </div>
+            <input type="text" id="noteTitleInput" class="note-title-input" placeholder="หัวข้อโน้ต..." />
+            <textarea id="noteBodyInput" class="note-textarea" placeholder="พิมพ์โน้ตที่นี่ได้เลย..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRASH TAB (7-DAY RECOVERY) -->
+      <section class="tab-panel" id="tab-trash">
+        <div class="page-header">
+          <div>
+            <div class="page-title">ถังขยะ</div>
+            <div class="page-sub">ข้อมูลที่ลบจะถูกเก็บไว้ที่นี่ 7 วัน สามารถกดกู้คืนกลับไปที่เดิมได้</div>
+          </div>
+          <button class="btn btn-sm btn-danger-outline" id="btnEmptyTrash">ล้างถังขยะทั้งหมด</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><span>รายการที่ถูกลบ (<span id="trashCountLabel">0</span> รายการ)</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>เลขพัสดุ</th>
+                  <th>หมายเลขคำสั่งซื้อ</th>
+                  <th>ช่องทาง / ขนส่ง</th>
+                  <th>วันที่ลบ</th>
+                  <th>เหลือเวลากู้คืน</th>
+                  <th style="text-align:right;">ยอดขาย</th>
+                  <th style="width:160px; text-align:center;">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="trashTableBody"></tbody>
             </table>
           </div>
         </div>
@@ -984,6 +1046,8 @@
     const SETTINGS_DOC = doc(db, "config", "main");
     const ORDERDB_DOC = doc(db, "config", "orderDb");
     const SCANS_COL = collection(db, "scans");
+    const TRASH_COL = collection(db, "trash");
+    const NOTES_COL = collection(db, "notes");
 
     let state = {
       company: { name: "", taxId: "", address: "", logo: "" },
@@ -1003,14 +1067,22 @@
       lang: "th",
       displayMode: "auto",
       scans: [],
-      orderDb: {}
+      orderDb: {},
+      trash: [],
+      notes: []
     };
+
+    let activeNoteId = null;
+    let noteUndoStack = [];
+    let noteRedoStack = [];
+    let noteSaveTimer = null;
 
     // Language & Dark Mode Controller
     const I18N = {
       th: {
         nav_overview: "ภาพรวม", nav_scan: "สแกนพัสดุ", nav_cancel: "ยกเลิกพัสดุ",
-        nav_pending: "รอกรอกข้อมูล", nav_import: "นำเข้าไฟล์ข้อมูล", nav_history: "ประวัติ & PDF", nav_settings: "ตั้งค่าระบบ",
+        nav_pending: "รอกรอกข้อมูล", nav_import: "นำเข้าไฟล์ข้อมูล", nav_history: "ประวัติ & PDF",
+        nav_notes: "จดโน้ต", nav_trash: "ถังขยะ", nav_settings: "ตั้งค่าระบบ",
         bnav_overview: "ภาพรวม", bnav_scan: "สแกน", bnav_cancel: "ยกเลิก", bnav_pending: "รอกรอก", bnav_history: "ประวัติ", bnav_settings: "ตั้งค่า",
         tile_lang_mode: "ภาษา & โหมดการแสดงผล", tile_lang_mode_desc: "ไทย / English และโหมดสว่าง / โหมดมืดสไตล์ iPhone",
         back_settings: "← กลับเมนูตั้งค่า", lang_title: "ภาษา / Language", mode_title: "โหมดการแสดงผล (Appearance)",
@@ -1019,7 +1091,8 @@
       },
       en: {
         nav_overview: "Overview", nav_scan: "Scan Parcel", nav_cancel: "Cancel Parcel",
-        nav_pending: "Pending Info", nav_import: "Import Data", nav_history: "History & PDF", nav_settings: "Settings",
+        nav_pending: "Pending Info", nav_import: "Import Data", nav_history: "History & PDF",
+        nav_notes: "Notes", nav_trash: "Trash", nav_settings: "Settings",
         bnav_overview: "Home", bnav_scan: "Scan", bnav_cancel: "Cancel", bnav_pending: "Pending", bnav_history: "History", bnav_settings: "Settings",
         tile_lang_mode: "Language & Appearance", tile_lang_mode_desc: "Thai / English & iOS-style Light / Dark Mode",
         back_settings: "← Back to Settings", lang_title: "Language / ภาษา", mode_title: "Appearance",
@@ -1032,15 +1105,11 @@
     function applyDisplayMode() {
       const useDark = state.displayMode === "dark" || (state.displayMode === "auto" && darkMedia.matches);
       document.body.classList.toggle("dark-mode", useDark);
-
       const metaTheme = document.getElementById("metaThemeColor");
       const metaBar = document.getElementById("metaStatusBar");
       if (metaTheme) metaTheme.setAttribute("content", useDark ? "#000000" : "#ffffff");
       if (metaBar) metaBar.setAttribute("content", useDark ? "black" : "default");
-
-      const ml = document.getElementById("btnModeLight");
-      const md = document.getElementById("btnModeDark");
-      const ma = document.getElementById("btnModeAuto");
+      const ml = document.getElementById("btnModeLight"), md = document.getElementById("btnModeDark"), ma = document.getElementById("btnModeAuto");
       if (ml && md && ma) {
         ml.classList.toggle("active", state.displayMode === "light");
         md.classList.toggle("active", state.displayMode === "dark");
@@ -1058,7 +1127,8 @@
       });
       const navMap = {
         overview: dict.nav_overview, scan: dict.nav_scan, cancel: dict.nav_cancel,
-        pending: dict.nav_pending, import: dict.nav_import, history: dict.nav_history, settings: dict.nav_settings
+        pending: dict.nav_pending, import: dict.nav_import, history: dict.nav_history,
+        notes: dict.nav_notes, trash: dict.nav_trash, settings: dict.nav_settings
       };
       document.querySelectorAll(".sidebar .nav-item").forEach(btn => {
         const span = btn.querySelector(".nav-item-left span");
@@ -1073,66 +1143,37 @@
         if (span && bnavMap[btn.dataset.tab]) span.textContent = bnavMap[btn.dataset.tab];
       });
       const bt = document.getElementById("btnLangTh"), be = document.getElementById("btnLangEn");
-      if (bt && be) {
-        bt.classList.toggle("active", state.lang === "th");
-        be.classList.toggle("active", state.lang === "en");
-      }
+      if (bt && be) { bt.classList.toggle("active", state.lang === "th"); be.classList.toggle("active", state.lang === "en"); }
     }
 
-    window.setAppLang = async (lang) => {
-      state.lang = lang;
-      localStorage.setItem("dfn_lang", lang);
-      applyLanguage();
-      await setDoc(SETTINGS_DOC, { lang }, { merge: true });
-    };
-    window.setDisplayMode = async (mode) => {
-      state.displayMode = mode;
-      localStorage.setItem("dfn_display_mode", mode);
-      applyDisplayMode();
-      await setDoc(SETTINGS_DOC, { displayMode: mode }, { merge: true });
-    };
+    window.setAppLang = async (lang) => { state.lang = lang; localStorage.setItem("dfn_lang", lang); applyLanguage(); await setDoc(SETTINGS_DOC, { lang }, { merge: true }); };
+    window.setDisplayMode = async (mode) => { state.displayMode = mode; localStorage.setItem("dfn_display_mode", mode); applyDisplayMode(); await setDoc(SETTINGS_DOC, { displayMode: mode }, { merge: true }); };
 
-    const savedLang = localStorage.getItem("dfn_lang");
-    const savedMode = localStorage.getItem("dfn_display_mode");
+    const savedLang = localStorage.getItem("dfn_lang"), savedMode = localStorage.getItem("dfn_display_mode");
     if (savedLang) state.lang = savedLang;
     if (savedMode) state.displayMode = savedMode;
     applyDisplayMode();
     applyLanguage();
 
-    document.getElementById("btnToggleSidebar").addEventListener("click", () => {
-      document.body.classList.toggle("sidebar-closed");
-    });
+    document.getElementById("btnToggleSidebar").addEventListener("click", () => { document.body.classList.toggle("sidebar-closed"); });
 
     let selectedIds = new Set();
     let audioCtx = null;
-    function unlockAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-    }
+    function unlockAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {}); }
     function playBeep(type = "ok") {
       if (!state.soundEnabled) return;
       try {
         unlockAudio();
         const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
         osc.connect(gain); gain.connect(audioCtx.destination);
-        if (type === "ok") {
-          osc.type = "sine"; osc.frequency.value = 1175;
-          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.11);
-        } else {
-          osc.type = "sawtooth"; osc.frequency.value = 240;
-          gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0, audioCtx.currentTime + 0.12);
-          gain.gain.setValueAtTime(0.2, audioCtx.currentTime + 0.18);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.34);
-        }
+        if (type === "ok") { osc.type = "sine"; osc.frequency.value = 1175; gain.gain.setValueAtTime(0.18, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.11); }
+        else { osc.type = "sawtooth"; osc.frequency.value = 240; gain.gain.setValueAtTime(0.2, audioCtx.currentTime); gain.gain.setValueAtTime(0, audioCtx.currentTime + 0.12); gain.gain.setValueAtTime(0.2, audioCtx.currentTime + 0.18); osc.start(); osc.stop(audioCtx.currentTime + 0.34); }
       } catch {}
     }
 
     let toastTimer = null;
     function showScanToast(ok, code, detailText = "") {
-      const el = document.getElementById("scanToast");
-      const icon = document.getElementById("toastIcon");
+      const el = document.getElementById("scanToast"), icon = document.getElementById("toastIcon");
       icon.className = "toast-icon " + (ok ? "ok" : "dup");
       icon.textContent = ok ? "✓" : "✕";
       document.getElementById("toastText").textContent = ok ? "สแกนแล้ว" : "ซ้ำ!";
@@ -1142,9 +1183,7 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), ok ? 850 : 1400);
     }
 
-    function isValidTrackingCode(raw) {
-      return /^(CLM-\d{8,14}|JTTH\d{10,14}|SPXTH[A-Z0-9]{8,14}|TH\d{10,14}[A-Z]?)$/i.test(raw);
-    }
+    function isValidTrackingCode(raw) { return /^(CLM-\d{8,14}|JTTH\d{10,14}|SPXTH[A-Z0-9]{8,14}|TH\d{10,14}[A-Z]?)$/i.test(raw); }
 
     function getBrandColorKey(name) {
       const n = (name || "").toLowerCase();
@@ -1159,10 +1198,7 @@
       return "default";
     }
 
-    function setSynced(ok, label) {
-      document.getElementById("syncPill").classList.toggle("offline", !ok);
-      document.getElementById("syncText").textContent = label;
-    }
+    function setSynced(ok, label) { document.getElementById("syncPill").classList.toggle("offline", !ok); document.getElementById("syncText").textContent = label; }
 
     function isDarkHex(hex) {
       const c = (hex || "#ffffff").replace("#", "");
@@ -1172,11 +1208,7 @@
     }
 
     function syncThemeToDOM() {
-      const root = document.documentElement;
-      const bg = state.cardBg || "#ffffff";
-      const dark = isDarkHex(bg);
-      const fg = state.cardText || (dark ? "#ffffff" : "#1c1c1e");
-
+      const root = document.documentElement, bg = state.cardBg || "#ffffff", dark = isDarkHex(bg), fg = state.cardText || (dark ? "#ffffff" : "#1c1c1e");
       if (!document.body.classList.contains("dark-mode") || bg !== "#ffffff") {
         root.style.setProperty("--card", bg);
         root.style.setProperty("--card-head", dark ? "rgba(255,255,255,0.06)" : "#fcfcfd");
@@ -1185,18 +1217,13 @@
         root.style.setProperty("--border", dark ? "rgba(255,255,255,0.18)" : "#e5e5ea");
         root.style.setProperty("--soft", dark ? "rgba(255,255,255,0.12)" : "#f2f2f7");
       }
-
-      const pEl = document.getElementById("cardColorPicker");
-      const tEl = document.getElementById("textColorPicker");
+      const pEl = document.getElementById("cardColorPicker"), tEl = document.getElementById("textColorPicker");
       if (pEl) pEl.value = bg;
       if (tEl) tEl.value = fg;
-
       document.body.classList.remove("theme-christmas", "theme-newyear", "theme-custom");
-      if (state.theme === "christmas") {
-        document.body.classList.add("theme-christmas");
-      } else if (state.theme === "newyear") {
-        document.body.classList.add("theme-newyear");
-      } else if (state.theme === "custom" && (state.customBgPortrait || state.customBgLandscape)) {
+      if (state.theme === "christmas") document.body.classList.add("theme-christmas");
+      else if (state.theme === "newyear") document.body.classList.add("theme-newyear");
+      else if (state.theme === "custom" && (state.customBgPortrait || state.customBgLandscape)) {
         const pUrl = state.customBgPortrait ? `url('${state.customBgPortrait}')` : `url('${state.customBgLandscape}')`;
         const lUrl = state.customBgLandscape ? `url('${state.customBgLandscape}')` : `url('${state.customBgPortrait}')`;
         root.style.setProperty("--custom-bg-portrait", pUrl);
@@ -1205,57 +1232,23 @@
       }
     }
 
-    document.getElementById("cardColorPicker").addEventListener("input", e => {
-      const val = e.target.value;
-      state.cardBg = val;
-      state.cardText = isDarkHex(val) ? "#ffffff" : "#1c1c1e";
-      syncThemeToDOM();
-    });
-    document.getElementById("textColorPicker").addEventListener("input", e => {
-      state.cardText = e.target.value;
-      syncThemeToDOM();
-    });
-
-    window.saveCustomColors = async () => {
-      state.cardBg = document.getElementById("cardColorPicker").value;
-      state.cardText = document.getElementById("textColorPicker").value;
-      syncThemeToDOM();
-      await saveConfig();
-      alert("บันทึกสีกรอบและสีตัวหนังสือแล้ว (ซิงก์ทุกเครื่อง)");
-    };
-    window.resetCardColors = async () => {
-      state.cardBg = "#ffffff";
-      state.cardText = "#1c1c1e";
-      syncThemeToDOM();
-      await saveConfig();
-    };
-
-    window.applyWebTheme = async (theme) => {
-      state.theme = theme;
-      if (theme === "default") { state.customBgPortrait = ""; state.customBgLandscape = ""; }
-      syncThemeToDOM();
-      await saveConfig();
-    };
-
+    document.getElementById("cardColorPicker").addEventListener("input", e => { const val = e.target.value; state.cardBg = val; state.cardText = isDarkHex(val) ? "#ffffff" : "#1c1c1e"; syncThemeToDOM(); });
+    document.getElementById("textColorPicker").addEventListener("input", e => { state.cardText = e.target.value; syncThemeToDOM(); });
+    window.saveCustomColors = async () => { state.cardBg = document.getElementById("cardColorPicker").value; state.cardText = document.getElementById("textColorPicker").value; syncThemeToDOM(); await saveConfig(); alert("บันทึกสีกรอบและสีตัวหนังสือแล้ว (ซิงก์ทุกเครื่อง)"); };
+    window.resetCardColors = async () => { state.cardBg = "#ffffff"; state.cardText = "#1c1c1e"; syncThemeToDOM(); await saveConfig(); };
+    window.applyWebTheme = async (theme) => { state.theme = theme; if (theme === "default") { state.customBgPortrait = ""; state.customBgLandscape = ""; } syncThemeToDOM(); await saveConfig(); };
     window.uploadCustomBg = (orient, inputEl) => {
       const file = inputEl.files && inputEl.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
         const img = new Image();
         img.onload = async () => {
-          const canvas = document.createElement("canvas");
-          const max = 900;
-          let w = img.width, h = img.height;
-          if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
-          else if (h > max) { w = Math.round(w * max / h); h = max; }
-          canvas.width = w; canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          const canvas = document.createElement("canvas"), max = 900; let w = img.width, h = img.height;
+          if (w > h && w > max) { h = Math.round(h * max / w); w = max; } else if (h > max) { w = Math.round(w * max / h); h = max; }
+          canvas.width = w; canvas.height = h; canvas.getContext("2d").drawImage(img, 0, 0, w, h);
           const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
-          if (orient === "portrait") state.customBgPortrait = dataUrl;
-          else state.customBgLandscape = dataUrl;
-          state.theme = "custom";
-          syncThemeToDOM();
-          await saveConfig();
+          if (orient === "portrait") state.customBgPortrait = dataUrl; else state.customBgLandscape = dataUrl;
+          state.theme = "custom"; syncThemeToDOM(); await saveConfig();
         };
         img.src = ev.target.result;
       };
@@ -1280,34 +1273,46 @@
         if (d.lang) { state.lang = d.lang; applyLanguage(); }
         if (d.displayMode) { state.displayMode = d.displayMode; applyDisplayMode(); }
       }
-      syncThemeToDOM();
-      setSynced(true, "ออนไลน์"); renderAll();
+      syncThemeToDOM(); setSynced(true, "ออนไลน์"); renderAll();
     }, () => setSynced(false, "ออฟไลน์"));
 
     onSnapshot(ORDERDB_DOC, snap => { state.orderDb = snap.exists() ? (snap.data().map || {}) : {}; renderOrderDb(); });
     onSnapshot(SCANS_COL, snap => {
       const list = []; snap.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
       list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      state.scans = list;
-      setSynced(true, "ออนไลน์"); renderAll();
+      state.scans = list; setSynced(true, "ออนไลน์"); renderAll();
     }, () => setSynced(false, "ออฟไลน์"));
+
+    // Trash 7-day auto-cleanup & live listener
+    onSnapshot(TRASH_COL, async snap => {
+      const now = Date.now(), SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000, list = [];
+      for (const d of snap.docs) {
+        const data = d.data();
+        if (now - (data.deletedAt || 0) > SEVEN_DAYS) await deleteDoc(doc(TRASH_COL, d.id));
+        else list.push({ id: d.id, ...data });
+      }
+      list.sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+      state.trash = list;
+      const b = document.getElementById("navTrashBadge"); if (b) b.textContent = list.length;
+      renderTrash();
+    });
+
+    // Notes live listener
+    onSnapshot(NOTES_COL, snap => {
+      const list = []; snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+      list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      state.notes = list;
+      if (!activeNoteId && list.length) loadNoteToEditor(list[0].id);
+      renderNotesList();
+    });
 
     async function saveConfig() {
       await setDoc(SETTINGS_DOC, {
-        company: state.company,
-        channels: state.channels,
-        couriers: state.couriers,
-        channelLogos: state.channelLogos,
-        courierLogos: state.courierLogos,
-        defaultStatus: state.defaultStatus,
-        soundEnabled: state.soundEnabled,
-        theme: state.theme,
-        customBgPortrait: state.customBgPortrait,
-        customBgLandscape: state.customBgLandscape,
-        cardBg: state.cardBg,
-        cardText: state.cardText,
-        lang: state.lang,
-        displayMode: state.displayMode
+        company: state.company, channels: state.channels, couriers: state.couriers,
+        channelLogos: state.channelLogos, courierLogos: state.courierLogos,
+        defaultStatus: state.defaultStatus, soundEnabled: state.soundEnabled,
+        theme: state.theme, customBgPortrait: state.customBgPortrait, customBgLandscape: state.customBgLandscape,
+        cardBg: state.cardBg, cardText: state.cardText, lang: state.lang, displayMode: state.displayMode
       }, { merge: true });
     }
 
@@ -1317,20 +1322,13 @@
       reader.onload = ev => {
         const img = new Image();
         img.onload = async () => {
-          const canvas = document.createElement("canvas");
-          const size = 96;
-          canvas.width = size; canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, size, size);
-          const ratio = Math.min(size / img.width, size / img.height);
-          const w = img.width * ratio, h = img.height * ratio;
+          const canvas = document.createElement("canvas"), size = 96; canvas.width = size; canvas.height = size;
+          const ctx = canvas.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+          const ratio = Math.min(size / img.width, size / img.height), w = img.width * ratio, h = img.height * ratio;
           ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
           const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-          if (kind === "channel") state.channelLogos[name] = dataUrl;
-          else state.courierLogos[name] = dataUrl;
-          await saveConfig();
-          renderAll();
+          if (kind === "channel") state.channelLogos[name] = dataUrl; else state.courierLogos[name] = dataUrl;
+          await saveConfig(); renderAll();
         };
         img.src = ev.target.result;
       };
@@ -1341,20 +1339,15 @@
     function getMonthStr() { return getTodayStr().slice(0, 7); }
     function getTimeStr() { return new Date().toLocaleTimeString("th-TH", { hour12: false }); }
 
-    const pdfMonthEl = document.getElementById("pdfMonthInput");
-    pdfMonthEl.value = getMonthStr();
+    const pdfMonthEl = document.getElementById("pdfMonthInput"); pdfMonthEl.value = getMonthStr();
     function updatePdfMonthDisplay() {
       const [y, m] = (pdfMonthEl.value || getMonthStr()).split("-");
       const thMonths = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
       document.getElementById("pdfMonthDisplay").textContent = `${thMonths[Number(m)-1] || ""} ${Number(y)+543}`;
     }
-    pdfMonthEl.addEventListener("input", updatePdfMonthDisplay);
-    updatePdfMonthDisplay();
+    pdfMonthEl.addEventListener("input", updatePdfMonthDisplay); updatePdfMonthDisplay();
 
-    function updateClock() {
-      const d = new Date();
-      document.getElementById("liveClock").textContent = `${d.toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "numeric" })} • ${d.toLocaleTimeString("th-TH", { hour12: false })}`;
-    }
+    function updateClock() { const d = new Date(); document.getElementById("liveClock").textContent = `${d.toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "numeric" })} • ${d.toLocaleTimeString("th-TH", { hour12: false })}`; }
     setInterval(updateClock, 1000); updateClock();
 
     function showAlert(id, msg, kind = "ok") { const el = document.getElementById(id); el.textContent = msg; el.className = `alert show ${kind}`; }
@@ -1365,15 +1358,13 @@
       if (target === "settings") window.openSettingSub("hub");
       if (target === "scan") setTimeout(() => document.getElementById("barcodeInput").focus(), 60);
       if (target === "cancel") setTimeout(() => document.getElementById("cancelBarcodeInput").focus(), 60);
-      window.scrollTo({ top: 0, behavior: "instant" });
-      renderAll();
+      window.scrollTo({ top: 0, behavior: "instant" }); renderAll();
     };
     document.querySelectorAll(".nav-item, .bnav-item").forEach(btn => btn.addEventListener("click", () => window.switchTab(btn.dataset.tab)));
     window.openSettingSub = sub => { document.querySelectorAll(".settings-subpage").forEach(el => el.classList.remove("active")); document.getElementById(`settings-${sub}`).classList.add("active"); };
 
     function renderCompanyHeader() {
-      const c = state.company;
-      const logoEl = document.getElementById("headerLogo"), phEl = document.getElementById("headerLogoPh"), prevEl = document.getElementById("settingsLogoPreview");
+      const c = state.company, logoEl = document.getElementById("headerLogo"), phEl = document.getElementById("headerLogoPh"), prevEl = document.getElementById("settingsLogoPreview");
       if (c.logo) { logoEl.src = c.logo; logoEl.classList.add("show"); phEl.classList.add("hide"); prevEl.src = c.logo; prevEl.style.display = "block"; }
       else { logoEl.classList.remove("show"); phEl.classList.remove("hide"); prevEl.style.display = "none"; }
       document.getElementById("headerCompanyName").textContent = c.name || "ตั้งค่าชื่อบริษัทได้ในตั้งค่า";
@@ -1385,7 +1376,7 @@
       reader.onload = ev => {
         const img = new Image();
         img.onload = async () => {
-          const canvas = document.createElement("canvas"); const max = 240; let w = img.width, h = img.height;
+          const canvas = document.createElement("canvas"), max = 240; let w = img.width, h = img.height;
           if (w > h && w > max) { h = Math.round(h * max / w); w = max; } else if (h > max) { w = Math.round(w * max / h); h = max; }
           canvas.width = w; canvas.height = h; canvas.getContext("2d").drawImage(img, 0, 0, w, h);
           state.company.logo = canvas.toDataURL("image/jpeg", 0.85); renderCompanyHeader(); await saveConfig();
@@ -1402,206 +1393,85 @@
       await saveConfig(); showAlert("companyAlert", "บันทึกข้อมูลบริษัทเรียบร้อยแล้ว", "ok");
     });
 
-    // Core Rapid Scan
     async function processScanCode(rawCode, extraDetail = "") {
-      const raw = (rawCode || "").trim().toUpperCase();
-      if (!raw) return false;
-
+      const raw = (rawCode || "").trim().toUpperCase(); if (!raw) return false;
       const dup = state.scans.find(s => s.tracking === raw);
-      if (dup) {
-        playBeep("dup");
-        showScanToast(false, raw, `ซ้ำ! ลำดับที่ ${dup.seq} (${dup.time})`);
-        showAlert("scanAlert", `สแกนซ้ำ! ${raw} บันทึกแล้วเมื่อ ${dup.date} เวลา ${dup.time} (ลำดับที่ ${dup.seq})`, "dup");
-        return false;
-      }
-
-      let channel = state.selectedChannel;
-      let courier = state.selectedCourier;
-      if (raw.startsWith("CLM-")) {
-        const clm = state.channels.find(c => c.includes("เคลม"));
-        if (clm) channel = clm;
-      } else if (raw.startsWith("JTTH")) {
-        const jt = state.couriers.find(c => c.toUpperCase().includes("J&T"));
-        if (jt) courier = jt;
-      }
-
-      const today = getTodayStr();
-      const todayCount = state.scans.filter(s => s.date === today).length;
-      const matched = state.orderDb[raw];
-
-      const record = {
-        seq: todayCount + 1,
-        date: today,
-        time: getTimeStr(),
-        orderDate: matched?.orderDate || "",
-        orderId: matched?.orderId || "",
-        tracking: raw,
-        channel: matched?.channel || channel,
-        courier,
-        status: state.defaultStatus,
-        canceled: false,
-        cancelReason: "",
-        canceledAt: "",
-        detail: extraDetail || matched?.detail || "",
-        amount: matched?.amount != null ? Number(matched.amount) : null,
-        createdAt: Date.now()
-      };
-
-      playBeep("ok");
-      showScanToast(true, raw, `ลำดับที่ ${record.seq} • ${raw}`);
-      await setDoc(doc(SCANS_COL, raw), record);
-      showAlert("scanAlert", `บันทึกลำดับที่ ${record.seq}: ${raw}${record.amount != null ? ` (${Number(record.amount).toLocaleString()} บาท)` : ""}`, "ok");
-      return true;
+      if (dup) { playBeep("dup"); showScanToast(false, raw, `ซ้ำ! ลำดับที่ ${dup.seq} (${dup.time})`); showAlert("scanAlert", `สแกนซ้ำ! ${raw} บันทึกแล้วเมื่อ ${dup.date} เวลา ${dup.time} (ลำดับที่ ${dup.seq})`, "dup"); return false; }
+      let channel = state.selectedChannel, courier = state.selectedCourier;
+      if (raw.startsWith("CLM-")) { const clm = state.channels.find(c => c.includes("เคลม")); if (clm) channel = clm; }
+      else if (raw.startsWith("JTTH")) { const jt = state.couriers.find(c => c.toUpperCase().includes("J&T")); if (jt) courier = jt; }
+      const today = getTodayStr(), todayCount = state.scans.filter(s => s.date === today).length, matched = state.orderDb[raw];
+      const record = { seq: todayCount + 1, date: today, time: getTimeStr(), orderDate: matched?.orderDate || "", orderId: matched?.orderId || "", tracking: raw, channel: matched?.channel || channel, courier, status: state.defaultStatus, canceled: false, cancelReason: "", canceledAt: "", detail: extraDetail || matched?.detail || "", amount: matched?.amount != null ? Number(matched.amount) : null, createdAt: Date.now() };
+      playBeep("ok"); showScanToast(true, raw, `ลำดับที่ ${record.seq} • ${raw}`); await setDoc(doc(SCANS_COL, raw), record);
+      showAlert("scanAlert", `บันทึกลำดับที่ ${record.seq}: ${raw}${record.amount != null ? ` (${Number(record.amount).toLocaleString()} บาท)` : ""}`, "ok"); return true;
     }
 
-    function handleInputScan() {
-      unlockAudio();
-      const input = document.getElementById("barcodeInput");
-      const val = input.value; input.value = ""; input.focus();
-      processScanCode(val);
-    }
+    function handleInputScan() { unlockAudio(); const input = document.getElementById("barcodeInput"); const val = input.value; input.value = ""; input.focus(); processScanCode(val); }
     document.getElementById("btnManualScan").addEventListener("click", handleInputScan);
     document.getElementById("barcodeInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); handleInputScan(); } });
 
-    // Cancel Parcel Flow
     async function handleCancelParcel() {
-      unlockAudio();
-      const input = document.getElementById("cancelBarcodeInput");
-      const raw = input.value.trim().toUpperCase();
-      input.value = ""; input.focus();
-      if (!raw) return;
-
-      const reason = document.getElementById("cancelReasonSelect").value;
-      const target = state.scans.find(s => s.tracking === raw);
-      if (!target) {
-        playBeep("dup");
-        showScanToast(false, raw, "ไม่พบในระบบ");
-        showAlert("cancelAlert", `ไม่พบเลขพัสดุ ${raw} ในระบบที่สแกนไว้`, "dup");
-        return;
-      }
-      if (target.canceled) {
-        playBeep("dup");
-        showScanToast(false, raw, "ยกเลิกไปแล้ว");
-        showAlert("cancelAlert", `พัสดุ ${raw} ถูกยกเลิกไปแล้วเมื่อ ${target.canceledAt}`, "dup");
-        return;
-      }
-
+      unlockAudio(); const input = document.getElementById("cancelBarcodeInput"), raw = input.value.trim().toUpperCase(); input.value = ""; input.focus(); if (!raw) return;
+      const reason = document.getElementById("cancelReasonSelect").value, target = state.scans.find(s => s.tracking === raw);
+      if (!target) { playBeep("dup"); showScanToast(false, raw, "ไม่พบในระบบ"); showAlert("cancelAlert", `ไม่พบเลขพัสดุ ${raw} ในระบบที่สแกนไว้`, "dup"); return; }
+      if (target.canceled) { playBeep("dup"); showScanToast(false, raw, "ยกเลิกไปแล้ว"); showAlert("cancelAlert", `พัสดุ ${raw} ถูกยกเลิกไปแล้วเมื่อ ${target.canceledAt}`, "dup"); return; }
       const canceledAt = `${getTodayStr()} ${getTimeStr()}`;
       await updateDoc(doc(SCANS_COL, target.id), { canceled: true, status: "ยกเลิกแล้ว", cancelReason: reason, canceledAt });
-      playBeep("ok");
-      showScanToast(true, raw, "ยกเลิกพัสดุแล้ว");
-      showAlert("cancelAlert", `ยกเลิกพัสดุ ${raw} เรียบร้อย (${reason})`, "ok");
+      playBeep("ok"); showScanToast(true, raw, "ยกเลิกพัสดุแล้ว"); showAlert("cancelAlert", `ยกเลิกพัสดุ ${raw} เรียบร้อย (${reason})`, "ok");
     }
     document.getElementById("btnConfirmCancel").addEventListener("click", handleCancelParcel);
     document.getElementById("cancelBarcodeInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); handleCancelParcel(); } });
 
-    // Camera Quick Chips
     function renderCamQuickChips() {
-      const chRow = document.getElementById("camChannelChips");
-      const coRow = document.getElementById("camCourierChips");
-      if (!chRow || !coRow) return;
-      chRow.innerHTML = state.channels.map(ch => {
-        const logo = state.channelLogos[ch];
-        const inner = logo ? `<img src="${logo}" alt="${ch}" />` : ch.slice(0, 2);
-        return `<button type="button" class="cam-chip ${state.selectedChannel === ch ? "active" : ""}" title="${ch}" onclick="selectCamChannel('${ch}')">${inner}</button>`;
-      }).join("");
-      coRow.innerHTML = state.couriers.map(co => {
-        const logo = state.courierLogos[co];
-        const inner = logo ? `<img src="${logo}" alt="${co}" />` : co.slice(0, 2);
-        return `<button type="button" class="cam-chip ${state.selectedCourier === co ? "active" : ""}" title="${co}" onclick="selectCamCourier('${co}')">${inner}</button>`;
-      }).join("");
+      const chRow = document.getElementById("camChannelChips"), coRow = document.getElementById("camCourierChips"); if (!chRow || !coRow) return;
+      chRow.innerHTML = state.channels.map(ch => { const logo = state.channelLogos[ch]; return `<button type="button" class="cam-chip ${state.selectedChannel === ch ? "active" : ""}" title="${ch}" onclick="selectCamChannel('${ch}')">${logo ? `<img src="${logo}" alt="${ch}" />` : ch.slice(0, 2)}</button>`; }).join("");
+      coRow.innerHTML = state.couriers.map(co => { const logo = state.courierLogos[co]; return `<button type="button" class="cam-chip ${state.selectedCourier === co ? "active" : ""}" title="${co}" onclick="selectCamCourier('${co}')">${logo ? `<img src="${logo}" alt="${co}" />` : co.slice(0, 2)}</button>`; }).join("");
     }
     window.selectCamChannel = ch => { state.selectedChannel = ch; renderPills(); renderCamQuickChips(); };
     window.selectCamCourier = co => { state.selectedCourier = co; renderPills(); renderCamQuickChips(); };
 
-    // Full-Screen Camera Scanner
-    let camStream = null, codeReader = null, lastCamCode = "", lastCamTime = 0;
-    let camPurpose = "scan";
-
+    let camStream = null, codeReader = null, lastCamCode = "", lastCamTime = 0, camPurpose = "scan";
     async function openCamera(mode) {
-      unlockAudio();
-      const modal = document.getElementById("camModal"), video = document.getElementById("camVideo");
-      const frame = document.getElementById("camFrame"), laser = document.getElementById("camLaser");
-      const btnOcr = document.getElementById("btnCaptureOcr"), status = document.getElementById("camStatus");
-      const quickBar = document.getElementById("camQuickBar");
-      renderCamQuickChips();
-      modal.classList.add("open");
-      if (mode === "barcode") {
-        document.getElementById("camTitle").textContent = camPurpose === "cancel" ? "สแกนเพื่อยกเลิก" : "สแกนบาร์โค้ด";
-        frame.classList.remove("ocr-mode"); laser.style.display = "block"; btnOcr.style.display = "none";
-        quickBar.style.display = camPurpose === "cancel" ? "none" : "flex";
-        status.textContent = "เล็งบาร์โค้ด CLM / JTTH / TH / SPXTH";
-      } else {
-        document.getElementById("camTitle").textContent = "ถ่ายใบออเดอร์";
-        frame.classList.add("ocr-mode"); laser.style.display = "none"; btnOcr.style.display = "block";
-        quickBar.style.display = "none";
-        status.textContent = "จัดใบออเดอร์ในกรอบสีเขียว แล้วกดถ่ายภาพ";
-      }
+      unlockAudio(); const modal = document.getElementById("camModal"), video = document.getElementById("camVideo"), frame = document.getElementById("camFrame"), laser = document.getElementById("camLaser"), btnOcr = document.getElementById("btnCaptureOcr"), status = document.getElementById("camStatus"), quickBar = document.getElementById("camQuickBar");
+      renderCamQuickChips(); modal.classList.add("open");
+      if (mode === "barcode") { document.getElementById("camTitle").textContent = camPurpose === "cancel" ? "สแกนเพื่อยกเลิก" : "สแกนบาร์โค้ด"; frame.classList.remove("ocr-mode"); laser.style.display = "block"; btnOcr.style.display = "none"; quickBar.style.display = camPurpose === "cancel" ? "none" : "flex"; status.textContent = "เล็งบาร์โค้ด CLM / JTTH / TH / SPXTH"; }
+      else { document.getElementById("camTitle").textContent = "ถ่ายใบออเดอร์"; frame.classList.add("ocr-mode"); laser.style.display = "none"; btnOcr.style.display = "block"; quickBar.style.display = "none"; status.textContent = "จัดใบออเดอร์ในกรอบสีเขียว แล้วกดถ่ายภาพ"; }
       try {
-        camStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
-          audio: false
-        });
-        video.srcObject = camStream;
-        await video.play().catch(() => {});
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+        video.srcObject = camStream; await video.play().catch(() => {});
         if (mode === "barcode" && window.ZXing) {
           codeReader = new ZXing.BrowserMultiFormatReader();
           codeReader.decodeFromStream(camStream, video, (result) => {
             if (result) {
-              const txt = result.getText().trim().toUpperCase();
-              if (!isValidTrackingCode(txt)) return;
-              const now = Date.now();
-              if (txt === lastCamCode && now - lastCamTime < 1500) return;
-              lastCamCode = txt; lastCamTime = now;
-              status.textContent = `พบ: ${txt}`;
-              if (camPurpose === "cancel") { document.getElementById("cancelBarcodeInput").value = txt; handleCancelParcel(); }
-              else { processScanCode(txt); }
+              const txt = result.getText().trim().toUpperCase(); if (!isValidTrackingCode(txt)) return;
+              const now = Date.now(); if (txt === lastCamCode && now - lastCamTime < 1500) return;
+              lastCamCode = txt; lastCamTime = now; status.textContent = `พบ: ${txt}`;
+              if (camPurpose === "cancel") { document.getElementById("cancelBarcodeInput").value = txt; handleCancelParcel(); } else processScanCode(txt);
             }
           });
         }
       } catch { status.textContent = "ไม่สามารถเปิดกล้องได้ กรุณาอนุญาตสิทธิ์การใช้กล้อง"; }
     }
-    function closeCamera() {
-      document.getElementById("camModal").classList.remove("open");
-      if (codeReader) { try { codeReader.reset(); } catch {} codeReader = null; }
-      if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-    }
+    function closeCamera() { document.getElementById("camModal").classList.remove("open"); if (codeReader) { try { codeReader.reset(); } catch {} codeReader = null; } if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } }
     document.getElementById("btnOpenBarcodeCam").addEventListener("click", () => { camPurpose = "scan"; openCamera("barcode"); });
     document.getElementById("btnOpenCancelCam").addEventListener("click", () => { camPurpose = "cancel"; openCamera("barcode"); });
     document.getElementById("btnOpenOcrCam").addEventListener("click", () => { camPurpose = "scan"; openCamera("ocr"); });
     document.getElementById("btnCloseCam").addEventListener("click", closeCamera);
 
     document.getElementById("btnCaptureOcr").addEventListener("click", async () => {
-      const video = document.getElementById("camVideo"), status = document.getElementById("camStatus");
-      status.textContent = "กำลังอ่านเลขพัสดุ...";
-      const canvas = document.createElement("canvas"); canvas.width = video.videoWidth; canvas.height = video.videoHeight;
-      canvas.getContext("2d").drawImage(video, 0, 0);
-      try {
-        const { data: { text } } = await Tesseract.recognize(canvas, "eng");
-        const cleanText = text.replace(/\s+/g, " ").trim();
-        const match = cleanText.match(/(CLM-\d{8,14}|JTTH\d{10,14}|SPXTH[A-Z0-9]{8,14}|TH\d{10,14}[A-Z]?)/i);
-        if (match) { await processScanCode(match[1].toUpperCase()); closeCamera(); }
-        else status.textContent = "ไม่พบเลขพัสดุหรือเลข CLM-... ชัดเจน ลองถ่ายใหม่";
-      } catch { status.textContent = "ประมวลผลไม่สำเร็จ"; }
+      const video = document.getElementById("camVideo"), status = document.getElementById("camStatus"); status.textContent = "กำลังอ่านเลขพัสดุ...";
+      const canvas = document.createElement("canvas"); canvas.width = video.videoWidth; canvas.height = video.videoHeight; canvas.getContext("2d").drawImage(video, 0, 0);
+      try { const { data: { text } } = await Tesseract.recognize(canvas, "eng"); const match = text.replace(/\s+/g, " ").trim().match(/(CLM-\d{8,14}|JTTH\d{10,14}|SPXTH[A-Z0-9]{8,14}|TH\d{10,14}[A-Z]?)/i); if (match) { await processScanCode(match[1].toUpperCase()); closeCamera(); } else status.textContent = "ไม่พบเลขพัสดุหรือเลข CLM-... ชัดเจน ลองถ่ายใหม่"; } catch { status.textContent = "ประมวลผลไม่สำเร็จ"; }
     });
 
     async function autoMatchExistingScans(sourceMap) {
       let updated = 0;
       for (const s of state.scans) {
-        const m = sourceMap[s.tracking];
-        if (!m) continue;
+        const m = sourceMap[s.tracking]; if (!m) continue;
         const needAmount = (s.amount === null || s.amount === undefined) && m.amount !== null && m.amount !== undefined;
-        const needDetail = !s.detail && !!m.detail;
-        const needOrderDate = !s.orderDate && !!m.orderDate;
-        const needOrderId = !s.orderId && !!m.orderId;
+        const needDetail = !s.detail && !!m.detail, needOrderDate = !s.orderDate && !!m.orderDate, needOrderId = !s.orderId && !!m.orderId;
         if (needAmount || needDetail || needOrderDate || needOrderId) {
-          await updateDoc(doc(SCANS_COL, s.id), {
-            amount: needAmount ? Number(m.amount) : (s.amount ?? null),
-            detail: needDetail ? m.detail : (s.detail || ""),
-            orderDate: needOrderDate ? m.orderDate : (s.orderDate || ""),
-            orderId: needOrderId ? m.orderId : (s.orderId || ""),
-            channel: m.channel || s.channel
-          });
+          await updateDoc(doc(SCANS_COL, s.id), { amount: needAmount ? Number(m.amount) : (s.amount ?? null), detail: needDetail ? m.detail : (s.detail || ""), orderDate: needOrderDate ? m.orderDate : (s.orderDate || ""), orderId: needOrderId ? m.orderId : (s.orderId || ""), channel: m.channel || s.channel });
           updated++;
         }
       }
@@ -1609,36 +1479,18 @@
     }
 
     document.getElementById("tiktokFileInput").addEventListener("change", async e => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
+      const files = Array.from(e.target.files || []); if (!files.length) return;
       document.getElementById("selectedFileHint").textContent = `เลือกแล้ว ${files.length} ไฟล์`;
-      const nextMap = { ...state.orderDb };
-      const orderItems = {};
-      let fileCount = 0;
-
+      const nextMap = { ...state.orderDb }, orderItems = {}; let fileCount = 0;
       for (const file of files) {
         try {
-          const buf = await file.arrayBuffer();
-          const wb = XLSX.read(buf, { type: "array" });
-          const sheet = wb.Sheets[wb.SheetNames[0]];
-          const rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+          const buf = await file.arrayBuffer(), wb = XLSX.read(buf, { type: "array" }), sheet = wb.Sheets[wb.SheetNames[0]], rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
           rows.forEach(r => {
-            const getCol = (names) => {
-              for (const n of names) {
-                const key = Object.keys(r).find(k => k.trim().toLowerCase() === n.toLowerCase());
-                if (key !== undefined && String(r[key]).trim() !== "") return String(r[key]).trim();
-              }
-              return "";
-            };
-            const tracking = getCol(["Tracking ID", "tracking_no", "Tracking Number", "เลขพัสดุ"]).toUpperCase();
-            if (!tracking) return;
-            const orderId = getCol(["Order ID", "order_id", "Order Number", "หมายเลขคำสั่งซื้อ"]);
-            const orderDate = getCol(["Created Time", "Order Date", "Paid Time", "วันที่สั่งซื้อ"]);
-            const prod = getCol(["Product Name", "Seller SKU", "detail", "ชื่อสินค้า"]);
-            const qty = getCol(["Quantity", "Qty", "จำนวน"]) || "1";
-            const rawAmt = getCol(["Order Amount", "Total", "Subtotal After Discount", "amount", "ยอดขาย"]);
-            const amount = rawAmt ? Number(rawAmt.replace(/[^0-9.-]/g, "")) : null;
-
+            const getCol = names => { for (const n of names) { const key = Object.keys(r).find(k => k.trim().toLowerCase() === n.toLowerCase()); if (key !== undefined && String(r[key]).trim() !== "") return String(r[key]).trim(); } return ""; };
+            const tracking = getCol(["Tracking ID", "tracking_no", "Tracking Number", "เลขพัสดุ"]).toUpperCase(); if (!tracking) return;
+            const orderId = getCol(["Order ID", "order_id", "Order Number", "หมายเลขคำสั่งซื้อ"]), orderDate = getCol(["Created Time", "Order Date", "Paid Time", "วันที่สั่งซื้อ"]);
+            const prod = getCol(["Product Name", "Seller SKU", "detail", "ชื่อสินค้า"]), qty = getCol(["Quantity", "Qty", "จำนวน"]) || "1";
+            const rawAmt = getCol(["Order Amount", "Total", "Subtotal After Discount", "amount", "ยอดขาย"]), amount = rawAmt ? Number(rawAmt.replace(/[^0-9.-]/g, "")) : null;
             const itemLabel = prod ? `${prod} x${qty}` : "";
             if (!orderItems[tracking]) orderItems[tracking] = { items: [], orderDate, orderId, amount, channel: "TikTok" };
             if (itemLabel && !orderItems[tracking].items.includes(itemLabel)) orderItems[tracking].items.push(itemLabel);
@@ -1649,191 +1501,129 @@
           fileCount++;
         } catch (err) { console.error(err); }
       }
-
-      Object.entries(orderItems).forEach(([t, v]) => {
-        nextMap[t] = { orderDate: v.orderDate, orderId: v.orderId, detail: v.items.join(", "), amount: isNaN(v.amount) ? null : v.amount, channel: v.channel };
-      });
-
-      await setDoc(ORDERDB_DOC, { map: nextMap });
-      state.orderDb = nextMap;
+      Object.entries(orderItems).forEach(([t, v]) => { nextMap[t] = { orderDate: v.orderDate, orderId: v.orderId, detail: v.items.join(", "), amount: isNaN(v.amount) ? null : v.amount, channel: v.channel }; });
+      await setDoc(ORDERDB_DOC, { map: nextMap }); state.orderDb = nextMap;
       const autoUpdated = await autoMatchExistingScans(nextMap);
       showAlert("importAlert", `นำเข้าสำเร็จ ${fileCount} ไฟล์ รวม ${Object.keys(orderItems).length} ออเดอร์` + (autoUpdated > 0 ? ` — ดึงข้อมูลเติมให้ใบที่สแกนไปแล้วอัตโนมัติ ${autoUpdated} รายการ` : " (พร้อมจับคู่ทันที)"), "ok");
     });
 
-    document.getElementById("btnRematch").addEventListener("click", async () => {
-      const updated = await autoMatchExistingScans(state.orderDb);
-      showAlert("importAlert", `จับคู่เติมข้อมูลให้ ${updated} รายการแล้ว`, "ok");
-    });
+    document.getElementById("btnRematch").addEventListener("click", async () => { const updated = await autoMatchExistingScans(state.orderDb); showAlert("importAlert", `จับคู่เติมข้อมูลให้ ${updated} รายการแล้ว`, "ok"); });
     document.getElementById("btnClearOrderDb").addEventListener("click", async () => { if (confirm("ยืนยันล้างฐานข้อมูลจับคู่?")) await setDoc(ORDERDB_DOC, { map: {} }); });
 
-    // Edit Modal Logic
     window.openEditModal = id => {
-      const r = state.scans.find(s => s.id === id);
-      if (!r) return;
-      document.getElementById("editDocId").value = r.id;
-      document.getElementById("editTrackingText").textContent = r.tracking;
-      document.getElementById("editOrderId").value = r.orderId || "";
-      document.getElementById("editChannel").innerHTML = state.channels.map(c => `<option value="${c}">${c}</option>`).join("");
-      document.getElementById("editChannel").value = r.channel || state.channels[0];
-      document.getElementById("editCourier").innerHTML = state.couriers.map(c => `<option value="${c}">${c}</option>`).join("");
-      document.getElementById("editCourier").value = r.courier || state.couriers[0];
-      document.getElementById("editStatus").value = r.status || "";
-      document.getElementById("editOrderDate").value = r.orderDate || "";
-      document.getElementById("editDetail").value = r.detail || "";
-      document.getElementById("editAmount").value = r.amount != null ? r.amount : "";
+      const r = state.scans.find(s => s.id === id); if (!r) return;
+      document.getElementById("editDocId").value = r.id; document.getElementById("editTrackingText").textContent = r.tracking; document.getElementById("editOrderId").value = r.orderId || "";
+      document.getElementById("editChannel").innerHTML = state.channels.map(c => `<option value="${c}">${c}</option>`).join(""); document.getElementById("editChannel").value = r.channel || state.channels[0];
+      document.getElementById("editCourier").innerHTML = state.couriers.map(c => `<option value="${c}">${c}</option>`).join(""); document.getElementById("editCourier").value = r.courier || state.couriers[0];
+      document.getElementById("editStatus").value = r.status || ""; document.getElementById("editOrderDate").value = r.orderDate || ""; document.getElementById("editDetail").value = r.detail || ""; document.getElementById("editAmount").value = r.amount != null ? r.amount : "";
       document.getElementById("editModal").classList.add("open");
     };
     window.closeEditModal = () => document.getElementById("editModal").classList.remove("open");
-
     document.getElementById("btnSaveEdit").addEventListener("click", async () => {
-      const id = document.getElementById("editDocId").value;
-      if (!id) return;
-      const newStatus = document.getElementById("editStatus").value.trim() || state.defaultStatus;
-      const amtVal = document.getElementById("editAmount").value;
-      const isCanceled = newStatus.includes("ยกเลิก");
-      await updateDoc(doc(SCANS_COL, id), {
-        orderId: document.getElementById("editOrderId").value.trim(),
-        channel: document.getElementById("editChannel").value,
-        courier: document.getElementById("editCourier").value,
-        status: newStatus,
-        canceled: isCanceled,
-        orderDate: document.getElementById("editOrderDate").value.trim(),
-        detail: document.getElementById("editDetail").value.trim(),
-        amount: amtVal === "" ? null : Number(amtVal)
-      });
+      const id = document.getElementById("editDocId").value; if (!id) return;
+      const newStatus = document.getElementById("editStatus").value.trim() || state.defaultStatus, amtVal = document.getElementById("editAmount").value;
+      await updateDoc(doc(SCANS_COL, id), { orderId: document.getElementById("editOrderId").value.trim(), channel: document.getElementById("editChannel").value, courier: document.getElementById("editCourier").value, status: newStatus, canceled: newStatus.includes("ยกเลิก"), orderDate: document.getElementById("editOrderDate").value.trim(), detail: document.getElementById("editDetail").value.trim(), amount: amtVal === "" ? null : Number(amtVal) });
       window.closeEditModal();
     });
 
-    // Delete Single & Bulk
-    window.deleteSingleScan = async id => { if (!confirm(`ต้องการลบรายการ ${id}?`)) return; await deleteDoc(doc(SCANS_COL, id)); selectedIds.delete(id); updateBulkBar(); };
+    // Move to Trash instead of instant permanent delete
+    window.deleteSingleScan = async id => {
+      const target = state.scans.find(s => s.id === id);
+      if (!target || !confirm(`ย้ายรายการ ${target.tracking} ไปถังขยะ? (กู้คืนได้ภายใน 7 วัน)`)) return;
+      await setDoc(doc(TRASH_COL, target.id), { ...target, deletedAt: Date.now(), deletedDate: `${getTodayStr()} ${getTimeStr()}` });
+      await deleteDoc(doc(SCANS_COL, id)); selectedIds.delete(id); updateBulkBar();
+    };
     window.toggleRowSelect = (id, checked) => { if (checked) selectedIds.add(id); else selectedIds.delete(id); updateBulkBar(); };
     function updateBulkBar() { document.getElementById("bulkBar").classList.toggle("show", selectedIds.size > 0); document.getElementById("bulkCountText").textContent = `เลือกแล้ว ${selectedIds.size} รายการ`; }
-    document.getElementById("chkSelectAll").addEventListener("change", e => {
-      const rows = getFilteredHistory();
-      if (e.target.checked) rows.forEach(r => selectedIds.add(r.id)); else rows.forEach(r => selectedIds.delete(r.id));
-      renderHistory(); updateBulkBar();
-    });
+    document.getElementById("chkSelectAll").addEventListener("change", e => { const rows = getFilteredHistory(); if (e.target.checked) rows.forEach(r => selectedIds.add(r.id)); else rows.forEach(r => selectedIds.delete(r.id)); renderHistory(); updateBulkBar(); });
     document.getElementById("btnBulkDelete").addEventListener("click", async () => {
-      if (!selectedIds.size || !confirm(`ยืนยันลบทั้งหมด ${selectedIds.size} รายการ?`)) return;
-      for (const id of Array.from(selectedIds)) await deleteDoc(doc(SCANS_COL, id));
+      if (!selectedIds.size || !confirm(`ย้ายที่เลือกทั้งหมด ${selectedIds.size} รายการไปถังขยะ? (กู้คืนได้ภายใน 7 วัน)`)) return;
+      for (const id of Array.from(selectedIds)) {
+        const target = state.scans.find(s => s.id === id);
+        if (target) await setDoc(doc(TRASH_COL, target.id), { ...target, deletedAt: Date.now(), deletedDate: `${getTodayStr()} ${getTimeStr()}` });
+        await deleteDoc(doc(SCANS_COL, id));
+      }
       selectedIds.clear(); document.getElementById("chkSelectAll").checked = false; updateBulkBar();
     });
 
-    window.savePendingRow = async id => {
-      const detail = document.getElementById(`pd_${id}`).value.trim(), val = document.getElementById(`pa_${id}`).value;
-      await updateDoc(doc(SCANS_COL, id), { detail, amount: val === "" ? null : Number(val) });
+    // Trash Actions
+    window.restoreFromTrash = async id => {
+      const t = state.trash.find(x => x.id === id); if (!t) return;
+      const { deletedAt, deletedDate, ...originalData } = t;
+      await setDoc(doc(SCANS_COL, id), originalData);
+      await deleteDoc(doc(TRASH_COL, id));
+      alert(`กู้คืนรายการ ${t.tracking} กลับไปที่เดิมเรียบร้อยแล้ว`);
     };
+    window.deleteForeverTrash = async id => { if (!confirm("ยืนยันลบถาวร? (จะไม่สามารถกู้คืนได้อีก)")) return; await deleteDoc(doc(TRASH_COL, id)); };
+    document.getElementById("btnEmptyTrash").addEventListener("click", async () => { if (!state.trash.length || !confirm("ยืนยันล้างถังขยะทั้งหมดถาวร?")) return; for (const t of state.trash) await deleteDoc(doc(TRASH_COL, t.id)); });
 
-    // Scale A4 pages smoothly to fit mobile screen width
-    function scalePdfPagesToFit() {
-      const box = document.getElementById("pdfScaleBox");
-      const pages = box.querySelectorAll(".pdf-page-a4");
-      if (!pages.length) return;
-      const availW = Math.max(280, window.innerWidth - 28);
-      const a4PxW = 794;
-      const scale = availW < a4PxW ? (availW / a4PxW) : 1;
-      pages.forEach(p => {
-        p.style.transform = scale < 1 ? `scale(${scale})` : "none";
-        if (scale < 1) {
-          const shrinkH = (1123 * (1 - scale));
-          p.style.marginBottom = `-${shrinkH}px`;
-        } else {
-          p.style.marginBottom = "0px";
-        }
-      });
+    function renderTrash() {
+      const el = document.getElementById("trashTableBody"), lbl = document.getElementById("trashCountLabel"); if (!el || !lbl) return;
+      lbl.textContent = state.trash.length;
+      const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
+      el.innerHTML = state.trash.length ? state.trash.map(r => {
+        const leftMs = Math.max(0, SEVEN_DAYS - (Date.now() - (r.deletedAt || 0)));
+        const leftDays = Math.ceil(leftMs / (24 * 60 * 60 * 1000));
+        return `<tr><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId || "-"}</td><td><span class="tag">${r.channel || "-"}</span> <span class="tag">${r.courier || "-"}</span></td><td class="mono">${r.deletedDate || "-"}</td><td><strong>${leftDays} วัน</strong></td><td style="text-align:right;" class="mono">${r.amount != null ? Number(r.amount).toLocaleString() + " บาท" : "-"}</td><td style="text-align:center; white-space:nowrap;"><button class="btn btn-sm btn-blue" onclick="restoreFromTrash('${r.id}')" style="margin-right:4px;">กู้คืน</button><button class="btn btn-sm btn-danger-outline" onclick="deleteForeverTrash('${r.id}')">ลบถาวร</button></td></tr>`;
+      }).join("") : `<tr><td colspan="7" class="empty">ถังขยะว่างเปล่า</td></tr>`;
     }
-    window.addEventListener("resize", () => {
-      if (document.getElementById("pdfPreviewModal").classList.contains("open")) scalePdfPagesToFit();
+
+    // Notes Actions
+    function renderNotesList() {
+      const wrap = document.getElementById("notesListWrap"); if (!wrap) return;
+      wrap.innerHTML = state.notes.length ? state.notes.map(n => `<button type="button" class="note-item ${n.id === activeNoteId ? "active" : ""}" onclick="loadNoteToEditor('${n.id}')"><div class="note-item-title">${n.title || "โน้ตไม่มีหัวข้อ"}</div><div class="note-item-date">${n.updatedDate || ""}</div></button>`).join("") : `<div class="empty" style="padding:12px;">ยังไม่มีโน้ต กด "+ หน้ากระดาษใหม่"</div>`;
+    }
+    window.loadNoteToEditor = id => {
+      const n = state.notes.find(x => x.id === id); if (!n) return;
+      activeNoteId = n.id; document.getElementById("noteTitleInput").value = n.title || ""; document.getElementById("noteBodyInput").value = n.body || "";
+      noteUndoStack = [n.body || ""]; noteRedoStack = []; renderNotesList();
+    };
+    document.getElementById("btnNewNote").addEventListener("click", async () => {
+      const id = "note_" + Date.now(), nowStr = `${getTodayStr()} ${getTimeStr()}`;
+      await setDoc(doc(NOTES_COL, id), { title: "โน้ตใหม่", body: "", updatedAt: Date.now(), updatedDate: nowStr });
+      activeNoteId = id; document.getElementById("noteTitleInput").value = "โน้ตใหม่"; document.getElementById("noteBodyInput").value = "";
+      noteUndoStack = [""]; noteRedoStack = []; document.getElementById("noteBodyInput").focus();
+    });
+    function scheduleNoteSave() {
+      const st = document.getElementById("noteSaveStatus"); if (st) st.textContent = "กำลังบันทึก...";
+      clearTimeout(noteSaveTimer);
+      noteSaveTimer = setTimeout(async () => {
+        if (!activeNoteId) activeNoteId = "note_" + Date.now();
+        await setDoc(doc(NOTES_COL, activeNoteId), { title: document.getElementById("noteTitleInput").value, body: document.getElementById("noteBodyInput").value, updatedAt: Date.now(), updatedDate: `${getTodayStr()} ${getTimeStr()}` }, { merge: true });
+        if (st) st.textContent = "บันทึกแล้ว ✓";
+      }, 450);
+    }
+    document.getElementById("noteTitleInput").addEventListener("input", scheduleNoteSave);
+    document.getElementById("noteBodyInput").addEventListener("input", e => { noteUndoStack.push(e.target.value); if (noteUndoStack.length > 60) noteUndoStack.shift(); noteRedoStack = []; scheduleNoteSave(); });
+    document.getElementById("btnNoteUndo").addEventListener("click", () => { if (noteUndoStack.length <= 1) return; noteRedoStack.push(noteUndoStack.pop()); document.getElementById("noteBodyInput").value = noteUndoStack[noteUndoStack.length - 1]; scheduleNoteSave(); });
+    document.getElementById("btnNoteRedo").addEventListener("click", () => { if (!noteRedoStack.length) return; const next = noteRedoStack.pop(); noteUndoStack.push(next); document.getElementById("noteBodyInput").value = next; scheduleNoteSave(); });
+    document.getElementById("btnDeleteNote").addEventListener("click", async () => {
+      if (!activeNoteId || !confirm("ยืนยันลบโน้ตหน้านี้?")) return;
+      await deleteDoc(doc(NOTES_COL, activeNoteId)); activeNoteId = null; document.getElementById("noteTitleInput").value = ""; document.getElementById("noteBodyInput").value = "";
     });
 
-    // Formal B&W A4 PDF Preview Modal
+    window.savePendingRow = async id => { const detail = document.getElementById(`pd_${id}`).value.trim(), val = document.getElementById(`pa_${id}`).value; await updateDoc(doc(SCANS_COL, id), { detail, amount: val === "" ? null : Number(val) }); };
+
+    function scalePdfPagesToFit() {
+      const box = document.getElementById("pdfScaleBox"), pages = box.querySelectorAll(".pdf-page-a4"); if (!pages.length) return;
+      const availW = Math.max(280, window.innerWidth - 28), a4PxW = 794, scale = availW < a4PxW ? (availW / a4PxW) : 1;
+      pages.forEach(p => { p.style.transform = scale < 1 ? `scale(${scale})` : "none"; p.style.marginBottom = scale < 1 ? `-${1123 * (1 - scale)}px` : "0px"; });
+    }
+    window.addEventListener("resize", () => { if (document.getElementById("pdfPreviewModal").classList.contains("open")) scalePdfPagesToFit(); });
+
     document.getElementById("btnPrintMonthlyPdf").addEventListener("click", () => {
-      const m = pdfMonthEl.value || getMonthStr();
-      const rows = state.scans.filter(s => (s.date || "").startsWith(m) && !s.canceled);
-      const totalSales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-      const uniqueHouses = new Set(rows.map(r => (r.detail || r.tracking))).size;
-      const c = state.company;
-      const logoHtml = c.logo ? `<img src="${c.logo}" class="pdf-logo-bw" />` : "";
-      const monthTitle = document.getElementById("pdfMonthDisplay").textContent;
-
-      const perPage = 22;
-      const chunks = [];
-      if (rows.length === 0) chunks.push([]);
-      else {
-        for (let i = 0; i < rows.length; i += perPage) chunks.push(rows.slice(i, i + perPage));
-      }
+      const m = pdfMonthEl.value || getMonthStr(), rows = state.scans.filter(s => (s.date || "").startsWith(m) && !s.canceled);
+      const totalSales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0), uniqueHouses = new Set(rows.map(r => (r.detail || r.tracking))).size;
+      const c = state.company, logoHtml = c.logo ? `<img src="${c.logo}" class="pdf-logo-bw" />` : "", monthTitle = document.getElementById("pdfMonthDisplay").textContent;
+      const perPage = 22, chunks = []; if (rows.length === 0) chunks.push([]); else for (let i = 0; i < rows.length; i += perPage) chunks.push(rows.slice(i, i + perPage));
       const totalPages = chunks.length;
-
       const pagesHtml = chunks.map((chunk, pIdx) => {
-        const pageNum = pIdx + 1;
-        const startIdx = pIdx * perPage;
-        const kpiHtml = pageNum === 1 ? `
-          <div class="pdf-kpi-bw">
-            <div class="pdf-box-bw"><div style="font-size:10px;">ออเดอร์ที่จัดส่งทั้งหมด</div><strong style="font-size:15px;">${rows.length.toLocaleString()} กล่อง</strong></div>
-            <div class="pdf-box-bw"><div style="font-size:10px;">จำนวนบ้าน / รายการ</div><strong style="font-size:15px;">${uniqueHouses.toLocaleString()} บ้าน</strong></div>
-            <div class="pdf-box-bw"><div style="font-size:10px;">ยอดขายรวม</div><strong style="font-size:15px;">${totalSales.toLocaleString()} บาท</strong></div>
-          </div>` : "";
-
-        const bodyRows = chunk.length ? chunk.map((r, i) => `
-          <tr>
-            <td style="text-align:center;">${startIdx + i + 1}</td>
-            <td>${r.date}</td>
-            <td>${r.time}</td>
-            <td style="font-weight:700;">${r.tracking}</td>
-            <td>${r.orderId || "-"}</td>
-            <td>${r.channel}</td>
-            <td>${r.courier}</td>
-            <td>${r.detail || "-"}</td>
-            <td style="text-align:right;">${r.amount != null ? Number(r.amount).toLocaleString() : "-"}</td>
-          </tr>`).join("") : `<tr><td colspan="9" style="text-align:center;padding:24px;">ไม่มีรายการในเดือนนี้</td></tr>`;
-
-        return `
-          <div class="pdf-page-a4">
-            <div>
-              <div class="pdf-head-bw">
-                <div style="display:flex;align-items:flex-start;gap:12px;">
-                  ${logoHtml}
-                  <div>
-                    <div style="font-size:10.5px;font-weight:700;">Order Lists by DFN’s</div>
-                    <h2 style="font-size:16.5px;margin:2px 0;color:#000;">${c.name || "บริษัท เดฟินิลี่ จำกัด"}</h2>
-                    <div style="font-size:10px;color:#000;">เลขประจำตัวผู้เสียภาษี: ${c.taxId || "-"}</div>
-                    <div style="font-size:10px;color:#000;">ที่อยู่: ${c.address || "-"}</div>
-                  </div>
-                </div>
-                <div style="text-align:right;font-size:10.5px;color:#000;">
-                  <div style="font-weight:700;">รายงานสรุปการส่งพัสดุประจำเดือน</div>
-                  <div style="font-size:13.5px;font-weight:700;margin-top:2px;">${monthTitle}</div>
-                  <div style="margin-top:4px;font-weight:600;">หน้า ${pageNum} / ${totalPages}</div>
-                </div>
-              </div>
-              ${kpiHtml}
-              <table class="pdf-table-bw">
-                <thead>
-                  <tr>
-                    <th style="width:6%;text-align:center;">ลำดับ</th>
-                    <th style="width:10%;">วันที่</th>
-                    <th style="width:8%;">เวลา</th>
-                    <th style="width:16%;">เลขพัสดุ</th>
-                    <th style="width:16%;">หมายเลขคำสั่งซื้อ</th>
-                    <th style="width:9%;">ช่องทาง</th>
-                    <th style="width:10%;">ขนส่ง</th>
-                    <th style="width:16%;">รายละเอียด</th>
-                    <th style="width:9%;text-align:right;">ยอดขาย</th>
-                  </tr>
-                </thead>
-                <tbody>${bodyRows}</tbody>
-              </table>
-            </div>
-            <div class="pdf-footer-bw">
-              <span>${c.name || "Order Lists by DFN’s"} • สรุปประจำเดือน ${monthTitle}</span>
-              <strong>หน้า ${pageNum} จาก ${totalPages}</strong>
-            </div>
-          </div>`;
+        const pageNum = pIdx + 1, startIdx = pIdx * perPage;
+        const kpiHtml = pageNum === 1 ? `<div class="pdf-kpi-bw"><div class="pdf-box-bw"><div style="font-size:10px;">ออเดอร์ที่จัดส่งทั้งหมด</div><strong style="font-size:15px;">${rows.length.toLocaleString()} กล่อง</strong></div><div class="pdf-box-bw"><div style="font-size:10px;">จำนวนบ้าน / รายการ</div><strong style="font-size:15px;">${uniqueHouses.toLocaleString()} บ้าน</strong></div><div class="pdf-box-bw"><div style="font-size:10px;">ยอดขายรวม</div><strong style="font-size:15px;">${totalSales.toLocaleString()} บาท</strong></div></div>` : "";
+        const bodyRows = chunk.length ? chunk.map((r, i) => `<tr><td style="text-align:center;">${startIdx + i + 1}</td><td>${r.date}</td><td>${r.time}</td><td style="font-weight:700;">${r.tracking}</td><td>${r.orderId || "-"}</td><td>${r.channel}</td><td>${r.courier}</td><td>${r.detail || "-"}</td><td style="text-align:right;">${r.amount != null ? Number(r.amount).toLocaleString() : "-"}</td></tr>`).join("") : `<tr><td colspan="9" style="text-align:center;padding:24px;">ไม่มีรายการในเดือนนี้</td></tr>`;
+        return `<div class="pdf-page-a4"><div><div class="pdf-head-bw"><div style="display:flex;align-items:flex-start;gap:12px;">${logoHtml}<div><div style="font-size:10.5px;font-weight:700;">Order Lists by DFN’s</div><h2 style="font-size:16.5px;margin:2px 0;color:#000;">${c.name || "บริษัท เดฟินิลี่ จำกัด"}</h2><div style="font-size:10px;color:#000;">เลขประจำตัวผู้เสียภาษี: ${c.taxId || "-"}</div><div style="font-size:10px;color:#000;">ที่อยู่: ${c.address || "-"}</div></div></div><div style="text-align:right;font-size:10.5px;color:#000;"><div style="font-weight:700;">รายงานสรุปการส่งพัสดุประจำเดือน</div><div style="font-size:13.5px;font-weight:700;margin-top:2px;">${monthTitle}</div><div style="margin-top:4px;font-weight:600;">หน้า ${pageNum} / ${totalPages}</div></div></div>${kpiHtml}<table class="pdf-table-bw"><thead><tr><th style="width:6%;text-align:center;">ลำดับ</th><th style="width:10%;">วันที่</th><th style="width:8%;">เวลา</th><th style="width:16%;">เลขพัสดุ</th><th style="width:16%;">หมายเลขคำสั่งซื้อ</th><th style="width:9%;">ช่องทาง</th><th style="width:10%;">ขนส่ง</th><th style="width:16%;">รายละเอียด</th><th style="width:9%;text-align:right;">ยอดขาย</th></tr></thead><tbody>${bodyRows}</tbody></table></div><div class="pdf-footer-bw"><span>${c.name || "Order Lists by DFN’s"} • สรุปประจำเดือน ${monthTitle}</span><strong>หน้า ${pageNum} จาก ${totalPages}</strong></div></div>`;
       }).join("");
-
-      document.getElementById("pdfScaleBox").innerHTML = pagesHtml;
-      document.getElementById("pdfPreviewModal").classList.add("open");
-      setTimeout(scalePdfPagesToFit, 20);
+      document.getElementById("pdfScaleBox").innerHTML = pagesHtml; document.getElementById("pdfPreviewModal").classList.add("open"); setTimeout(scalePdfPagesToFit, 20);
     });
 
     function exportCsv(rows, filename) {
@@ -1861,167 +1651,67 @@
 
     function renderPills() {
       const chWrap = document.getElementById("channelPills"); chWrap.innerHTML = "";
-      state.channels.forEach(ch => {
-        const b = document.createElement("button");
-        b.className = "pill" + (state.selectedChannel === ch ? " active" : "");
-        b.dataset.color = getBrandColorKey(ch);
-        const logo = state.channelLogos[ch];
-        b.innerHTML = `${logo ? `<img src="${logo}" class="pill-logo" alt="" />` : ""}<span>${ch}</span>`;
-        b.onclick = () => { state.selectedChannel = ch; renderPills(); document.getElementById("barcodeInput").focus(); };
-        chWrap.appendChild(b);
-      });
+      state.channels.forEach(ch => { const b = document.createElement("button"); b.className = "pill" + (state.selectedChannel === ch ? " active" : ""); b.dataset.color = getBrandColorKey(ch); const logo = state.channelLogos[ch]; b.innerHTML = `${logo ? `<img src="${logo}" class="pill-logo" alt="" />` : ""}<span>${ch}</span>`; b.onclick = () => { state.selectedChannel = ch; renderPills(); document.getElementById("barcodeInput").focus(); }; chWrap.appendChild(b); });
       const coWrap = document.getElementById("courierPills"); coWrap.innerHTML = "";
-      state.couriers.forEach(co => {
-        const b = document.createElement("button");
-        b.className = "pill" + (state.selectedCourier === co ? " active" : "");
-        b.dataset.color = getBrandColorKey(co);
-        const logo = state.courierLogos[co];
-        b.innerHTML = `${logo ? `<img src="${logo}" class="pill-logo" alt="" />` : ""}<span>${co}</span>`;
-        b.onclick = () => { state.selectedCourier = co; renderPills(); document.getElementById("barcodeInput").focus(); };
-        coWrap.appendChild(b);
-      });
+      state.couriers.forEach(co => { const b = document.createElement("button"); b.className = "pill" + (state.selectedCourier === co ? " active" : ""); b.dataset.color = getBrandColorKey(co); const logo = state.courierLogos[co]; b.innerHTML = `${logo ? `<img src="${logo}" class="pill-logo" alt="" />` : ""}<span>${co}</span>`; b.onclick = () => { state.selectedCourier = co; renderPills(); document.getElementById("barcodeInput").focus(); }; coWrap.appendChild(b); });
     }
 
     function renderOverview() {
-      const today = getTodayStr(), month = getMonthStr();
-      const rows = state.scans.filter(s => s.date === today && !s.canceled);
-      const mRows = state.scans.filter(s => (s.date || "").startsWith(month) && !s.canceled);
-      const cancelCount = state.scans.filter(s => s.canceled).length;
-      const sales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-      const mSales = mRows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-      const pending = state.scans.filter(s => !s.canceled && (s.amount == null || !s.detail)).length;
-
-      document.getElementById("ovTodayCount").textContent = rows.length.toLocaleString();
-      document.getElementById("ovTodaySales").textContent = sales.toLocaleString();
-      document.getElementById("ovMonthCount").textContent = mRows.length.toLocaleString();
-      document.getElementById("ovMonthSalesSub").textContent = `ยอดรวม ${mSales.toLocaleString()} บาท`;
-      document.getElementById("ovPendingCount").textContent = pending.toLocaleString();
-      document.getElementById("ovCancelSub").textContent = `ยกเลิกแล้ว ${cancelCount} ใบ`;
-      document.getElementById("navPendingBadge").textContent = pending;
-      document.getElementById("navCancelBadge").textContent = cancelCount;
+      const today = getTodayStr(), month = getMonthStr(), rows = state.scans.filter(s => s.date === today && !s.canceled), mRows = state.scans.filter(s => (s.date || "").startsWith(month) && !s.canceled), cancelCount = state.scans.filter(s => s.canceled).length;
+      const sales = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0), mSales = mRows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0), pending = state.scans.filter(s => !s.canceled && (s.amount == null || !s.detail)).length;
+      document.getElementById("ovTodayCount").textContent = rows.length.toLocaleString(); document.getElementById("ovTodaySales").textContent = sales.toLocaleString();
+      document.getElementById("ovMonthCount").textContent = mRows.length.toLocaleString(); document.getElementById("ovMonthSalesSub").textContent = `ยอดรวม ${mSales.toLocaleString()} บาท`;
+      document.getElementById("ovPendingCount").textContent = pending.toLocaleString(); document.getElementById("ovCancelSub").textContent = `ยกเลิกแล้ว ${cancelCount} ใบ`;
+      document.getElementById("navPendingBadge").textContent = pending; document.getElementById("navCancelBadge").textContent = cancelCount;
       const bdot = document.getElementById("bnavPendingBadge"); bdot.textContent = pending; bdot.classList.toggle("show", pending > 0);
-
-      const [yy, mm] = month.split("-").map(Number);
-      const daysInMonth = new Date(yy, mm, 0).getDate();
-      const dayCounts = {};
+      const [yy, mm] = month.split("-").map(Number), daysInMonth = new Date(yy, mm, 0).getDate(), dayCounts = {};
       mRows.forEach(r => { const dNum = Number((r.date || "").slice(8, 10)); dayCounts[dNum] = (dayCounts[dNum] || 0) + 1; });
-      const maxVal = Math.max(0, ...Object.values(dayCounts));
-      let peakDay = 0;
-      if (maxVal > 0) peakDay = Number(Object.keys(dayCounts).find(k => dayCounts[k] === maxVal));
+      const maxVal = Math.max(0, ...Object.values(dayCounts)); let peakDay = 0; if (maxVal > 0) peakDay = Number(Object.keys(dayCounts).find(k => dayCounts[k] === maxVal));
       document.getElementById("peakDayLabel").textContent = maxVal > 0 ? `วันพีคสุด: วันที่ ${peakDay} (${maxVal} กล่อง)` : "ยังไม่มีข้อมูลเดือนนี้";
-
-      let chartHtml = "";
-      for (let i = 1; i <= daysInMonth; i++) {
-        const cnt = dayCounts[i] || 0;
-        const pct = maxVal > 0 ? Math.round((cnt / maxVal) * 100) : 0;
-        const isPeak = maxVal > 0 && i === peakDay;
-        chartHtml += `<div class="bar-col ${isPeak ? "peak" : ""}"><div class="bar-val">${cnt || ""}</div><div class="bar-stick ${isPeak ? "peak" : ""}" style="height:${Math.max(3, pct)}%;"></div><div class="bar-day">${i}</div></div>`;
-      }
+      let chartHtml = ""; for (let i = 1; i <= daysInMonth; i++) { const cnt = dayCounts[i] || 0, pct = maxVal > 0 ? Math.round((cnt / maxVal) * 100) : 0, isPeak = maxVal > 0 && i === peakDay; chartHtml += `<div class="bar-col ${isPeak ? "peak" : ""}"><div class="bar-val">${cnt || ""}</div><div class="bar-stick ${isPeak ? "peak" : ""}" style="height:${Math.max(3, pct)}%;"></div><div class="bar-day">${i}</div></div>`; }
       document.getElementById("monthlyBarChart").innerHTML = chartHtml;
-
-      const chMap = {}; rows.forEach(r => chMap[r.channel] = (chMap[r.channel] || 0) + 1);
-      const maxCh = Math.max(1, ...Object.values(chMap));
-      document.getElementById("ovChannelStats").innerHTML = Object.keys(chMap).length
-        ? Object.entries(chMap).map(([k, v]) => `<div class="stat-row"><span style="min-width:80px;">${k}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${(v/maxCh)*100}%"></div></div><strong class="mono">${v}</strong></div>`).join("")
-        : `<div class="empty" style="padding:10px;">ยังไม่มีข้อมูลสแกนวันนี้</div>`;
-
-      const coMap = {}; rows.forEach(r => coMap[r.courier] = (coMap[r.courier] || 0) + 1);
-      const maxCo = Math.max(1, ...Object.values(coMap));
-      document.getElementById("ovCourierStats").innerHTML = Object.keys(coMap).length
-        ? Object.entries(coMap).map(([k, v]) => `<div class="stat-row"><span style="min-width:95px;">${k}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${(v/maxCo)*100}%"></div></div><strong class="mono">${v}</strong></div>`).join("")
-        : `<div class="empty" style="padding:10px;">ยังไม่มีข้อมูลสแกนวันนี้</div>`;
-
-      document.getElementById("ovRecentBody").innerHTML = rows.length
-        ? rows.slice(0, 8).map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
-        : `<tr><td colspan="8" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
+      const chMap = {}; rows.forEach(r => chMap[r.channel] = (chMap[r.channel] || 0) + 1); const maxCh = Math.max(1, ...Object.values(chMap));
+      document.getElementById("ovChannelStats").innerHTML = Object.keys(chMap).length ? Object.entries(chMap).map(([k, v]) => `<div class="stat-row"><span style="min-width:80px;">${k}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${(v/maxCh)*100}%"></div></div><strong class="mono">${v}</strong></div>`).join("") : `<div class="empty" style="padding:10px;">ยังไม่มีข้อมูลสแกนวันนี้</div>`;
+      const coMap = {}; rows.forEach(r => coMap[r.courier] = (coMap[r.courier] || 0) + 1); const maxCo = Math.max(1, ...Object.values(coMap));
+      document.getElementById("ovCourierStats").innerHTML = Object.keys(coMap).length ? Object.entries(coMap).map(([k, v]) => `<div class="stat-row"><span style="min-width:95px;">${k}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${(v/maxCo)*100}%"></div></div><strong class="mono">${v}</strong></div>`).join("") : `<div class="empty" style="padding:10px;">ยังไม่มีข้อมูลสแกนวันนี้</div>`;
+      document.getElementById("ovRecentBody").innerHTML = rows.length ? rows.slice(0, 8).map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("") : `<tr><td colspan="8" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
     }
 
     function renderToday() {
       const rows = state.scans.filter(s => s.date === getTodayStr() && !s.canceled);
-      document.getElementById("todayTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
-        : `<tr><td colspan="9" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
+      document.getElementById("todayTableBody").innerHTML = rows.length ? rows.map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("") : `<tr><td colspan="9" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
     }
 
     function renderCancel() {
-      const rows = state.scans.filter(s => s.canceled);
-      document.getElementById("cancelCountLabel").textContent = rows.length;
-      document.getElementById("cancelTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td class="mono">${r.date} ${r.time}</td><td class="mono">${r.canceledAt||"-"}</td><td>${r.cancelReason||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("")
-        : `<tr><td colspan="7" class="empty">ยังไม่มีพัสดุที่ยกเลิก</td></tr>`;
+      const rows = state.scans.filter(s => s.canceled); document.getElementById("cancelCountLabel").textContent = rows.length;
+      document.getElementById("cancelTableBody").innerHTML = rows.length ? rows.map(r => `<tr><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td class="mono">${r.date} ${r.time}</td><td class="mono">${r.canceledAt||"-"}</td><td>${r.cancelReason||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td></tr>`).join("") : `<tr><td colspan="7" class="empty">ยังไม่มีพัสดุที่ยกเลิก</td></tr>`;
     }
 
     function renderPending() {
-      const f = document.getElementById("pendingChannelFilter"), cur = f.value;
-      f.innerHTML = `<option value="">ทุกช่องทาง</option>` + state.channels.map(c => `<option value="${c}">${c}</option>`).join(""); f.value = cur;
+      const f = document.getElementById("pendingChannelFilter"), cur = f.value; f.innerHTML = `<option value="">ทุกช่องทาง</option>` + state.channels.map(c => `<option value="${c}">${c}</option>`).join(""); f.value = cur;
       const rows = state.scans.filter(s => !s.canceled && (s.amount == null || !s.detail) && (!cur || s.channel === cur));
-      document.getElementById("pendingTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr><td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td><input type="text" class="input" id="pd_${r.id}" value="${r.detail||""}" placeholder="รายละเอียดสินค้า"/></td><td><input type="number" class="input" id="pa_${r.id}" value="${r.amount??""}" placeholder="0"/></td><td><button class="btn btn-sm" onclick="savePendingRow('${r.id}')">บันทึก</button></td></tr>`).join("")
-        : `<tr><td colspan="7" class="empty">ไม่มีรายการค้างกรอกข้อมูล</td></tr>`;
+      document.getElementById("pendingTableBody").innerHTML = rows.length ? rows.map(r => `<tr><td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span> <span class="tag">${r.courier}</span></td><td><input type="text" class="input" id="pd_${r.id}" value="${r.detail||""}" placeholder="รายละเอียดสินค้า"/></td><td><input type="number" class="input" id="pa_${r.id}" value="${r.amount??""}" placeholder="0"/></td><td><button class="btn btn-sm" onclick="savePendingRow('${r.id}')">บันทึก</button></td></tr>`).join("") : `<tr><td colspan="7" class="empty">ไม่มีรายการค้างกรอกข้อมูล</td></tr>`;
     }
 
     function renderOrderDb() {
       const keys = Object.keys(state.orderDb); document.getElementById("orderDbLabel").textContent = keys.length;
-      document.getElementById("orderDbBody").innerHTML = keys.length
-        ? keys.slice(0, 60).map(k => { const o = state.orderDb[k]; return `<tr><td class="tracking-red">${k}</td><td class="order-green">${o.orderId||"-"}</td><td class="mono">${o.orderDate||"-"}</td><td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td><td>${o.detail||"-"}</td><td style="text-align:right;" class="mono">${o.amount!=null?Number(o.amount).toLocaleString()+" บาท":"-"}</td></tr>`; }).join("")
-        : `<tr><td colspan="6" class="empty">ยังไม่มีข้อมูลจับคู่</td></tr>`;
+      document.getElementById("orderDbBody").innerHTML = keys.length ? keys.slice(0, 60).map(k => { const o = state.orderDb[k]; return `<tr><td class="tracking-red">${k}</td><td class="order-green">${o.orderId||"-"}</td><td class="mono">${o.orderDate||"-"}</td><td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td><td>${o.detail||"-"}</td><td style="text-align:right;" class="mono">${o.amount!=null?Number(o.amount).toLocaleString()+" บาท":"-"}</td></tr>`; }).join("") : `<tr><td colspan="6" class="empty">ยังไม่มีข้อมูลจับคู่</td></tr>`;
     }
 
     function renderHistory() {
-      const sel = document.getElementById("histCourier"), cur = sel.value;
-      sel.innerHTML = `<option value="">ทุกขนส่ง</option>` + state.couriers.map(c => `<option value="${c}">${c}</option>`).join(""); sel.value = cur;
+      const sel = document.getElementById("histCourier"), cur = sel.value; sel.innerHTML = `<option value="">ทุกขนส่ง</option>` + state.couriers.map(c => `<option value="${c}">${c}</option>`).join(""); sel.value = cur;
       const rows = getFilteredHistory();
-      document.getElementById("historyTableBody").innerHTML = rows.length
-        ? rows.map(r => `
-          <tr>
-            <td style="text-align:center;"><input type="checkbox" class="row-chk" ${selectedIds.has(r.id) ? "checked" : ""} onchange="toggleRowSelect('${r.id}', this.checked)" /></td>
-            <td class="mono">${r.seq}</td>
-            <td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td>
-            <td class="mono">${r.orderDate||"-"}</td>
-            <td class="tracking-red">${r.tracking}</td>
-            <td class="order-green">${r.orderId||"-"}</td>
-            <td><span class="tag">${r.channel}</span></td>
-            <td><span class="tag">${r.courier}</span></td>
-            <td><span class="tag ${r.canceled ? "tag-cancel" : "tag-dark"}">${r.status}</span></td>
-            <td>${r.detail||"-"}</td>
-            <td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td>
-            <td style="text-align:center; white-space:nowrap;">
-              <button class="btn btn-sm btn-outline" onclick="openEditModal('${r.id}')" style="margin-right:4px;">แก้ไข</button>
-              <button class="btn btn-sm btn-danger-outline" onclick="deleteSingleScan('${r.id}')">ลบ</button>
-            </td>
-          </tr>`).join("")
-        : `<tr><td colspan="12" class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</td></tr>`;
+      document.getElementById("historyTableBody").innerHTML = rows.length ? rows.map(r => `<tr><td style="text-align:center;"><input type="checkbox" class="row-chk" ${selectedIds.has(r.id) ? "checked" : ""} onchange="toggleRowSelect('${r.id}', this.checked)" /></td><td class="mono">${r.seq}</td><td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td><td class="mono">${r.orderDate||"-"}</td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag ${r.canceled ? "tag-cancel" : "tag-dark"}">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บาท":"-"}</td><td style="text-align:center; white-space:nowrap;"><button class="btn btn-sm btn-outline" onclick="openEditModal('${r.id}')" style="margin-right:4px;">แก้ไข</button><button class="btn btn-sm btn-danger-outline" onclick="deleteSingleScan('${r.id}')">ลบ</button></td></tr>`).join("") : `<tr><td colspan="12" class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</td></tr>`;
     }
 
     function renderSettings() {
-      document.getElementById("companyNameInput").value = state.company.name || "";
-      document.getElementById("companyTaxInput").value = state.company.taxId || "";
-      document.getElementById("companyAddressInput").value = state.company.address || "";
-      document.getElementById("settingsChannelList").innerHTML = state.channels.map(ch => {
-        const logo = state.channelLogos[ch];
-        return `<div class="list-item">
-          <div class="list-item-left">${logo ? `<img src="${logo}" class="brand-logo-thumb" />` : `<div class="brand-logo-thumb"></div>`}<span><strong>${ch}</strong></span></div>
-          <div class="toolbar">
-            <label class="btn btn-sm btn-outline" style="cursor:pointer;">อัปโหลดโลโก้<input type="file" accept="image/*" style="display:none;" onchange="uploadBrandLogo('channel','${ch}',this)" /></label>
-            <button class="btn btn-sm btn-danger-outline" onclick="removeChannel('${ch}')">ลบ</button>
-          </div>
-        </div>`;
-      }).join("");
-      document.getElementById("settingsCourierList").innerHTML = state.couriers.map(co => {
-        const logo = state.courierLogos[co];
-        return `<div class="list-item">
-          <div class="list-item-left">${logo ? `<img src="${logo}" class="brand-logo-thumb" />` : `<div class="brand-logo-thumb"></div>`}<span><strong>${co}</strong></span></div>
-          <div class="toolbar">
-            <label class="btn btn-sm btn-outline" style="cursor:pointer;">อัปโหลดโลโก้<input type="file" accept="image/*" style="display:none;" onchange="uploadBrandLogo('courier','${co}',this)" /></label>
-            <button class="btn btn-sm btn-danger-outline" onclick="removeCourier('${co}')">ลบ</button>
-          </div>
-        </div>`;
-      }).join("");
-      document.getElementById("chkSound").checked = state.soundEnabled;
-      document.getElementById("defaultStatusInput").value = state.defaultStatus;
+      document.getElementById("companyNameInput").value = state.company.name || ""; document.getElementById("companyTaxInput").value = state.company.taxId || ""; document.getElementById("companyAddressInput").value = state.company.address || "";
+      document.getElementById("settingsChannelList").innerHTML = state.channels.map(ch => { const logo = state.channelLogos[ch]; return `<div class="list-item"><div class="list-item-left">${logo ? `<img src="${logo}" class="brand-logo-thumb" />` : `<div class="brand-logo-thumb"></div>`}<span><strong>${ch}</strong></span></div><div class="toolbar"><label class="btn btn-sm btn-outline" style="cursor:pointer;">อัปโหลดโลโก้<input type="file" accept="image/*" style="display:none;" onchange="uploadBrandLogo('channel','${ch}',this)" /></label><button class="btn btn-sm btn-danger-outline" onclick="removeChannel('${ch}')">ลบ</button></div></div>`; }).join("");
+      document.getElementById("settingsCourierList").innerHTML = state.couriers.map(co => { const logo = state.courierLogos[co]; return `<div class="list-item"><div class="list-item-left">${logo ? `<img src="${logo}" class="brand-logo-thumb" />` : `<div class="brand-logo-thumb"></div>`}<span><strong>${co}</strong></span></div><div class="toolbar"><label class="btn btn-sm btn-outline" style="cursor:pointer;">อัปโหลดโลโก้<input type="file" accept="image/*" style="display:none;" onchange="uploadBrandLogo('courier','${co}',this)" /></label><button class="btn btn-sm btn-danger-outline" onclick="removeCourier('${co}')">ลบ</button></div></div>`; }).join("");
+      document.getElementById("chkSound").checked = state.soundEnabled; document.getElementById("defaultStatusInput").value = state.defaultStatus;
     }
 
-    function renderAll() { renderCompanyHeader(); renderPills(); renderCamQuickChips(); renderOverview(); renderToday(); renderCancel(); renderPending(); renderOrderDb(); renderHistory(); renderSettings(); }
+    function renderAll() { renderCompanyHeader(); renderPills(); renderCamQuickChips(); renderOverview(); renderToday(); renderCancel(); renderPending(); renderOrderDb(); renderHistory(); renderTrash(); renderNotesList(); renderSettings(); }
     renderAll();
   </script>
 </body>
