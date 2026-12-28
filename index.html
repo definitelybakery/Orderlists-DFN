@@ -42,7 +42,6 @@
     }
 
     /* iOS-style Dark Mode */
-    html:has(body.dark-mode),
     body.dark-mode {
       --bg: #000000;
       --card: #1c1c1e;
@@ -737,7 +736,7 @@
                 เลือกไฟล์การเงิน (Excel / CSV)
                 <input type="file" id="financeFileInput" accept=".xlsx,.xls,.csv,.txt" multiple style="display:none;" />
               </label>
-              <span id="financeFileHint" style="font-size:12.5px; color:var(--muted);">Export จาก TikTok > การเงิน > การชำระเงิน (จับคู่ตาม Order ID อัตโนมัติ)</span>
+              <span id="financeFileHint" style="font-size:12.5px; color:var(--muted);">Export จาก TikTok > การเงิน > การชำระเงิน (จับคู่ตาม หมายเลขคำสั่งซื้อ/การปรับ อัตโนมัติ)</span>
             </div>
             <div class="alert" id="financeAlert"></div>
             <div class="file-list-wrap" id="financeFilesList"></div>
@@ -1054,7 +1053,7 @@
         <div class="help-step"><div class="help-step-num">1</div><div>เข้า <strong>TikTok Seller Center</strong> บนคอมพิวเตอร์ แล้วเลือกเมนูซ้าย <strong>การเงิน (Finance)</strong></div></div>
         <div class="help-step"><div class="help-step-num">2</div><div>กดเข้าไปที่แท็บ <strong>การชำระเงิน (Transactions / Settlements)</strong> → เลือก <strong>รอชำระเงิน</strong> (<code>to_settle_tab</code>) หรือ <strong>ชำระแล้ว</strong></div></div>
         <div class="help-step"><div class="help-step-num">3</div><div>กดปุ่ม <strong>ส่งออก (Export)</strong> เพื่อดาวน์โหลดไฟล์ <strong>Excel (.xlsx)</strong> หรือ <strong>CSV</strong> ลงเครื่อง</div></div>
-        <div class="help-step"><div class="help-step-num">4</div><div>นำไฟล์ที่ได้มาอัปโหลดในช่อง <strong>ขั้นตอนที่ 1B: นำเข้าไฟล์การเงิน</strong> ระบบจะข้ามแถวคำอธิบายด้านบนและวิ่งจับคู่ตาม <strong>หมายเลขคำสั่งซื้อ/การปรับ</strong> ให้อัตโนมัติครับ</div></div>
+        <div class="help-step"><div class="help-step-num">4</div><div>นำไฟล์ที่ได้มาอัปโหลดในช่อง <strong>ขั้นตอนที่ 1B: นำเข้าไฟล์การเงิน</strong> ระบบจะข้ามแถวคำอธิบายด้านบนและวิ่งจับคู่ตาม <strong>หมายเลขคำสั่งซื้อ/การปรับ</strong> และ <strong>จำนวนเงินที่ชำระโดยประมาณ</strong> ให้อัตโนมัติครับ</div></div>
       </div>
       <div class="modal-foot"><button class="btn" style="width:100%;" onclick="closeFinanceGuide()">เข้าใจแล้ว</button></div>
     </div>
@@ -1152,7 +1151,7 @@
       defaultStatus: "พร้อมส่ง (หน้าร้าน)", soundEnabled: true,
       theme: "default", customBgPortrait: "", customBgLandscape: "",
       cardBg: "#ffffff", cardText: "#1c1c1e",
-      lang: "th", displayMode: "auto",
+      lang: "th", displayMode: "light",
       scans: [], orderDb: {}, trash: [], notes: [], uploadedFiles: []
     };
 
@@ -1593,7 +1592,7 @@
             const customer = getCol(["Buyer Username", "Buyer Name", "Recipient", "Customer Name", "ชื่อผู้ซื้อ", "ชื่อผู้รับ", "ชื่อลูกค้า", "ชื่อผู้ใช้ (ผู้ซื้อ)"]);
             const prod = getCol(["Product Name", "Seller SKU", "detail", "ชื่อสินค้า"]), qty = getCol(["Quantity", "Qty", "จำนวน"]) || "1";
             const rawAmt = getCol(["Order Amount", "Total", "Subtotal After Discount", "amount", "ยอดขาย", "ยอดรวม", "ราคาขายสุทธิ"]), amount = rawAmt ? Number(rawAmt.replace(/[^0-9.-]/g, "")) : null;
-            const rawNet = getCol(["Total Settlement Amount", "Settlement Amount", "Net Settlement Amount", "Estimated Settlement Amount", "ยอดการชำระเงินทั้งหมด", "รายได้โดยประมาณ", "ยอดเงินโดยประมาณ", "ยอดชำระเงินสุทธิ", "ยอดเงินที่ได้รับจริง"]), netAmount = rawNet ? Number(rawNet.replace(/[^0-9.-]/g, "")) : null;
+            const rawNet = getCol(["จำนวนเงินที่ชำระโดยประมาณ", "Total Settlement Amount", "Settlement Amount", "Net Settlement Amount", "Estimated Settlement Amount", "ยอดการชำระเงินทั้งหมด", "รายได้โดยประมาณ", "ยอดเงินโดยประมาณ", "ยอดชำระเงินสุทธิ", "ยอดเงินที่ได้รับจริง"]), netAmount = rawNet ? Number(rawNet.replace(/[^0-9.-]/g, "")) : null;
             const channel = tracking.startsWith("TH26") ? "Shopee" : "TikTok", itemLabel = prod ? `${prod} x${qty}` : "";
             if (!orderItems[tracking]) orderItems[tracking] = { items: [], orderDate, orderId, customer, amount, netAmount, channel };
             if (itemLabel && !orderItems[tracking].items.includes(itemLabel)) orderItems[tracking].items.push(itemLabel);
@@ -1624,7 +1623,7 @@
       showAlert("importAlert", `นำเข้าสำเร็จ ${files.length} ไฟล์ รวม ${totalAdded} ออเดอร์จริง` + (autoUpdated > 0 ? ` — เติมข้อมูลให้ใบที่สแกนไปแล้ว ${autoUpdated} รายการ` : " (ตัดแถวหัวข้อซ้ำออกเรียบร้อย)"), "ok");
     });
 
-    // 1B: Finance / Settlement File Importer (Auto-detects real header row & saves file history)
+    // 1B: Finance / Settlement File Importer (Auto-detects real header row & includes จำนวนเงินที่ชำระโดยประมาณ)
     document.getElementById("financeFileInput").addEventListener("change", async e => {
       const files = Array.from(e.target.files || []); if (!files.length) return;
       document.getElementById("financeFileHint").textContent = `เลือกไฟล์การเงินแล้ว ${files.length} ไฟล์`;
@@ -1645,7 +1644,7 @@
 
           const headers = matrix[headerRowIdx].map(h => String(h || "").trim());
           const orderColIdx = headers.findIndex(h => ["หมายเลขคำสั่งซื้อ/การปรับ", "หมายเลขคำสั่งซื้อ", "ID คำสั่งซื้อ", "Order/adjustment ID", "Order ID", "order_id"].some(k => h.toLowerCase().includes(k.toLowerCase())));
-          const netColIdx = headers.findIndex(h => ["ยอดการชำระเงินทั้งหมด", "ยอดชำระเงินทั้งหมด", "จำนวนเงินที่ชำระขั้นสุดท้าย", "จำนวนเงินชำระ", "รายได้โดยประมาณ", "ยอดเงินโดยประมาณ", "ยอดชำระเงินสุทธิ", "ยอดเงินที่ได้รับจริง", "ยอดรวมสุทธิ", "Total Settlement Amount", "Settlement Amount", "Net Settlement Amount", "Estimated Settlement Amount"].some(k => h.toLowerCase().includes(k.toLowerCase())));
+          const netColIdx = headers.findIndex(h => ["จำนวนเงินที่ชำระโดยประมาณ", "ยอดการชำระเงินทั้งหมด", "ยอดชำระเงินทั้งหมด", "จำนวนเงินที่ชำระขั้นสุดท้าย", "จำนวนเงินชำระ", "รายได้โดยประมาณ", "ยอดเงินโดยประมาณ", "ยอดชำระเงินสุทธิ", "ยอดเงินที่ได้รับจริง", "ยอดรวมสุทธิ", "Total Settlement Amount", "Settlement Amount", "Net Settlement Amount", "Estimated Settlement Amount"].some(k => h.toLowerCase().includes(k.toLowerCase())));
           if (orderColIdx === -1 || netColIdx === -1) continue;
 
           const fileOrders = {};
