@@ -226,6 +226,132 @@
     .page-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
     .page-sub { font-size: 12.5px; color: var(--muted); }
 
+    /* Clean Unified Daily Overview Card (DFN's Style) */
+    .ov-unified-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      color: var(--fg);
+    }
+    .ov-unified-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ov-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; color: var(--fg); }
+    .ov-updated { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .ov-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ov-pill-btn {
+      background: var(--soft);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ov-pill-select {
+      background: var(--soft);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+    .ov-kpi-unified {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .ov-kpi-cell {
+      padding: 16px 16px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .ov-kpi-cell:last-child { border-right: none; }
+    .ov-kpi-num { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; color: var(--fg); }
+    .ov-kpi-unit { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+    .ov-kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+    .ov-kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .ov-kpi-net { font-size: 11.5px; color: var(--ok); font-weight: 700; margin-top: 3px; }
+
+    /* Date Range Sheet Grid */
+    .date-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .date-range-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--soft);
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .date-range-btn.active {
+      border-color: var(--fg);
+      background: var(--fg);
+      color: var(--card);
+    }
+
+    /* Finance Guide Help Button & Steps */
+    .help-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--soft);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .help-step {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .help-step:last-child { border-bottom: none; }
+    .help-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--fg);
+      color: var(--card);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     /* Notes App Style */
     .notes-layout { display: grid; grid-template-columns: 240px 1fr; gap: 12px; min-height: 520px; }
     .notes-list-card {
@@ -244,18 +370,6 @@
     .note-toolbar { padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--card-head); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .note-title-input { border: none; border-bottom: 1px solid var(--border); padding: 12px 16px; font-size: 17px; font-weight: 700; background: transparent; color: var(--fg); font-family: inherit; outline: none; }
     .note-textarea { flex: 1; min-height: 360px; border: none; padding: 14px 16px; font-size: 14.5px; line-height: 1.6; background: transparent; color: var(--fg); font-family: inherit; resize: vertical; outline: none; }
-
-    /* KPI Grid */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; color: var(--fg); }
-    .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .kpi-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--soft); display: flex; align-items: center; justify-content: center; }
-    .kpi-icon svg { width: 15px; height: 15px; stroke: var(--fg); fill: none; stroke-width: 2; }
-    .kpi-val { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 4px; color: var(--fg); }
-    .kpi-unit { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .kpi-net { font-size: 11.5px; color: var(--ok); font-weight: 700; margin-top: 4px; }
 
     /* Clean White Monthly PDF Card */
     .pdf-clean-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 14px; padding: 16px; color: var(--fg); }
@@ -473,7 +587,10 @@
       .sidebar, .hamburger-btn { display: none; }
       .bottom-nav { display: flex; }
       .main-content { margin-left: 0; margin-top: calc(env(safe-area-inset-top, 0px) + 74px); padding: 10px 12px 94px; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .ov-kpi-unified { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ov-kpi-cell { border-bottom: 1px solid var(--border); }
+      .ov-kpi-cell:nth-child(2n) { border-right: none; }
+      .ov-kpi-cell:nth-child(3), .ov-kpi-cell:nth-child(4) { border-bottom: none; }
       .overview-grid, .settings-menu-grid, .filter-clean-grid, .notes-layout { grid-template-columns: 1fr; }
       .notes-list-card { max-height: 190px; }
       .pdf-clean-row, .pdf-clean-controls { flex-direction: column; align-items: stretch; }
@@ -548,7 +665,7 @@
       <!-- OVERVIEW -->
       <section class="tab-panel active" id="tab-overview">
         <div class="page-header">
-          <div><div class="page-title">ภาพรวมทั้งหมด</div><div class="page-sub">ข้อมูลซิงก์เรียลไทม์ทุกเครื่อง • เริ่มนับวันใหม่หลังเที่ยงคืนอัตโนมัติ</div></div>
+          <div><div class="page-title">ภาพรวมทั้งหมด</div><div class="page-sub">ข้อมูลซิงก์เรียลไทม์ทุกเครื่อง</div></div>
           <div class="toolbar">
             <button class="btn btn-sm" onclick="switchTab('scan')">+ สแกนพัสดุ</button>
             <button class="btn btn-sm btn-blue" onclick="switchTab('import')">นำเข้าไฟล์ข้อมูล</button>
@@ -558,49 +675,46 @@
           </div>
         </div>
 
-        <!-- Overview Date & Channel Filter Bar -->
-        <div class="card">
-          <div class="card-body">
-            <div class="filter-clean-grid">
-              <div class="filter-clean-field">
-                <label>ดูข้อมูลของวันที่ (ค่าเริ่มต้น: วันนี้)</label>
-                <div class="toolbar" style="gap:6px;">
-                  <input type="date" id="ovDateInput" class="input-clean" style="flex:1;" />
-                  <button type="button" class="btn btn-sm btn-outline" onclick="setOvDateOffset(0)">วันนี้</button>
-                  <button type="button" class="btn btn-sm btn-outline" onclick="setOvDateOffset(-1)">เมื่อวาน</button>
-                </div>
-              </div>
-              <div class="filter-clean-field">
-                <label>กรองช่องทางขาย</label>
-                <select id="ovChannelFilter" class="input-clean"></select>
-              </div>
-              <div style="font-size:12px; color:var(--muted); padding-bottom:6px;" id="ovFilterSummaryLabel">กำลังแสดงข้อมูลของวันนี้</div>
+        <!-- Unified Clean Daily Overview Card -->
+        <div class="ov-unified-card">
+          <div class="ov-unified-head">
+            <div>
+              <div class="ov-title">ภาพรวมรายวัน</div>
+              <div class="ov-updated" id="ovFilterSummaryLabel">กำลังแสดงข้อมูลของวันนี้ • ทุกช่องทาง</div>
+            </div>
+            <div class="ov-actions">
+              <select id="ovChannelFilter" class="ov-pill-select"></select>
+              <button type="button" class="ov-pill-btn" onclick="openDateSheet()">
+                <span id="ovDatePillText">วันนี้</span> ▾
+              </button>
+              <button type="button" class="icon-btn" onclick="openDateSheet()" title="เลือกช่วงวันที่" style="border-radius:999px;">
+                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
             </div>
           </div>
-        </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-label" id="ovCountLabel">สแกนส่งวันนี้</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div></div>
-            <div class="kpi-val"><span id="ovTodayCount">0</span><span class="kpi-unit">กล่อง</span></div>
-            <div class="kpi-sub">ไม่รวมใบที่ยกเลิก</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-label" id="ovSalesLabel">ยอดรวมวันนี้</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div>
-            <div class="kpi-val"><span id="ovTodaySales">0</span><span class="kpi-unit">บาท</span></div>
-            <div class="kpi-sub">ราคาหน้า TikTok (ก่อนหักค่าธรรมเนียม)</div>
-            <div class="kpi-net" id="ovTodayNetSales">รับสุทธิจริง: -</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-label">ยอดส่งเดือนนี้</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div></div>
-            <div class="kpi-val"><span id="ovMonthCount">0</span><span class="kpi-unit">ออเดอร์</span></div>
-            <div class="kpi-sub" id="ovMonthSalesSub">ยอดรวม 0 บาท</div>
-            <div class="kpi-net" id="ovMonthNetSales">รับสุทธิเดือนนี้: -</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-label">ยกเลิก / รอกรอก</span><div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div></div>
-            <div class="kpi-val"><span id="ovPendingCount">0</span><span class="kpi-unit">รายการ</span></div>
-            <div class="kpi-sub" id="ovCancelSub">ยกเลิกแล้ว 0 ใบ</div>
+          <div class="ov-kpi-unified">
+            <div class="ov-kpi-cell">
+              <div class="ov-kpi-num"><span id="ovTodayCount">0</span><span class="ov-kpi-unit">กล่อง</span></div>
+              <div class="ov-kpi-label" id="ovCountLabel">สแกนส่งวันนี้</div>
+              <div class="ov-kpi-sub">ไม่รวมใบที่ยกเลิก</div>
+            </div>
+            <div class="ov-kpi-cell">
+              <div class="ov-kpi-num"><span id="ovTodaySales">0</span><span class="ov-kpi-unit">บาท</span></div>
+              <div class="ov-kpi-label" id="ovSalesLabel">ยอดรวมวันนี้</div>
+              <div class="ov-kpi-net" id="ovTodayNetSales">รับสุทธิจริง: -</div>
+            </div>
+            <div class="ov-kpi-cell">
+              <div class="ov-kpi-num"><span id="ovMonthCount">0</span><span class="ov-kpi-unit">ออเดอร์</span></div>
+              <div class="ov-kpi-label">ยอดส่งเดือนนี้</div>
+              <div class="ov-kpi-sub" id="ovMonthSalesSub">ยอดรวม 0 บาท</div>
+              <div class="ov-kpi-net" id="ovMonthNetSales">รับสุทธิเดือนนี้: -</div>
+            </div>
+            <div class="ov-kpi-cell">
+              <div class="ov-kpi-num"><span id="ovPendingCount">0</span><span class="ov-kpi-unit">รายการ</span></div>
+              <div class="ov-kpi-label">ยกเลิก / รอกรอก</div>
+              <div class="ov-kpi-sub" id="ovCancelSub">ยกเลิกแล้ว 0 ใบ</div>
+            </div>
           </div>
         </div>
 
@@ -625,7 +739,7 @@
         <div class="card" style="margin-top:14px;">
           <div class="card-head">
             <span>สถิติชื่อลูกค้า &amp; ลูกค้าเดิมซื้อซ้ำ</span>
-            <span id="repeatBuyerSummary" style="font-size:12px; color:var(--ok); font-weight:700;">ซื้อซ้ำทั้งหมด 0 คน</span>
+            <span id="repeatBuyerSummary" style="font-size:12px; color:var(--ok); font-weight:700;">ลูกค้าซ้ำ: 0 คน</span>
           </div>
           <div class="table-wrap">
             <table>
@@ -740,12 +854,12 @@
         <div class="page-header">
           <div>
             <div class="page-title">นำเข้าไฟล์ข้อมูล (Excel / CSV)</div>
-            <div class="page-sub">อัปโหลดไฟล์สถานะ "รอเข้ารับ" หรือไฟล์การเงินได้หลายไฟล์พร้อมกัน ระบบข้ามแถวหัวข้อซ้ำอัตโนมัติและดึงชื่อลูกค้า + ยอดรับสุทธิจริงให้</div>
+            <div class="page-sub">อัปโหลดไฟล์สถานะ "รอเข้ารับ" หรือไฟล์การเงินได้หลายไฟล์พร้อมกัน ระบบข้ามแถวหัวข้อซ้ำอัตโนมัติ</div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-head">ขั้นตอนที่ 1: เลือกและอัปโหลดไฟล์ออเดอร์</div>
+          <div class="card-head">ขั้นตอนที่ 1: เลือกและอัปโหลดไฟล์ออเดอร์ (TikTok / Shopee)</div>
           <div class="card-body">
             <div class="toolbar">
               <label class="file-btn-black">
@@ -755,6 +869,23 @@
               <span id="selectedFileHint" style="font-size:12.5px; color:var(--muted);">รองรับ .xlsx, .xls, .csv (เลือกได้มากกว่า 1 ไฟล์พร้อมกัน)</span>
             </div>
             <div class="alert" id="importAlert"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span>ขั้นตอนที่ 1B: นำเข้าไฟล์การเงิน (ดึงยอดรับสุทธิจริง)</span>
+            <button type="button" class="help-icon-btn" onclick="openFinanceGuide()">? วิธีดึงไฟล์การเงิน</button>
+          </div>
+          <div class="card-body">
+            <div class="toolbar">
+              <label class="file-btn-black" style="background:var(--ok);">
+                เลือกไฟล์การเงิน (Excel / CSV)
+                <input type="file" id="financeFileInput" accept=".xlsx,.xls,.csv,.txt" multiple style="display:none;" />
+              </label>
+              <span id="financeFileHint" style="font-size:12.5px; color:var(--muted);">Export จาก TikTok > การเงิน > การชำระเงิน (จับคู่ตาม Order ID อัตโนมัติ)</span>
+            </div>
+            <div class="alert" id="financeAlert"></div>
           </div>
         </div>
 
@@ -1040,6 +1171,64 @@
     </div>
   </main>
 
+  <!-- Date Range Picker Modal -->
+  <div class="modal-backdrop" id="dateRangeModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>เลือกช่วงวันที่</span>
+        <button class="btn btn-sm btn-outline" onclick="closeDateSheet()">ปิด ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="date-sheet-grid">
+          <button type="button" class="date-range-btn active" onclick="pickDatePreset('today', this)">วันนี้</button>
+          <button type="button" class="date-range-btn" onclick="pickDatePreset('yesterday', this)">เมื่อวาน</button>
+          <button type="button" class="date-range-btn" onclick="pickDatePreset('7d', this)">7 วันล่าสุด</button>
+          <button type="button" class="date-range-btn" onclick="pickDatePreset('28d', this)">28 วันล่าสุด</button>
+          <button type="button" class="date-range-btn" onclick="pickDatePreset('month', this)">เดือนนี้</button>
+          <button type="button" class="date-range-btn" onclick="pickDatePreset('custom', this)">เลือกวันเอง</button>
+        </div>
+        <div class="row-group" style="margin-bottom:0;">
+          <span class="row-label">ระบุวันที่ต้องการดู</span>
+          <input type="date" id="ovDateInput" class="input" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" style="width:100%;" onclick="applyDateSheet()">ตกลง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Finance File Export Guide Modal -->
+  <div class="modal-backdrop" id="financeGuideModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>วิธีดึงไฟล์การเงินจาก TikTok</span>
+        <button class="btn btn-sm btn-outline" onclick="closeFinanceGuide()">ปิด ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-step">
+          <div class="help-step-num">1</div>
+          <div>เข้า <strong>TikTok Seller Center</strong> บนคอมพิวเตอร์ แล้วเลือกเมนูซ้าย <strong>การเงิน (Finance)</strong></div>
+        </div>
+        <div class="help-step">
+          <div class="help-step-num">2</div>
+          <div>กดเข้าไปที่แท็บ <strong>การชำระเงิน (Transactions / Settlements)</strong> → เลือก <strong>รอชำระเงิน</strong> (<code>to_settle_tab</code>) หรือ <strong>ชำระแล้ว</strong></div>
+        </div>
+        <div class="help-step">
+          <div class="help-step-num">3</div>
+          <div>กดปุ่ม <strong>ส่งออก (Export)</strong> เพื่อดาวน์โหลดไฟล์ <strong>Excel (.xlsx)</strong> หรือ <strong>CSV</strong> ลงเครื่อง</div>
+        </div>
+        <div class="help-step">
+          <div class="help-step-num">4</div>
+          <div>นำไฟล์ที่ได้มาอัปโหลดในช่อง <strong>ขั้นตอนที่ 1B: นำเข้าไฟล์การเงิน</strong> ด้านล่าง ระบบจะวิ่งจับคู่ตาม <strong>Order ID</strong> และดึงยอดรับสุทธิจริง (เช่น <code>948.55</code>) มาเติมให้ทุกหน้าอัตโนมัติครับ</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" style="width:100%;" onclick="closeFinanceGuide()">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Edit Scan Modal -->
   <div class="modal-backdrop" id="editModal">
     <div class="modal-card">
@@ -1165,27 +1354,49 @@
     // Always default Overview date filter to TODAY on app open
     const ovDateEl = document.getElementById("ovDateInput");
     ovDateEl.value = getTodayStr();
+    let ovPresetMode = "today";
     let currentAutoDay = getTodayStr();
-    // Auto-rollover at midnight so overview resets to 0 for the new day
     setInterval(() => {
       const nowDay = getTodayStr();
       if (nowDay !== currentAutoDay) {
         currentAutoDay = nowDay;
+        ovPresetMode = "today";
         ovDateEl.value = nowDay;
+        document.getElementById("ovDatePillText").textContent = "วันนี้";
         renderAll();
       }
     }, 30000);
 
-    window.setOvDateOffset = (offsetDays) => {
+    window.openDateSheet = () => { document.getElementById("dateRangeModal").classList.add("open"); };
+    window.closeDateSheet = () => { document.getElementById("dateRangeModal").classList.remove("open"); };
+    window.openFinanceGuide = () => { document.getElementById("financeGuideModal").classList.add("open"); };
+    window.closeFinanceGuide = () => { document.getElementById("financeGuideModal").classList.remove("open"); };
+
+    window.pickDatePreset = (mode, btnEl) => {
+      ovPresetMode = mode;
+      document.querySelectorAll(".date-range-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
       const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      ovDateEl.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      if (mode === "yesterday") d.setDate(d.getDate() - 1);
+      if (mode === "today" || mode === "yesterday") {
+        ovDateEl.value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+      }
+    };
+    window.applyDateSheet = () => {
+      const pill = document.getElementById("ovDatePillText");
+      if (pill) {
+        if (ovPresetMode === "today") pill.textContent = "วันนี้";
+        else if (ovPresetMode === "yesterday") pill.textContent = "เมื่อวาน";
+        else if (ovPresetMode === "7d") pill.textContent = "7 วันล่าสุด";
+        else if (ovPresetMode === "28d") pill.textContent = "28 วันล่าสุด";
+        else if (ovPresetMode === "month") pill.textContent = "เดือนนี้";
+        else pill.textContent = ovDateEl.value || "วันนี้";
+      }
+      window.closeDateSheet();
       renderOverview();
     };
-    ovDateEl.addEventListener("input", renderOverview);
     document.getElementById("ovChannelFilter").addEventListener("change", renderOverview);
 
-    // Helper: detect TikTok header/description row
     function isInvalidTikTokHeaderRow(tracking, orderId) {
       const t = (tracking || "").toUpperCase();
       const o = (orderId || "").toUpperCase();
@@ -1397,7 +1608,6 @@
 
     onSnapshot(ORDERDB_DOC, snap => {
       const rawMap = snap.exists() ? (snap.data().map || {}) : {};
-      // Clean any old header row accidentally saved in orderDb
       const cleanMap = {};
       Object.entries(rawMap).forEach(([k, v]) => {
         if (!isInvalidTikTokHeaderRow(k, v?.orderId)) cleanMap[k] = v;
@@ -1412,7 +1622,6 @@
       state.scans = list; setSynced(true, "ออนไลน์"); renderAll();
     }, () => setSynced(false, "ออฟไลน์"));
 
-    // Trash 7-day auto-cleanup & live listener
     onSnapshot(TRASH_COL, async snap => {
       const now = Date.now(), SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000, list = [];
       for (const d of snap.docs) {
@@ -1427,7 +1636,6 @@
       renderTrash();
     });
 
-    // Notes live listener
     onSnapshot(NOTES_COL, snap => {
       const list = []; snap.forEach(d => list.push({ id: d.id, ...d.data() }));
       list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
@@ -1633,7 +1841,7 @@
     document.getElementById("tiktokFileInput").addEventListener("change", async e => {
       const files = Array.from(e.target.files || []); if (!files.length) return;
       document.getElementById("selectedFileHint").textContent = `เลือกแล้ว ${files.length} ไฟล์`;
-      const nextMap = { ...state.orderDb }, orderItems = {}; let fileCount = 0, skippedRows = 0;
+      const nextMap = { ...state.orderDb }, orderItems = {}; let fileCount = 0;
 
       for (const file of files) {
         try {
@@ -1646,25 +1854,25 @@
               }
               return "";
             };
-            const tracking = getCol(["Tracking ID", "tracking_no", "Tracking Number", "เลขพัสดุ"]).toUpperCase();
+            const tracking = getCol(["Tracking ID", "tracking_no", "Tracking Number", "เลขพัสดุ", "หมายเลขติดตามพัสดุ"]).toUpperCase();
             const orderId = getCol(["Order ID", "order_id", "Order Number", "หมายเลขคำสั่งซื้อ", "Order/adjustment ID"]);
 
-            // Skip TikTok description/header rows like "THE ORDER'S TRACKING NUMBER."
-            if (isInvalidTikTokHeaderRow(tracking, orderId)) { skippedRows++; return; }
+            if (isInvalidTikTokHeaderRow(tracking, orderId)) return;
 
-            const orderDate = getCol(["Created Time", "Order Date", "Paid Time", "วันที่สั่งซื้อ"]);
-            const customer = getCol(["Buyer Username", "Buyer Name", "Recipient", "Customer Name", "ชื่อผู้ซื้อ", "ชื่อผู้รับ", "ชื่อลูกค้า"]);
+            const orderDate = getCol(["Created Time", "Order Date", "Paid Time", "วันที่สั่งซื้อ", "วันที่ทำการสั่งซื้อ"]);
+            const customer = getCol(["Buyer Username", "Buyer Name", "Recipient", "Customer Name", "ชื่อผู้ซื้อ", "ชื่อผู้รับ", "ชื่อลูกค้า", "ชื่อผู้ใช้ (ผู้ซื้อ)"]);
             const prod = getCol(["Product Name", "Seller SKU", "detail", "ชื่อสินค้า"]);
             const qty = getCol(["Quantity", "Qty", "จำนวน"]) || "1";
 
-            const rawAmt = getCol(["Order Amount", "Total", "Subtotal After Discount", "amount", "ยอดขาย", "ยอดรวม"]);
+            const rawAmt = getCol(["Order Amount", "Total", "Subtotal After Discount", "amount", "ยอดขาย", "ยอดรวม", "ราคาขายสุทธิ"]);
             const amount = rawAmt ? Number(rawAmt.replace(/[^0-9.-]/g, "")) : null;
 
-            const rawNet = getCol(["Total Settlement Amount", "Settlement Amount", "Net Settlement Amount", "Estimated Settlement Amount", "ยอดเงินโดยประมาณ", "ยอดชำระเงินสุทธิ", "ยอดเงินที่ได้รับจริง"]);
+            const rawNet = getCol(["Total Settlement Amount", "Settlement Amount", "Net Settlement Amount", "Estimated Settlement Amount", "ยอดการชำระเงินทั้งหมด", "รายได้โดยประมาณ", "ยอดเงินโดยประมาณ", "ยอดชำระเงินสุทธิ", "ยอดเงินที่ได้รับจริง"]);
             const netAmount = rawNet ? Number(rawNet.replace(/[^0-9.-]/g, "")) : null;
 
+            const channel = tracking.startsWith("TH26") ? "Shopee" : "TikTok";
             const itemLabel = prod ? `${prod} x${qty}` : "";
-            if (!orderItems[tracking]) orderItems[tracking] = { items: [], orderDate, orderId, customer, amount, netAmount, channel: "TikTok" };
+            if (!orderItems[tracking]) orderItems[tracking] = { items: [], orderDate, orderId, customer, amount, netAmount, channel };
             if (itemLabel && !orderItems[tracking].items.includes(itemLabel)) orderItems[tracking].items.push(itemLabel);
             if (!orderItems[tracking].orderDate && orderDate) orderItems[tracking].orderDate = orderDate;
             if (!orderItems[tracking].orderId && orderId) orderItems[tracking].orderId = orderId;
@@ -1689,6 +1897,70 @@
       await setDoc(ORDERDB_DOC, { map: nextMap }); state.orderDb = nextMap;
       const autoUpdated = await autoMatchExistingScans(nextMap);
       showAlert("importAlert", `นำเข้าสำเร็จ ${fileCount} ไฟล์ รวม ${Object.keys(orderItems).length} ออเดอร์จริง` + (autoUpdated > 0 ? ` — เติมข้อมูลให้ใบที่สแกนไปแล้ว ${autoUpdated} รายการ` : " (ตัดแถวหัวข้อซ้ำออกเรียบร้อย)"), "ok");
+    });
+
+    // Finance / Settlement File Importer
+    document.getElementById("financeFileInput").addEventListener("change", async e => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      document.getElementById("financeFileHint").textContent = `เลือกไฟล์การเงินแล้ว ${files.length} ไฟล์`;
+
+      const financeByOrderId = {};
+      for (const file of files) {
+        try {
+          const buf = await file.arrayBuffer();
+          const wb = XLSX.read(buf, { type: "array" });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+          rows.forEach(r => {
+            const getCol = names => {
+              for (const n of names) {
+                const key = Object.keys(r).find(k => k.trim().toLowerCase() === n.toLowerCase());
+                if (key !== undefined && String(r[key]).trim() !== "") return String(r[key]).trim();
+              }
+              return "";
+            };
+            const orderId = getCol(["Order ID", "Order/adjustment ID", "order_id", "ID คำสั่งซื้อ", "หมายเลขคำสั่งซื้อ"]).replace(/[^0-9A-Za-z-]/g, "");
+            if (!orderId || orderId.length < 8) return;
+
+            const rawNet = getCol([
+              "Total Settlement Amount", "Settlement Amount", "Net Settlement Amount",
+              "Estimated Settlement Amount", "ยอดการชำระเงินทั้งหมด", "รายได้โดยประมาณ",
+              "ยอดเงินโดยประมาณ", "ยอดชำระเงินสุทธิ", "ยอดเงินที่ได้รับจริง"
+            ]);
+            if (!rawNet) return;
+            const netVal = Number(String(rawNet).replace(/[^0-9.-]/g, ""));
+            if (!isNaN(netVal)) financeByOrderId[orderId] = netVal;
+          });
+        } catch (err) { console.error(err); }
+      }
+
+      const matchedOrderIds = Object.keys(financeByOrderId);
+      if (!matchedOrderIds.length) {
+        showAlert("financeAlert", "ไม่พบคอลัมน์ Order ID หรือยอดรับสุทธิในไฟล์นี้ กรุณาตรวจสอบว่าเป็นไฟล์จากเมนู การเงิน > การชำระเงิน", "dup");
+        return;
+      }
+
+      const nextMap = { ...state.orderDb };
+      let dbUpdated = 0;
+      Object.entries(nextMap).forEach(([trk, v]) => {
+        if (v.orderId && financeByOrderId[v.orderId] !== undefined) {
+          nextMap[trk] = { ...v, netAmount: financeByOrderId[v.orderId] };
+          dbUpdated++;
+        }
+      });
+      await setDoc(ORDERDB_DOC, { map: nextMap });
+      state.orderDb = nextMap;
+
+      let scanUpdated = 0;
+      for (const s of state.scans) {
+        if (s.orderId && financeByOrderId[s.orderId] !== undefined && s.netAmount !== financeByOrderId[s.orderId]) {
+          await updateDoc(doc(SCANS_COL, s.id), { netAmount: financeByOrderId[s.orderId] });
+          scanUpdated++;
+        }
+      }
+
+      showAlert("financeAlert", `อ่านไฟล์การเงินสำเร็จ ${matchedOrderIds.length} คำสั่งซื้อ — อัปเดตยอดรับสุทธิจริงให้ ${scanUpdated} ใบที่สแกนแล้ว และ ${dbUpdated} รายการในฐานจับคู่`, "ok");
     });
 
     document.getElementById("btnRematch").addEventListener("click", async () => { const updated = await autoMatchExistingScans(state.orderDb); showAlert("importAlert", `จับคู่เติมข้อมูลให้ ${updated} รายการแล้ว`, "ok"); });
@@ -1729,7 +2001,6 @@
       window.closeEditModal();
     });
 
-    // Move to Trash instead of instant permanent delete
     window.deleteSingleScan = async id => {
       const target = state.scans.find(s => s.id === id);
       if (!target || !confirm(`ย้ายรายการ ${target.tracking} ไปถังขยะ? (กู้คืนได้ภายใน 7 วัน)`)) return;
@@ -1749,7 +2020,6 @@
       selectedIds.clear(); document.getElementById("chkSelectAll").checked = false; updateBulkBar();
     });
 
-    // Trash Actions
     window.restoreFromTrash = async id => {
       const t = state.trash.find(x => x.id === id); if (!t) return;
       const { deletedAt, deletedDate, ...originalData } = t;
@@ -1771,7 +2041,6 @@
       }).join("") : `<tr><td colspan="7" class="empty">ถังขยะว่างเปล่า</td></tr>`;
     }
 
-    // Notes Actions
     function renderNotesList() {
       const wrap = document.getElementById("notesListWrap"); if (!wrap) return;
       wrap.innerHTML = state.notes.length ? state.notes.map(n => `<button type="button" class="note-item ${n.id === activeNoteId ? "active" : ""}" onclick="loadNoteToEditor('${n.id}')"><div class="note-item-title">${n.title || "โน้ตไม่มีหัวข้อ"}</div><div class="note-item-date">${n.updatedDate || ""}</div></button>`).join("") : `<div class="empty" style="padding:12px;">ยังไม่มีโน้ต กด "+ หน้ากระดาษใหม่"</div>`;
@@ -1870,7 +2139,26 @@
       ovChSel.value = curCh;
 
       const month = targetDate.slice(0, 7);
-      const rows = state.scans.filter(s => s.date === targetDate && !s.canceled && (!curCh || s.channel === curCh));
+      let rows = [];
+      let periodLabel = isToday ? "วันนี้" : targetDate;
+      if (ovPresetMode === "7d") {
+        const start = new Date(); start.setDate(start.getDate() - 6);
+        const startStr = `${start.getFullYear()}-${String(start.getMonth()+1).padStart(2,"0")}-${String(start.getDate()).padStart(2,"0")}`;
+        rows = state.scans.filter(s => s.date >= startStr && s.date <= today && !s.canceled && (!curCh || s.channel === curCh));
+        periodLabel = "7 วันล่าสุด";
+      } else if (ovPresetMode === "28d") {
+        const start = new Date(); start.setDate(start.getDate() - 27);
+        const startStr = `${start.getFullYear()}-${String(start.getMonth()+1).padStart(2,"0")}-${String(start.getDate()).padStart(2,"0")}`;
+        rows = state.scans.filter(s => s.date >= startStr && s.date <= today && !s.canceled && (!curCh || s.channel === curCh));
+        periodLabel = "28 วันล่าสุด";
+      } else if (ovPresetMode === "month") {
+        rows = state.scans.filter(s => (s.date || "").startsWith(getMonthStr()) && !s.canceled && (!curCh || s.channel === curCh));
+        periodLabel = "เดือนนี้";
+      } else {
+        rows = state.scans.filter(s => s.date === targetDate && !s.canceled && (!curCh || s.channel === curCh));
+        periodLabel = isToday ? "วันนี้" : targetDate;
+      }
+
       const mRows = state.scans.filter(s => (s.date || "").startsWith(month) && !s.canceled && (!curCh || s.channel === curCh));
       const cancelCount = state.scans.filter(s => s.canceled).length;
 
@@ -1884,10 +2172,10 @@
 
       const pending = state.scans.filter(s => !s.canceled && (s.amount == null || !s.detail)).length;
 
-      document.getElementById("ovFilterSummaryLabel").textContent = (isToday ? "กำลังแสดงข้อมูลของวันนี้" : `กำลังดูย้อนหลังวันที่ ${targetDate}`) + (curCh ? ` • ช่องทาง ${curCh}` : " • ทุกช่องทาง");
-      document.getElementById("ovCountLabel").textContent = isToday ? "สแกนส่งวันนี้" : `สแกนส่ง (${targetDate})`;
-      document.getElementById("ovSalesLabel").textContent = isToday ? "ยอดรวมวันนี้" : `ยอดรวม (${targetDate})`;
-      document.getElementById("ovRecentDateLabel").textContent = isToday ? "วันนี้" : targetDate;
+      document.getElementById("ovFilterSummaryLabel").textContent = `กำลังแสดงข้อมูล: ${periodLabel}` + (curCh ? ` • ช่องทาง ${curCh}` : " • ทุกช่องทาง");
+      document.getElementById("ovCountLabel").textContent = `สแกนส่ง (${periodLabel})`;
+      document.getElementById("ovSalesLabel").textContent = `ยอดรวม (${periodLabel})`;
+      document.getElementById("ovRecentDateLabel").textContent = periodLabel;
 
       document.getElementById("ovTodayCount").textContent = rows.length.toLocaleString();
       document.getElementById("ovTodaySales").textContent = sales.toLocaleString();
@@ -1903,7 +2191,6 @@
       document.getElementById("navCancelBadge").textContent = cancelCount;
       const bdot = document.getElementById("bnavPendingBadge"); bdot.textContent = pending; bdot.classList.toggle("show", pending > 0);
 
-      // Monthly Chart
       const [yy, mm] = month.split("-").map(Number), daysInMonth = new Date(yy, mm, 0).getDate(), dayCounts = {};
       mRows.forEach(r => { const dNum = Number((r.date || "").slice(8, 10)); dayCounts[dNum] = (dayCounts[dNum] || 0) + 1; });
       const maxVal = Math.max(0, ...Object.values(dayCounts)); let peakDay = 0; if (maxVal > 0) peakDay = Number(Object.keys(dayCounts).find(k => dayCounts[k] === maxVal));
@@ -1911,70 +2198,35 @@
       let chartHtml = ""; for (let i = 1; i <= daysInMonth; i++) { const cnt = dayCounts[i] || 0, pct = maxVal > 0 ? Math.round((cnt / maxVal) * 100) : 0, isPeak = maxVal > 0 && i === peakDay; chartHtml += `<div class="bar-col ${isPeak ? "peak" : ""}"><div class="bar-val">${cnt || ""}</div><div class="bar-stick ${isPeak ? "peak" : ""}" style="height:${Math.max(3, pct)}%;"></div><div class="bar-day">${i}</div></div>`; }
       document.getElementById("monthlyBarChart").innerHTML = chartHtml;
 
-      // Channel & Courier breakdown
       const chMap = {}; rows.forEach(r => chMap[r.channel] = (chMap[r.channel] || 0) + 1); const maxCh = Math.max(1, ...Object.values(chMap));
       document.getElementById("ovChannelStats").innerHTML = Object.keys(chMap).length ? Object.entries(chMap).map(([k, v]) => `<div class="stat-row"><span style="min-width:80px;">${k}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${(v/maxCh)*100}%"></div></div><strong class="mono">${v}</strong></div>`).join("") : `<div class="empty" style="padding:10px;">ยังไม่มีข้อมูลสแกน</div>`;
       const coMap = {}; rows.forEach(r => coMap[r.courier] = (coMap[r.courier] || 0) + 1); const maxCo = Math.max(1, ...Object.values(coMap));
       document.getElementById("ovCourierStats").innerHTML = Object.keys(coMap).length ? Object.entries(coMap).map(([k, v]) => `<div class="stat-row"><span style="min-width:95px;">${k}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${(v/maxCo)*100}%"></div></div><strong class="mono">${v}</strong></div>`).join("") : `<div class="empty" style="padding:10px;">ยังไม่มีข้อมูลสแกน</div>`;
 
-      // Customer Repeat Buyer Stats (counts across ALL non-canceled orders for repeat detection)
       const allCustCounts = {};
-      state.scans.filter(s => !s.canceled && s.customer).forEach(s => {
-        const key = s.customer.trim();
-        allCustCounts[key] = (allCustCounts[key] || 0) + 1;
-      });
+      state.scans.filter(s => !s.canceled && s.customer).forEach(s => { const key = s.customer.trim(); allCustCounts[key] = (allCustCounts[key] || 0) + 1; });
       const dayCustMap = {};
       rows.forEach(r => {
-        const name = (r.customer || "").trim();
-        if (!name) return;
+        const name = (r.customer || "").trim(); if (!name) return;
         if (!dayCustMap[name]) dayCustMap[name] = { name, channel: r.channel, totalAmt: 0, totalCount: allCustCounts[name] || 1 };
         dayCustMap[name].totalAmt += Number(r.amount) || 0;
       });
       const custList = Object.values(dayCustMap).sort((a, b) => b.totalCount - a.totalCount || b.totalAmt - a.totalAmt);
       const repeatCount = custList.filter(c => c.totalCount > 1).length;
-      document.getElementById("repeatBuyerSummary").textContent = `ลูกค้าซ้ำในวันนี้: ${repeatCount} คน`;
+      document.getElementById("repeatBuyerSummary").textContent = `ลูกค้าซ้ำ: ${repeatCount} คน`;
       document.getElementById("ovCustomerStatsBody").innerHTML = custList.length
-        ? custList.map(c => `<tr>
-            <td><strong>${c.name}</strong></td>
-            <td><span class="tag">${c.channel}</span></td>
-            <td style="text-align:center;" class="mono"><strong>${c.totalCount}</strong></td>
-            <td>${c.totalCount > 1 ? `<span class="tag tag-repeat">ลูกค้าซ้ำ (${c.totalCount} ครั้ง)</span>` : `<span class="tag">ลูกค้าใหม่</span>`}</td>
-            <td style="text-align:right;" class="mono">${c.totalAmt.toLocaleString()} บาท</td>
-          </tr>`).join("")
-        : `<tr><td colspan="5" class="empty">ยังไม่มีข้อมูลชื่อลูกค้าในวันที่เลือก (อัปโหลดไฟล์ที่มียูสเซอร์ลูกค้า)</td></tr>`;
+        ? custList.map(c => `<tr><td><strong>${c.name}</strong></td><td><span class="tag">${c.channel}</span></td><td style="text-align:center;" class="mono"><strong>${c.totalCount}</strong></td><td>${c.totalCount > 1 ? `<span class="tag tag-repeat">ลูกค้าซ้ำ (${c.totalCount} ครั้ง)</span>` : `<span class="tag">ลูกค้าใหม่</span>`}</td><td style="text-align:right;" class="mono">${c.totalAmt.toLocaleString()} บาท</td></tr>`).join("")
+        : `<tr><td colspan="5" class="empty">ยังไม่มีข้อมูลชื่อลูกค้าในช่วงวันที่เลือก</td></tr>`;
 
       document.getElementById("ovRecentBody").innerHTML = rows.length
-        ? rows.slice(0, 10).map(r => `<tr>
-            <td style="text-align:center;" class="mono">${r.seq}</td>
-            <td class="mono">${r.time}</td>
-            <td class="tracking-red">${r.tracking}</td>
-            <td class="order-green">${r.orderId||"-"}</td>
-            <td>${r.customer||"-"}</td>
-            <td><span class="tag">${r.channel}</span></td>
-            <td><span class="tag">${r.courier}</span></td>
-            <td><span class="tag tag-dark">${r.status}</span></td>
-            <td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บ.":"-"}</td>
-            <td style="text-align:right; color:var(--ok); font-weight:700;" class="mono">${r.netAmount!=null?Number(r.netAmount).toLocaleString()+" บ.":"-"}</td>
-          </tr>`).join("")
-        : `<tr><td colspan="10" class="empty">ยังไม่มีรายการสแกนในวันที่เลือก</td></tr>`;
+        ? rows.slice(0, 10).map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td>${r.customer||"-"}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บ.":"-"}</td><td style="text-align:right; color:var(--ok); font-weight:700;" class="mono">${r.netAmount!=null?Number(r.netAmount).toLocaleString()+" บ.":"-"}</td></tr>`).join("")
+        : `<tr><td colspan="10" class="empty">ยังไม่มีรายการสแกนในช่วงวันที่เลือก</td></tr>`;
     }
 
     function renderToday() {
       const rows = state.scans.filter(s => s.date === getTodayStr() && !s.canceled);
       document.getElementById("todayTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr>
-            <td style="text-align:center;" class="mono">${r.seq}</td>
-            <td class="mono">${r.time}</td>
-            <td class="tracking-red">${r.tracking}</td>
-            <td class="order-green">${r.orderId||"-"}</td>
-            <td>${r.customer||"-"}</td>
-            <td><span class="tag">${r.channel}</span></td>
-            <td><span class="tag">${r.courier}</span></td>
-            <td><span class="tag tag-dark">${r.status}</span></td>
-            <td>${r.detail||"-"}</td>
-            <td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บ.":"-"}</td>
-            <td style="text-align:right; color:var(--ok); font-weight:700;" class="mono">${r.netAmount!=null?Number(r.netAmount).toLocaleString()+" บ.":"-"}</td>
-          </tr>`).join("")
+        ? rows.map(r => `<tr><td style="text-align:center;" class="mono">${r.seq}</td><td class="mono">${r.time}</td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td>${r.customer||"-"}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag tag-dark">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บ.":"-"}</td><td style="text-align:right; color:var(--ok); font-weight:700;" class="mono">${r.netAmount!=null?Number(r.netAmount).toLocaleString()+" บ.":"-"}</td></tr>`).join("")
         : `<tr><td colspan="11" class="empty">ยังไม่มีรายการสแกนวันนี้</td></tr>`;
     }
 
@@ -1994,16 +2246,7 @@
       document.getElementById("orderDbBody").innerHTML = keys.length
         ? keys.slice(0, 60).map(k => {
             const o = state.orderDb[k];
-            return `<tr>
-              <td class="tracking-red">${k}</td>
-              <td class="order-green">${o.orderId||"-"}</td>
-              <td>${o.customer||"-"}</td>
-              <td class="mono">${o.orderDate||"-"}</td>
-              <td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td>
-              <td>${o.detail||"-"}</td>
-              <td style="text-align:right;" class="mono">${o.amount!=null?Number(o.amount).toLocaleString()+" บ.":"-"}</td>
-              <td style="text-align:right; color:var(--ok); font-weight:700;" class="mono">${o.netAmount!=null?Number(o.netAmount).toLocaleString()+" บ.":"-"}</td>
-            </tr>`;
+            return `<tr><td class="tracking-red">${k}</td><td class="order-green">${o.orderId||"-"}</td><td>${o.customer||"-"}</td><td class="mono">${o.orderDate||"-"}</td><td>${o.channel?`<span class="tag">${o.channel}</span>`:"-"}</td><td>${o.detail||"-"}</td><td style="text-align:right;" class="mono">${o.amount!=null?Number(o.amount).toLocaleString()+" บ.":"-"}</td><td style="text-align:right; color:var(--ok); font-weight:700;" class="mono">${o.netAmount!=null?Number(o.netAmount).toLocaleString()+" บ.":"-"}</td></tr>`;
           }).join("")
         : `<tr><td colspan="8" class="empty">ยังไม่มีข้อมูลจับคู่</td></tr>`;
     }
@@ -2012,25 +2255,7 @@
       const sel = document.getElementById("histCourier"), cur = sel.value; sel.innerHTML = `<option value="">ทุกขนส่ง</option>` + state.couriers.map(c => `<option value="${c}">${c}</option>`).join(""); sel.value = cur;
       const rows = getFilteredHistory();
       document.getElementById("historyTableBody").innerHTML = rows.length
-        ? rows.map(r => `<tr>
-            <td style="text-align:center;"><input type="checkbox" class="row-chk" ${selectedIds.has(r.id) ? "checked" : ""} onchange="toggleRowSelect('${r.id}', this.checked)" /></td>
-            <td class="mono">${r.seq}</td>
-            <td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td>
-            <td class="mono">${r.orderDate||"-"}</td>
-            <td class="tracking-red">${r.tracking}</td>
-            <td class="order-green">${r.orderId||"-"}</td>
-            <td>${r.customer||"-"}</td>
-            <td><span class="tag">${r.channel}</span></td>
-            <td><span class="tag">${r.courier}</span></td>
-            <td><span class="tag ${r.canceled ? "tag-cancel" : "tag-dark"}">${r.status}</span></td>
-            <td>${r.detail||"-"}</td>
-            <td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บ.":"-"}</td>
-            <td style="text-align:right; color:var(--ok); font-weight:700;" class="mono">${r.netAmount!=null?Number(r.netAmount).toLocaleString()+" บ.":"-"}</td>
-            <td style="text-align:center; white-space:nowrap;">
-              <button class="btn btn-sm btn-outline" onclick="openEditModal('${r.id}')" style="margin-right:4px;">แก้ไข</button>
-              <button class="btn btn-sm btn-danger-outline" onclick="deleteSingleScan('${r.id}')">ลบ</button>
-            </td>
-          </tr>`).join("")
+        ? rows.map(r => `<tr><td style="text-align:center;"><input type="checkbox" class="row-chk" ${selectedIds.has(r.id) ? "checked" : ""} onchange="toggleRowSelect('${r.id}', this.checked)" /></td><td class="mono">${r.seq}</td><td class="mono">${r.date}<br/><span style="color:#6e6e73;font-size:11px;">${r.time}</span></td><td class="mono">${r.orderDate||"-"}</td><td class="tracking-red">${r.tracking}</td><td class="order-green">${r.orderId||"-"}</td><td>${r.customer||"-"}</td><td><span class="tag">${r.channel}</span></td><td><span class="tag">${r.courier}</span></td><td><span class="tag ${r.canceled ? "tag-cancel" : "tag-dark"}">${r.status}</span></td><td>${r.detail||"-"}</td><td style="text-align:right;" class="mono">${r.amount!=null?Number(r.amount).toLocaleString()+" บ.":"-"}</td><td style="text-align:right; color:var(--ok); font-weight:700;" class="mono">${r.netAmount!=null?Number(r.netAmount).toLocaleString()+" บ.":"-"}</td><td style="text-align:center; white-space:nowrap;"><button class="btn btn-sm btn-outline" onclick="openEditModal('${r.id}')" style="margin-right:4px;">แก้ไข</button><button class="btn btn-sm btn-danger-outline" onclick="deleteSingleScan('${r.id}')">ลบ</button></td></tr>`).join("")
         : `<tr><td colspan="14" class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</td></tr>`;
     }
 
