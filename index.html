@@ -156,12 +156,7 @@
 
     /* Counter Tab Redesign */
     .counter-channel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .counter-ch-card {
-      background: var(--card); color: var(--fg); border: 2px solid var(--border); border-radius: 14px;
-      padding: 12px 10px; cursor: pointer; font-family: inherit;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 82px;
-      transition: all 0.14s ease;
-    }
+    .counter-ch-card { background: var(--card); color: var(--fg); border: 2px solid var(--border); border-radius: 14px; padding: 12px 10px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 82px; transition: all 0.14s ease; }
     .counter-ch-card img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; background: #fff; }
     .counter-ch-card .ch-fallback { width: 38px; height: 38px; border-radius: 10px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: var(--fg); }
     .counter-ch-card strong { font-size: 13px; }
@@ -169,17 +164,12 @@
     .counter-ch-card.active[data-ch="Shopee"] { background: #ee4d2d; color: #fff; border-color: #ee4d2d; box-shadow: 0 4px 12px rgba(238,77,45,0.28); }
     .counter-ch-card.active[data-ch="อื่นๆ"] { background: #1d4ed8; color: #fff; border-color: #1d4ed8; box-shadow: 0 4px 12px rgba(29,78,216,0.28); }
 
-    .counter-upload-box {
-      border: 2px dashed var(--border); border-radius: 14px; padding: 18px 16px;
-      background: var(--soft); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
+    .counter-upload-box { border: 2px dashed var(--border); border-radius: 14px; padding: 18px 16px; background: var(--soft); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .round-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .round-tab {
-      background: var(--soft); color: var(--fg); border: 1px solid var(--border); border-radius: 999px;
-      padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
-    }
+    .round-tab { background: var(--soft); color: var(--fg); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
     .round-tab.active { background: #000; color: #fff; border-color: #000; }
     body.dark-mode .round-tab.active { background: #fff; color: #000; border-color: #fff; }
+    .round-group-row td { background: var(--soft); font-weight: 700; color: var(--brand-blue); font-size: 13px; padding: 9px 12px; }
 
     .file-list-wrap { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
     .file-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px; background: var(--soft); }
@@ -522,12 +512,12 @@
         </div>
       </section>
 
-      <!-- ORDER COUNTER TAB (NEW REDESIGN + ADVANCE ORDER DATE) -->
+      <!-- ORDER COUNTER TAB (IMPROVED: SPLIT MULTI-ITEM ORDERS + CLEAN THAI PDF + SORTED BY ROUND) -->
       <section class="tab-panel" id="tab-counter">
         <div class="page-header">
           <div>
             <div class="page-title">นับออเดอร์อัตโนมัติ</div>
-            <div class="page-sub">สรุปชื่อตะกร้า + แยกตัวเลือก (SKU) + แยกรอบส่ง รองรับทั้งไฟล์ PDF และ Excel</div>
+            <div class="page-sub">แตกทุกรายการสินค้าใน 1 ออเดอร์ + รวมยอดตามชื่อตะกร้า &amp; SKU เรียงตามรอบส่ง (เก่า → ใหม่)</div>
           </div>
           <div class="toolbar">
             <input type="date" id="counterViewDate" class="input" style="width:auto; height:36px; font-weight:700;" />
@@ -539,7 +529,6 @@
         <div class="card">
           <div class="card-head">เลือกช่องทาง &amp; อัปโหลดไฟล์ใบออเดอร์</div>
           <div class="card-body">
-            <!-- Big Prominent Channel Cards pulling logos from Settings -->
             <div class="counter-channel-grid" id="counterChannelCards"></div>
 
             <div class="row-group" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:14px;">
@@ -561,10 +550,10 @@
             <div class="counter-upload-box">
               <div style="font-size:13.5px; font-weight:700;">อัปโหลดชุดข้อมูล <span id="counterSelectedChLabel">TikTok</span></div>
               <label class="file-btn-black">
-                เลือกไฟล์ใบออเดอร์ (PDF / Excel / CSV)
-                <input type="file" id="counterFileInput" accept=".pdf,.xlsx,.xls,.csv,.txt" multiple style="display:none;" />
+                เลือกไฟล์ใบออเดอร์ (Excel / CSV / PDF)
+                <input type="file" id="counterFileInput" accept=".xlsx,.xls,.csv,.txt,.pdf" multiple style="display:none;" />
               </label>
-              <div style="font-size:11.5px; color:var(--muted);">ระบบกันนับซ้ำด้วย Order ID อัตโนมัติ (ไม่แสดงเลขคำสั่งซื้อ) • ชื่อตะกร้าเดียวกันแต่ SKU ต่างกันจะแยกนับคนละบรรทัด</div>
+              <div style="font-size:11.5px; color:var(--muted);">แนะนำไฟล์ <strong>Excel / CSV</strong> เพื่อภาษาไทยที่ชัดเจนที่สุด • ระบบรองรับการแตกหลายรายการใน 1 ออเดอร์อัตโนมัติ</div>
             </div>
             <div class="alert" id="counterAlert"></div>
           </div>
@@ -781,13 +770,32 @@
       }
     }, 30000);
 
-    // Order Counter Controls
+    // ===== ORDER COUNTER (IMPROVED: CLEAN THAI PDF + SPLIT MULTI-ITEMS + SORT BY ROUND) =====
     window.setCounterDateToday = () => { counterViewDateEl.value = getTodayStr(); renderCounter(); };
     window.setCounterDateTomorrow = () => { counterViewDateEl.value = getTomorrowStr(); renderCounter(); };
     counterViewDateEl.addEventListener("input", renderCounter);
     document.getElementById("counterSaveMode").addEventListener("change", e => {
       document.getElementById("counterTargetDateWrap").style.display = e.target.value === "custom" ? "block" : "none";
     });
+
+    function cleanPdfThaiText(s) {
+      return String(s || "")
+        // Replace broken tone/vowel glyphs from PDF.js Thai font mapping
+        .replace(/[\u0000-\u001F\u007F-\u009F\uFFFD\u25A0-\u25FF\uE000-\uF8FF]/g, "")
+        .replace(/[\u0E30-\u0E3A\u0E47-\u0E4E]{2,}/g, m => m[0])
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function extractRoundTag(name) {
+      const m = String(name || "").match(/\[\s*(.*?รอบส่ง[^\]]*?)\s*\]/);
+      return m ? m[1].replace(/\s+/g, " ").trim() : "ไม่ระบุรอบส่ง";
+    }
+
+    function parseRoundSortNumber(tag) {
+      const m = String(tag || "").match(/(\d{1,2})/);
+      return m ? Number(m[1]) : 9999;
+    }
 
     function renderCounterChannelCards() {
       const wrap = document.getElementById("counterChannelCards"); if (!wrap) return;
@@ -809,16 +817,24 @@
       renderCounter();
     });
 
-    function extractRoundTag(name) {
-      const m = String(name || "").match(/\[(.*?รอบส่ง.*?)\]/);
-      return m ? m[1].trim() : "ไม่ระบุรอบส่ง";
+    function addCountItem(itemsMap, productName, sku, roundTag, qty) {
+      const cleanName = cleanPdfThaiText(productName);
+      const cleanSku = cleanPdfThaiText(sku) || "ค่าเริ่มต้น";
+      const cleanRound = cleanPdfThaiText(roundTag) || "ไม่ระบุรอบส่ง";
+      const q = Number(qty) > 0 ? Number(qty) : 1;
+      if (!cleanName) return;
+      const normKey = (cleanRound + "||" + cleanName + "||" + cleanSku).replace(/\s+/g, "").toLowerCase();
+      if (!itemsMap[normKey]) {
+        itemsMap[normKey] = { productName: cleanName, sku: cleanSku, roundTag: cleanRound, qty: 0 };
+      }
+      itemsMap[normKey].qty += q;
     }
 
     document.getElementById("counterFileInput").addEventListener("change", async e => {
       const files = Array.from(e.target.files || []); if (!files.length) return;
       const mode = document.getElementById("counterSaveMode").value;
       const targetDate = mode === "tomorrow" ? getTomorrowStr() : (mode === "custom" ? (counterTargetDateEl.value || getTomorrowStr()) : getTodayStr());
-      const itemsMap = {}; // key = productName + "||" + sku
+      const itemsMap = {};
       const orderIds = new Set();
 
       for (const file of files) {
@@ -828,26 +844,38 @@
             window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
             const buf = await file.arrayBuffer();
             const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+
             for (let p = 1; p <= pdf.numPages; p++) {
               const page = await pdf.getPage(p);
               const content = await page.getTextContent();
-              const fullText = content.items.map(it => it.str).join(" ").replace(/\s+/g, " ");
+              const fullText = cleanPdfThaiText(content.items.map(it => it.str).join(" "));
               const oidMatch = fullText.match(/Order ID[:\s]*(\d{12,22})/i) || fullText.match(/Order Id\(\s*\d*\s*\)[:\s]*(\d{12,22})/i);
               if (oidMatch) orderIds.add(oidMatch[1]);
-              // Extract Product Name / SKU / Qty from TikTok label text segment
+
               const segMatch = fullText.match(/Product Name\s+SKU\s+(?:Seller SKU\s+)?Qty\s+(.*?)(?:Qty Total|$)/i);
               if (segMatch) {
                 const seg = segMatch[1].trim();
-                const qtyMatch = seg.match(/(\d+)\s*$/);
-                const qty = qtyMatch ? Number(qtyMatch[1]) : 1;
-                const cleanBody = seg.replace(/\d+\s*$/, "").trim();
-                const roundTag = extractRoundTag(cleanBody);
-                const key = cleanBody.replace(/\s+/g, "") + "||ค่าเริ่มต้น";
-                if (!itemsMap[key]) itemsMap[key] = { productName: cleanBody, sku: "ตามใบปะหน้า", roundTag, qty: 0 };
-                itemsMap[key].qty += qty;
+                // Split multi-item orders whenever a new [รอบส่ง ...] tag starts
+                const parts = seg.split(/(?=(?:กล่องสี[^\[]*)?\[\s*รอบส่ง)/i).map(x => x.trim()).filter(Boolean);
+                parts.forEach(part => {
+                  const qtyMatch = part.match(/(\d+)\s*$/);
+                  const qty = qtyMatch ? Number(qtyMatch[1]) : 1;
+                  const bodyNoQty = part.replace(/\d+\s*$/, "").trim();
+                  const roundTag = extractRoundTag(bodyNoQty);
+                  // Try splitting SKU from common TikTok markers
+                  let prodName = bodyNoQty;
+                  let skuName = "ตามใบปะหน้า";
+                  const skuSplit = bodyNoQty.match(/^(.*?(?:\[TH\d+\]|เลือก\s*รสชาติได้เลย|1\s*กล่อง\s*5\s*ชิ้น|ครบจบ\s*11\s*ชิ้น))\s+(.+)$/i);
+                  if (skuSplit) {
+                    prodName = skuSplit[1].trim();
+                    skuName = skuSplit[2].trim();
+                  }
+                  addCountItem(itemsMap, prodName, skuName, roundTag, qty);
+                });
               }
             }
           } else {
+            // Excel / CSV: 100% exact Thai characters + 1 row per SKU item
             const buf = await file.arrayBuffer(), wb = XLSX.read(buf, { type: "array" }), sheet = wb.Sheets[wb.SheetNames[0]], rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
             rows.forEach(r => {
               const getCol = names => { for (const n of names) { const key = Object.keys(r).find(k => k.trim().toLowerCase() === n.toLowerCase()); if (key !== undefined && String(r[key]).trim() !== "") return String(r[key]).trim(); } return ""; };
@@ -858,10 +886,7 @@
               const sku = getCol(["Variation", "SKU", "Seller SKU", "ชื่อตัวเลือก", "ตัวเลือก"]) || "ค่าเริ่มต้น";
               const qty = Number(getCol(["Quantity", "Qty", "จำนวน"]) || 1) || 1;
               const roundTag = extractRoundTag(prod);
-              // Separate strictly by Product Name + SKU
-              const normKey = prod.replace(/\s+/g, "").toLowerCase() + "||" + sku.replace(/\s+/g, "").toLowerCase();
-              if (!itemsMap[normKey]) itemsMap[normKey] = { productName: prod, sku, roundTag, qty: 0 };
-              itemsMap[normKey].qty += qty;
+              addCountItem(itemsMap, prod, sku, roundTag, qty);
             });
           }
         } catch (err) { console.error(err); }
@@ -880,7 +905,7 @@
       });
 
       counterViewDateEl.value = targetDate;
-      showAlert("counterAlert", `อ่านไฟล์สำเร็จ! พบ ${orderIds.size || "-"} ใบออเดอร์ • ${itemsList.length} รายการ (แยกตาม SKU แล้ว) → บันทึกลงวันที่ ${targetDate}`, "ok");
+      showAlert("counterAlert", `อ่านไฟล์สำเร็จ! พบ ${orderIds.size || "-"} ใบออเดอร์ • แยกได้ ${itemsList.length} รายการ (บวกยอดตามชื่อตะกร้า + SKU แล้ว) → บันทึกลงวันที่ ${targetDate}`, "ok");
       e.target.value = "";
     });
 
@@ -901,40 +926,57 @@
       const toEl = document.getElementById("counterTotalOrders"); if (toEl) toEl.textContent = totalOrders.toLocaleString();
       const bcEl = document.getElementById("counterBatchCount"); if (bcEl) bcEl.textContent = batches.length;
 
-      // Aggregate by Product Name + SKU
+      // Aggregate strictly by Round + Product Name + SKU
       const aggMap = {};
       const roundsSet = new Set();
       batches.forEach(b => {
         (b.items || []).forEach(it => {
-          roundsSet.add(it.roundTag || "ไม่ระบุรอบส่ง");
-          const k = (it.productName || "").replace(/\s+/g, "").toLowerCase() + "||" + (it.sku || "").replace(/\s+/g, "").toLowerCase();
-          if (!aggMap[k]) aggMap[k] = { productName: it.productName, sku: it.sku, roundTag: it.roundTag || "ไม่ระบุรอบส่ง", qty: 0 };
+          const rTag = it.roundTag || "ไม่ระบุรอบส่ง";
+          roundsSet.add(rTag);
+          const k = (rTag + "||" + (it.productName || "") + "||" + (it.sku || "")).replace(/\s+/g, "").toLowerCase();
+          if (!aggMap[k]) aggMap[k] = { productName: it.productName, sku: it.sku, roundTag: rTag, qty: 0 };
           aggMap[k].qty += Number(it.qty) || 0;
         });
       });
 
-      const rounds = Array.from(roundsSet);
+      // Sort rounds OLD -> NEW (e.g. รอบส่ง 28 before รอบส่ง 29)
+      const rounds = Array.from(roundsSet).sort((a, b) => parseRoundSortNumber(a) - parseRoundSortNumber(b));
       const tabsEl = document.getElementById("counterRoundTabs");
       if (tabsEl) {
         if (state.counterRoundFilter !== "ALL" && !roundsSet.has(state.counterRoundFilter)) state.counterRoundFilter = "ALL";
-        tabsEl.innerHTML = [`<button type="button" class="round-tab ${state.counterRoundFilter === "ALL" ? "active" : ""}" onclick="setCounterRoundFilter('ALL')">รวมทั้งหมด</button>`]
+        tabsEl.innerHTML = [`<button type="button" class="round-tab ${state.counterRoundFilter === "ALL" ? "active" : ""}" onclick="setCounterRoundFilter('ALL')">รวมทุกรอบส่ง</button>`]
           .concat(rounds.map(r => `<button type="button" class="round-tab ${state.counterRoundFilter === r ? "active" : ""}" onclick="setCounterRoundFilter('${r.replace(/'/g,"\\'")}')">${r}</button>`)).join("");
       }
 
-      const list = Object.values(aggMap)
-        .filter(x => state.counterRoundFilter === "ALL" || x.roundTag === state.counterRoundFilter)
-        .sort((a, b) => b.qty - a.qty);
-
       const body = document.getElementById("counterSummaryBody");
       if (body) {
-        body.innerHTML = list.length ? list.map((it, idx) => `
-          <tr>
-            <td style="text-align:center;" class="mono">${idx + 1}</td>
-            <td><span class="tag">${it.roundTag}</span></td>
-            <td><strong>${it.productName}</strong></td>
-            <td><span class="tag tag-dark">${it.sku}</span></td>
-            <td style="text-align:right; font-size:15px; font-weight:700;" class="mono">${it.qty.toLocaleString()}</td>
-          </tr>`).join("") : `<tr><td colspan="5" class="empty">ยังไม่มีข้อมูลนับออเดอร์ในวันที่ ${viewDate}</td></tr>`;
+        const displayRounds = state.counterRoundFilter === "ALL" ? rounds : [state.counterRoundFilter];
+        const allItems = Object.values(aggMap);
+        if (!allItems.length) {
+          body.innerHTML = `<tr><td colspan="5" class="empty">ยังไม่มีข้อมูลนับออเดอร์ในวันที่ ${viewDate}</td></tr>`;
+        } else {
+          let html = "";
+          let globalIdx = 1;
+          displayRounds.forEach(rTag => {
+            const groupItems = allItems
+              .filter(x => x.roundTag === rTag)
+              .sort((a, b) => a.productName.localeCompare(b.productName, "th") || b.qty - a.qty);
+            if (!groupItems.length) return;
+            const roundTotalQty = groupItems.reduce((s, x) => s + x.qty, 0);
+            html += `<tr class="round-group-row"><td colspan="4">${rTag} มีดังนี้ (${groupItems.length} รายการ)</td><td style="text-align:right;">รวม ${roundTotalQty.toLocaleString()}</td></tr>`;
+            groupItems.forEach(it => {
+              html += `
+                <tr>
+                  <td style="text-align:center;" class="mono">${globalIdx++}</td>
+                  <td><span class="tag">${it.roundTag}</span></td>
+                  <td><strong>${it.productName}</strong></td>
+                  <td><span class="tag tag-dark">${it.sku}</span></td>
+                  <td style="text-align:right; font-size:15px; font-weight:700;" class="mono">${it.qty.toLocaleString()}</td>
+                </tr>`;
+            });
+          });
+          body.innerHTML = html;
+        }
       }
 
       const bList = document.getElementById("counterBatchList");
@@ -1042,17 +1084,13 @@
     document.getElementById("btnRemoveLogo").addEventListener("click", async () => { state.company.logo = ""; renderCompanyHeader(); await saveConfig(); });
     document.getElementById("btnSaveCompany").addEventListener("click", async () => { state.company.name = document.getElementById("companyNameInput").value.trim(); state.company.taxId = document.getElementById("companyTaxInput").value.trim(); state.company.address = document.getElementById("companyAddressInput").value.trim(); await saveConfig(); showAlert("companyAlert", "บันทึกข้อมูลบริษัทเรียบร้อยแล้ว", "ok"); });
 
-    // Fixed seq bug: uses max sequence of the day + 1 instead of length + 1
     async function processScanCode(rawCode, extraDetail = "") {
       const raw = (rawCode || "").trim().toUpperCase(); if (!raw) return false;
       const dup = state.scans.find(s => s.tracking === raw);
       if (dup) { playBeep("dup"); showScanToast(false, raw, `ซ้ำ! ลำดับที่ ${dup.seq} (${dup.time})`); showAlert("scanAlert", `สแกนซ้ำ! ${raw} บันทึกแล้วเมื่อ ${dup.date} เวลา ${dup.time} (ลำดับที่ ${dup.seq})`, "dup"); return false; }
       let channel = state.selectedChannel, courier = state.selectedCourier;
       if (raw.startsWith("CLM-")) { const clm = state.channels.find(c => c.includes("เคลม")); if (clm) channel = clm; } else if (raw.startsWith("JTTH")) { const jt = state.couriers.find(c => c.toUpperCase().includes("J&T")); if (jt) courier = jt; }
-      const today = getTodayStr();
-      const todayScans = state.scans.filter(s => s.date === today);
-      const maxSeq = todayScans.reduce((mx, s) => Math.max(mx, Number(s.seq) || 0), 0);
-      const matched = state.orderDb[raw];
+      const today = getTodayStr(), todayScans = state.scans.filter(s => s.date === today), maxSeq = todayScans.reduce((mx, s) => Math.max(mx, Number(s.seq) || 0), 0), matched = state.orderDb[raw];
       const record = { seq: maxSeq + 1, date: today, time: getTimeStr(), orderDate: matched?.orderDate || "", orderId: matched?.orderId || "", customer: matched?.customer || "", tracking: raw, channel: matched?.channel || channel, courier, status: state.defaultStatus, canceled: false, cancelReason: "", canceledAt: "", detail: extraDetail || matched?.detail || "", amount: matched?.amount != null ? Number(matched.amount) : null, netAmount: matched?.netAmount != null ? Number(matched.netAmount) : null, createdAt: Date.now() };
       playBeep("ok"); showScanToast(true, raw, `ลำดับที่ ${record.seq} • ${raw}`); await setDoc(doc(SCANS_COL, raw), record);
       showAlert("scanAlert", `บันทึกลำดับที่ ${record.seq}: ${raw}${record.customer ? ` (${record.customer})` : ""}${record.netAmount != null ? ` • รับสุทธิ ${Number(record.netAmount).toLocaleString()} บ.` : ""}`, "ok"); return true;
