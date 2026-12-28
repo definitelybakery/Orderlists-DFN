@@ -115,14 +115,12 @@
     .ov-kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .ov-kpi-net { font-size: 11.5px; color: var(--ok); font-weight: 700; margin-top: 3px; }
 
-    /* Scan History Date Highlight Bar */
     .scan-date-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn-scan-today { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
     .btn-scan-today.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
     .btn-scan-past { background: #fef3c7; color: #b45309; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
     .btn-scan-past.active { background: #d97706; color: #fff; border-color: #d97706; }
 
-    /* Courier Donut Chart */
     .donut-wrap { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; padding: 10px 0; }
     .donut-ring { width: 170px; height: 170px; border-radius: 50%; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .donut-hole { width: 106px; height: 106px; border-radius: 50%; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
@@ -130,7 +128,6 @@
     .donut-legend-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
     .donut-dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
 
-    /* Counter Tab */
     .counter-channel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     .counter-ch-card { background: var(--card); color: var(--fg); border: 2px solid var(--border); border-radius: 14px; padding: 12px 10px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 82px; transition: all 0.14s ease; }
     .counter-ch-card img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; background: #fff; }
@@ -148,17 +145,23 @@
     .btn-tmr-hl.active { background: #ea580c; color: #fff; border-color: #ea580c; }
     .btn-quick-pdf { background: #15803d; color: #fff; border: 1px solid #15803d; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 
-    /* Categorized Production Overview */
-    .prep-cat-section { margin-bottom: 14px; }
+    /* Ranked Stats Bar Overview */
+    .prep-cat-section { margin-bottom: 16px; }
     .prep-cat-section:last-child { margin-bottom: 0; }
-    .prep-cat-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-radius: 8px; background: var(--soft); border-left: 4px solid var(--brand-blue); font-weight: 700; font-size: 13px; margin-bottom: 8px; color: var(--fg); }
-    .prep-summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 8px; }
-    .prep-sum-card { border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; background: var(--card); }
-    .prep-sum-title { font-weight: 700; font-size: 13px; color: var(--fg); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; line-height: 1.3; }
-    .prep-sum-total { font-size: 14px; font-weight: 800; color: var(--brand-blue); white-space: nowrap; }
-    .prep-sum-sub { font-size: 11px; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .prep-cat-header { display: flex; justify-content: space-between; align-items: center; padding: 7px 12px; border-radius: 9px; background: var(--soft); border-left: 4px solid var(--brand-blue); font-weight: 700; font-size: 13.5px; margin-bottom: 10px; color: var(--fg); }
+    .prep-stat-list { display: flex; flex-direction: column; gap: 8px; }
+    .prep-stat-row { border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; background: var(--card); }
+    .prep-stat-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 5px; }
+    .prep-stat-name { font-weight: 700; font-size: 13px; color: var(--fg); display: flex; align-items: center; gap: 8px; }
+    .prep-rank { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: var(--soft); font-size: 11px; font-weight: 800; color: var(--fg); flex-shrink: 0; }
+    .prep-stat-val { font-size: 13.5px; font-weight: 800; color: var(--brand-blue); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .prep-pct { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+    .prep-bar-bg { width: 100%; height: 8px; background: var(--soft); border-radius: 999px; overflow: hidden; }
+    .prep-bar-fill { height: 100%; background: var(--brand-blue); border-radius: 999px; transition: width 0.25s ease; }
+    .prep-sum-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 10px; }
     .prep-dot-red { color: #dc2626; font-weight: 700; }
     .prep-dot-brown { color: #92400e; font-weight: 700; }
+
     .round-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .round-tab { background: var(--soft); color: var(--fg); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
     .round-tab.active { background: #000; color: #fff; border-color: #000; }
@@ -333,7 +336,7 @@
     .cam-bottom { padding: 10px 14px max(18px, env(safe-area-inset-bottom)); background: #000; text-align: center; z-index: 2; }
     .cam-status { font-size: 12.5px; color: #e5e5ea; margin-bottom: 8px; }
 
-    /* FIXED A4 PDF: min-height instead of rigid height so content NEVER clips off bottom */
+    /* A4 PDF */
     .pdf-modal { display: none; position: fixed; inset: 0; z-index: 280; background: #2c2c2e; flex-direction: column; }
     .pdf-modal.open { display: flex; }
     .pdf-modal-bar { background: #111; color: #fff; padding: max(12px, env(safe-area-inset-top)) 14px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -346,7 +349,8 @@
     .pdf-box-bw { border: 1px solid #000; padding: 6px 8px; text-align: center; }
     .pdf-cat-box { border: 1px solid #000; padding: 6px 8px; margin-bottom: 7px; }
     .pdf-cat-title { font-size: 10px; font-weight: 700; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 4px; display: flex; justify-content: space-between; }
-    .pdf-cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 10px; font-size: 9px; line-height: 1.3; }
+    .pdf-stat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 9px; padding: 2px 0; border-bottom: 0.5px dotted #ddd; }
+    .pdf-stat-row:last-child { border-bottom: none; }
     .pdf-table-bw { width: 100%; border-collapse: collapse; font-size: 9.2px; color: #000; table-layout: fixed; }
     .pdf-table-bw th { background: #f2f2f2; color: #000; border: 1px solid #000; padding: 4px; font-weight: 700; text-align: left; }
     .pdf-table-bw td { border: 1px solid #555; padding: 3.5px 4px; color: #000; vertical-align: top; word-break: break-word; }
@@ -444,7 +448,7 @@
       <!-- ORDER COUNTER TAB -->
       <section class="tab-panel" id="tab-counter">
         <div class="page-header" style="align-items:center;">
-          <div><div class="page-title">นับออเดอร์อัตโนมัติ</div><div class="page-sub">แยกหมวดหมู่ กล่อง / ชิ้น / กระปุก / ถ้วย / ถุง + ใบเตรียมสินค้า A4</div></div>
+          <div><div class="page-title">นับออเดอร์อัตโนมัติ</div><div class="page-sub">สถิติแยกหมวดหมู่ กล่อง / ชิ้น / กระปุก / ถ้วย / ถุง (เรียงมาก → น้อย พร้อม %)</div></div>
           <div class="counter-date-bar">
             <input type="date" id="counterViewDate" class="input" />
             <button type="button" id="btnCounterToday" class="btn-today-hl active" onclick="setCounterDateToday()">วันนี้</button>
@@ -468,7 +472,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-head"><span>ภาพรวมยอดรวมทั้งหมด (แยกหมวดหมู่ • เรียงมากไปน้อย)</span><button type="button" class="btn-quick-pdf" onclick="openCounterQuickPdf()">📄 เปิดดูด่วน (A4 PDF)</button></div>
+          <div class="card-head"><span>สถิติภาพรวมยอดรวมทั้งหมด (แยกหมวดหมู่ • เทียบ %)</span><button type="button" class="btn-quick-pdf" onclick="openCounterQuickPdf()">📄 เปิดดูด่วน (A4 PDF)</button></div>
           <div class="card-body" id="counterOverviewGrid"><div class="empty">ยังไม่มีข้อมูลสรุปยอด</div></div>
         </div>
         <div class="card">
@@ -627,31 +631,47 @@
     counterViewDateEl.addEventListener("input", () => { updateCounterDateButtons(); renderCounter(); });
     document.getElementById("counterSaveMode").addEventListener("change", e => { document.getElementById("counterTargetDateWrap").style.display = e.target.value === "custom" ? "block" : "none"; });
 
-    function cleanPdfThaiText(s) { return String(s || "").replace(/[\u0000-\u001F\u007F-\u009F\uFFFD\u25A0-\u25FF\uE000-\uF8FF]/g, "").replace(/[\u0E30-\u0E3A\u0E47-\u0E4E]{2,}/g, m => m[0]).replace(/\s+/g, " ").trim(); }
+    function cleanPdfThaiText(s) {
+      return String(s || "")
+        .replace(/[\u0000-\u001F\u007F-\u009F\uFFFD\u25A0-\u25FF\uE000-\uF8FF]/g, "")
+        .replace(/[\u0E30-\u0E3A\u0E47-\u0E4E]{2,}/g, m => m[0])
+        .replace(/แป้งเปล่\s*/g, "แป้งเปล่า ")
+        .replace(/มินิมอลคุกกี\s+/g, "มินิมอลคุกกี้ ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
     function extractRoundTag(name) { const m = String(name || "").match(/\[\s*(.*?รอบส\s*ง[^\]]*?)\s*\]/i); return m ? m[1].replace(/รอบส\s*ง/g, "รอบส่ง").replace(/\s+/g, " ").trim() : "ไม่ระบุรอบส่ง"; }
     function parseRoundSortNumber(tag) { const m = String(tag || "").match(/(\d{1,2})/); return m ? Number(m[1]) : 9999; }
     function formatCounterSku(sku) { const s = String(sku || "").trim(); if (!s || s === "ค่าเริ่มต้น") return "ตะกร้าเดี่ยว"; return s; }
 
-    // ===== SMART KEYWORD CLASSIFIER FOR DEFINITELY'S BAKERY MENU =====
+    // ===== SMART KEYWORD CLASSIFIER (FIXED: CUP / JAR / 50-PC BOX / SPELLING) =====
     function classifyBakeryItem(rawName, rawSku) {
-      const name = String(rawName || "").trim();
-      const sku = String(rawSku || "").trim();
+      const name = cleanPdfThaiText(rawName);
+      const sku = cleanPdfThaiText(rawSku);
       const combo = `${name} ${sku}`.toLowerCase();
       const isRedBox = combo.includes("กล่องสีแดง") || combo.includes("กล่องแดง") || combo.includes("new year");
 
-      // 1. คอนเฟล็ก (ถุง)
+      // 1. คอนเฟล็ก (ถุง) — NO box color
       if (combo.includes("คอนเฟล็ก") || combo.includes("คอร์นเฟค") || combo.includes("cornflake")) {
         const label = combo.includes("เม็ดมะม่วง") || combo.includes("มะม่วงหิมพานต์") ? "คอนเฟล็กเม็ดมะม่วง" : "คอนเฟล็กล้วน";
         return { category: "ถุง", unit: "ถุง", label, hasBoxColor: false, isRedBox: false };
       }
 
-      // 2. บราวนี่คัพส์ (ถ้วย)
+      // 2. บราวนี่คัพส์ / บราวนีคัพส์ (ถ้วย) — NO box color
       if (combo.includes("บราวนี่คัพ") || combo.includes("บราวนีคัพ") || combo.includes("brownie cup")) {
-        const label = combo.includes("มัทฉะ") || combo.includes("matcha") ? "บราวนี่คัพส์ มัทฉะ" : "บราวนี่คัพส์ ดาร์คช็อค";
+        const label = combo.includes("มัทฉะ") || combo.includes("มัจฉะ") || combo.includes("matcha")
+          ? "บราวนี่คัพส์ มัทฉะไวท์ช็อค"
+          : "บราวนี่คัพส์ ดาร์คช็อค";
         return { category: "ถ้วย", unit: "ถ้วย", label, hasBoxColor: false, isRedBox: false };
       }
 
-      // 3. บราวนี่คิวบ์ / ลูกเต๋า & All in one (กระปุก)
+      // 3. กระปุก: Dark Bliss Sauce, Choco Blend Chips, บราวนี่คิวบ์, All in one — NO box color
+      if (combo.includes("dark bliss")) {
+        return { category: "กระปุก", unit: "กระปุก", label: "Dark Bliss Sauce (1 กระปุก)", hasBoxColor: false, isRedBox: false };
+      }
+      if (combo.includes("choco blend")) {
+        return { category: "กระปุก", unit: "กระปุก", label: "Choco Blend Chips (1 กระปุก)", hasBoxColor: false, isRedBox: false };
+      }
       if (combo.includes("คิวบ์") || combo.includes("ลูกเต๋า") || combo.includes("brownie cube")) {
         let size = "";
         if (/\bL\b|ไซส์\s*L|22\s*ชิ้น/i.test(combo)) size = "ไซส์ L";
@@ -663,7 +683,7 @@
         return { category: "กระปุก", unit: "กระปุก", label: "All in one (15 ชิ้น)", hasBoxColor: false, isRedBox: false };
       }
 
-      // 4. แบบชิ้น (Menu for all cookies / 1 ชิ้น / Soft Chewy 60-70g)
+      // 4. แบบชิ้น (Menu for all cookies / 1 ชิ้น / Soft Chewy 60-70g) — NO box color
       if (combo.includes("menu for all") || combo.includes("แบบ 1 ชิ้น") || (combo.includes("1 ชิ้น") && !combo.includes("กล่อง"))) {
         const flavor = (sku && sku !== "ค่าเริ่มต้น") ? sku : "ไม่ระบุรส";
         return { category: "ชิ้น", unit: "ชิ้น", label: flavor, hasBoxColor: false, isRedBox: false };
@@ -673,7 +693,11 @@
         return { category: "ชิ้น", unit: "ชิ้น", label: flavor, hasBoxColor: false, isRedBox: false };
       }
 
-      // 5. หมวดกล่อง (Boxes: merges Red Box + Brown Box under same clean flavor/menu name!)
+      // 5. หมวดกล่อง
+      if (combo.includes("50 ชิ้น") || combo.includes("50ชิ้น")) {
+        return { category: "กล่อง", unit: "กล่อง", label: "คุกกี้บราวนี่ 50 ชิ้น", hasBoxColor: false, isRedBox: false };
+      }
+
       let cleanLabel = "";
       if (combo.includes("ออริจินอลดาร์คช็อคล้วน") || combo.includes("ออริจินอล 5 ชิ้น") || combo.includes("[th01]")) cleanLabel = "คุกกี้บราวนี่ออริจินอล 5 ชิ้น";
       else if (combo.includes("มัทฉะแท้") || combo.includes("มัทฉะ 5 ชิ้น") || combo.includes("[th05]")) cleanLabel = "คุกกี้บราวนี่มัทฉะ 5 ชิ้น";
@@ -681,6 +705,7 @@
       else if (combo.includes("มาร์ชเมลโล่") || combo.includes("[th04]")) cleanLabel = "มาร์ชเมลโล่บราวนี่คุกกี้ 5 ชิ้น";
       else if (combo.includes("ซอฟคุกกี้กล่องรวม") || combo.includes("ซอฟซิวี่คุกกี้แบบรวมรส") || combo.includes("[th08]")) cleanLabel = "ซอฟชิวี่คุกกี้รวมรส 5 ชิ้น";
       else if (combo.includes("ซอฟดาร์คช็อค") || combo.includes("chewy cookie dark chocolate") || combo.includes("[th10]")) cleanLabel = "ซอฟดาร์คช็อค 5 ชิ้น";
+      else if (combo.includes("มินิมอล") || combo.includes("minimal") || combo.includes("แป้งเปล่า")) cleanLabel = "มินิมอลคุกกี้แป้งเปล่า 5 ชิ้น";
       else if (combo.includes("บราวนี่แบบรวม") || combo.includes("[th07]")) cleanLabel = "คุกกี้บราวนี่รวมรส 5 ชิ้น";
       else if (combo.includes("new year") && sku && sku !== "ค่าเริ่มต้น") cleanLabel = sku;
       else if (combo.includes("เซตคุกกี้") && sku && sku !== "ค่าเริ่มต้น") cleanLabel = sku;
@@ -707,11 +732,11 @@
         mapByCat[cat][key].total += q;
         if (info.hasBoxColor) { if (info.isRedBox) mapByCat[cat][key].red += q; else mapByCat[cat][key].brown += q; }
       });
-      return catOrder.map(cat => ({
-        category: cat,
-        items: Object.values(mapByCat[cat]).sort((a, b) => b.total - a.total),
-        totalCatQty: Object.values(mapByCat[cat]).reduce((s, x) => s + x.total, 0)
-      })).filter(g => g.items.length > 0);
+      return catOrder.map(cat => {
+        const list = Object.values(mapByCat[cat]).sort((a, b) => b.total - a.total);
+        const totalCatQty = list.reduce((s, x) => s + x.total, 0);
+        return { category: cat, items: list, totalCatQty };
+      }).filter(g => g.items.length > 0);
     }
 
     function renderCounterChannelCards() {
@@ -795,17 +820,21 @@
           <div class="prep-cat-section">
             <div class="prep-cat-header">
               <span>หมวดหมู่${c.category}</span>
-              <span>รวม ${c.totalCatQty.toLocaleString()} ${c.category}</span>
+              <span>รวม ${c.totalCatQty.toLocaleString()} ${c.category} (100%)</span>
             </div>
-            <div class="prep-summary-grid">
-              ${c.items.map(g => `
-                <div class="prep-sum-card">
-                  <div class="prep-sum-title">
-                    <span>${g.label}</span>
-                    <span class="prep-sum-total">${g.total.toLocaleString()} ${g.unit}</span>
-                  </div>
-                  ${g.hasBoxColor ? `<div class="prep-sum-sub">${g.brown > 0 ? `<span class="prep-dot-brown">กล่องน้ำตาล ${g.brown.toLocaleString()}</span>` : ""}${g.red > 0 ? `<span class="prep-dot-red">กล่องแดง ${g.red.toLocaleString()}</span>` : ""}</div>` : ""}
-                </div>`).join("")}
+            <div class="prep-stat-list">
+              ${c.items.map((g, idx) => {
+                const pct = c.totalCatQty > 0 ? ((g.total / c.totalCatQty) * 100) : 0;
+                return `
+                  <div class="prep-stat-row">
+                    <div class="prep-stat-top">
+                      <span class="prep-stat-name"><span class="prep-rank">${idx + 1}</span><span>${g.label}</span></span>
+                      <span class="prep-stat-val">${g.total.toLocaleString()} ${g.unit}<span class="prep-pct">(${pct.toFixed(1)}%)</span></span>
+                    </div>
+                    <div class="prep-bar-bg"><div class="prep-bar-fill" style="width:${Math.max(2, pct)}%;"></div></div>
+                    ${g.hasBoxColor ? `<div class="prep-sum-sub">${g.brown > 0 ? `<span class="prep-dot-brown">กล่องน้ำตาล ${g.brown.toLocaleString()}</span>` : ""}${g.red > 0 ? `<span class="prep-dot-red">กล่องแดง ${g.red.toLocaleString()}</span>` : ""}</div>` : ""}
+                  </div>`;
+              }).join("")}
             </div>
           </div>`).join("") : `<div class="empty">ยังไม่มีข้อมูลสรุปยอดในวันที่ ${viewDate}</div>`;
       }
@@ -821,7 +850,6 @@
       const bList = document.getElementById("counterBatchList"); if (bList) bList.innerHTML = batches.length ? batches.map(b => `<div class="file-row"><div class="file-row-info"><div class="file-row-name">${b.fileName} <span class="tag">${b.channel}</span></div><div class="file-row-meta">เพิ่มเวลา ${b.uploadedTime || "-"} • ${b.orderCount || 0} ใบออเดอร์</div></div><button type="button" class="btn btn-sm btn-danger-outline" onclick="deleteCounterBatch('${b.id}')">ลบชุดนี้</button></div>`).join("") : `<div class="empty" style="padding:10px;">ยังไม่มีชุดไฟล์ที่อัปโหลด</div>`;
     }
 
-    // FIXED A4 PDF: Page 1 = Clean Categorized Overview (no clipping!), Page 2+ = Full Round-by-Round Table
     window.openCounterQuickPdf = () => {
       const viewDate = counterViewDateEl.value || getTodayStr(), batches = state.counterBatches.filter(b => b.targetDate === viewDate);
       if (!batches.length) { alert("ยังไม่มีข้อมูลนับออเดอร์ในวันนี้ครับ"); return; }
@@ -830,59 +858,13 @@
       const rounds = Array.from(roundsSet).sort((a, b) => parseRoundSortNumber(a) - parseRoundSortNumber(b)), allItems = Object.values(aggMap).sort((a, b) => parseRoundSortNumber(a.roundTag) - parseRoundSortNumber(b.roundTag) || a.productName.localeCompare(b.productName, "th"));
       const cats = buildCategorizedPrepOverview(allItems), c = state.company, logoHtml = c.logo ? `<img src="${c.logo}" class="pdf-logo-bw" />` : "";
 
-      const tableChunks = [];
-      for (let i = 0; i < allItems.length; i += 24) tableChunks.push(allItems.slice(i, i + 24));
+      const tableChunks = []; for (let i = 0; i < allItems.length; i += 24) tableChunks.push(allItems.slice(i, i + 24));
       const totalPages = 1 + tableChunks.length;
+      const makeHead = pn => `<div class="pdf-head-bw"><div style="display:flex;align-items:flex-start;gap:10px;">${logoHtml}<div><div style="font-size:10px;font-weight:700;">${c.name || "บริษัท เดฟินิลี่ จำกัด"}</div><h2 style="font-size:17px;margin:1px 0;color:#000;">ใบเตรียมสินค้า</h2><div style="font-size:9.5px;">รอบส่งประจำวันที่: <strong>${viewDate}</strong> • รวมทั้งหมด <strong>${totalOrders.toLocaleString()} ใบออเดอร์</strong> (${rounds.join(" / ")})</div></div></div><div style="text-align:right;font-size:9px;"><div>พิมพ์เมื่อ: ${getTodayStr()} ${getTimeStr()}</div><div style="font-weight:700;margin-top:3px;">หน้า ${pn} / ${totalPages}</div></div></div>`;
 
-      const makeHead = (pageNum) => `
-        <div class="pdf-head-bw">
-          <div style="display:flex;align-items:flex-start;gap:10px;">
-            ${logoHtml}
-            <div>
-              <div style="font-size:10px;font-weight:700;">${c.name || "บริษัท เดฟินิลี่ จำกัด"}</div>
-              <h2 style="font-size:17px;margin:1px 0;color:#000;">ใบเตรียมสินค้า</h2>
-              <div style="font-size:9.5px;">รอบส่งประจำวันที่: <strong>${viewDate}</strong> • รวมทั้งหมด <strong>${totalOrders.toLocaleString()} ใบออเดอร์</strong> (${rounds.join(" / ")})</div>
-            </div>
-          </div>
-          <div style="text-align:right;font-size:9px;">
-            <div>พิมพ์เมื่อ: ${getTodayStr()} ${getTimeStr()}</div>
-            <div style="font-weight:700;margin-top:3px;">หน้า ${pageNum} / ${totalPages}</div>
-          </div>
-        </div>`;
+      const page1Html = `<div class="pdf-page-a4"><div>${makeHead(1)}<div style="font-size:10.5px;font-weight:700;margin-bottom:6px;">สรุปสถิติภาพรวมยอดรวมทั้งหมด (แยกหมวดหมู่ • เรียงมาก → น้อย พร้อม %)</div>${cats.map(cat => `<div class="pdf-cat-box"><div class="pdf-cat-title"><span>หมวดหมู่${cat.category}</span><span>รวม ${cat.totalCatQty.toLocaleString()} ${cat.category} (100%)</span></div>${cat.items.map((g, idx) => { const pct = cat.totalCatQty > 0 ? ((g.total / cat.totalCatQty) * 100).toFixed(1) : "0.0"; return `<div class="pdf-stat-row"><span><strong>${idx+1}.</strong> ${g.label}${g.hasBoxColor ? ` <span style="color:#444;font-size:8px;">(${g.brown>0?`น้ำตาล ${g.brown}`:""}${g.brown>0&&g.red>0?" • ":""}${g.red>0?`แดง ${g.red}`:""})</span>` : ""}</span><strong style="white-space:nowrap;">${g.total.toLocaleString()} ${g.unit} (${pct}%)</strong></div>`; }).join("")}</div>`).join("")}</div><div class="pdf-footer-bw"><span>${c.name || "Order Lists by DFN’s"} • ใบเตรียมสินค้า (${viewDate})</span><strong>หน้า 1 จาก ${totalPages}</strong></div></div>`;
 
-      const page1Html = `
-        <div class="pdf-page-a4">
-          <div>
-            ${makeHead(1)}
-            <div style="font-size:11px;font-weight:700;margin-bottom:6px;">สรุปภาพรวมยอดรวมทั้งหมด (แยกหมวดหมู่ • เรียงมาก → น้อย)</div>
-            ${cats.map(cat => `
-              <div class="pdf-cat-box">
-                <div class="pdf-cat-title"><span>หมวดหมู่${cat.category}</span><span>รวม ${cat.totalCatQty.toLocaleString()} ${cat.category}</span></div>
-                <div class="pdf-cat-grid">
-                  ${cat.items.map(g => `<div><strong>${g.label}: ${g.total.toLocaleString()} ${g.unit}</strong>${g.hasBoxColor ? `<div style="font-size:8px;color:#333;">${g.brown > 0 ? `น้ำตาล ${g.brown}` : ""}${g.brown > 0 && g.red > 0 ? " • " : ""}${g.red > 0 ? `แดง ${g.red}` : ""}</div>` : ""}</div>`).join("")}
-                </div>
-              </div>`).join("")}
-          </div>
-          <div class="pdf-footer-bw"><span>${c.name || "Order Lists by DFN’s"} • ใบเตรียมสินค้า (${viewDate})</span><strong>หน้า 1 จาก ${totalPages}</strong></div>
-        </div>`;
-
-      const tablePagesHtml = tableChunks.map((chunk, ci) => {
-        const pn = ci + 2, startNo = ci * 24 + 1;
-        return `
-          <div class="pdf-page-a4">
-            <div>
-              ${makeHead(pn)}
-              <table class="pdf-table-bw">
-                <thead><tr><th style="width:6%;text-align:center;">ลำดับ</th><th style="width:16%;">รอบส่ง</th><th style="width:44%;">ชื่อตะกร้า (Product Name)</th><th style="width:20%;">ตัวเลือก (SKU)</th><th style="width:14%;text-align:right;">จำนวน</th></tr></thead>
-                <tbody>
-                  ${chunk.map((it, idx) => `<tr><td style="text-align:center;">${startNo + idx}</td><td>${it.roundTag}</td><td>${it.productName}</td><td>${formatCounterSku(it.sku)}</td><td style="text-align:right;font-weight:700;">${it.qty.toLocaleString()} ${detectCounterUnit(it.productName, it.sku)}</td></tr>`).join("")}
-                </tbody>
-              </table>
-            </div>
-            <div class="pdf-footer-bw"><span>${c.name || "Order Lists by DFN’s"} • ใบเตรียมสินค้า (${viewDate})</span><strong>หน้า ${pn} จาก ${totalPages}</strong></div>
-          </div>`;
-      }).join("");
-
+      const tablePagesHtml = tableChunks.map((chunk, ci) => { const pn = ci + 2, sn = ci * 24 + 1; return `<div class="pdf-page-a4"><div>${makeHead(pn)}<table class="pdf-table-bw"><thead><tr><th style="width:6%;text-align:center;">ลำดับ</th><th style="width:16%;">รอบส่ง</th><th style="width:44%;">ชื่อตะกร้า (Product Name)</th><th style="width:20%;">ตัวเลือก (SKU)</th><th style="width:14%;text-align:right;">จำนวน</th></tr></thead><tbody>${chunk.map((it, idx) => `<tr><td style="text-align:center;">${sn+idx}</td><td>${it.roundTag}</td><td>${it.productName}</td><td>${formatCounterSku(it.sku)}</td><td style="text-align:right;font-weight:700;">${it.qty.toLocaleString()} ${detectCounterUnit(it.productName, it.sku)}</td></tr>`).join("")}</tbody></table></div><div class="pdf-footer-bw"><span>${c.name || "Order Lists by DFN’s"} • ใบเตรียมสินค้า (${viewDate})</span><strong>หน้า ${pn} จาก ${totalPages}</strong></div></div>`; }).join("");
       document.getElementById("pdfScaleBox").innerHTML = page1Html + tablePagesHtml;
       document.getElementById("pdfPreviewModal").classList.add("open"); setTimeout(scalePdfPagesToFit, 20);
     };
